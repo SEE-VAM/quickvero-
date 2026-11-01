@@ -132,6 +132,10 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
     },
     faqs: [
       {
+        question: 'How to resize photo and signature for RRB JE, SSC, and Government job forms?',
+        answer: 'QuickVero includes 1-click presets for Indian competitive exam portals: select RRB JE / SSC Signature (140x60 px, 10KB-20KB) or Govt Job Photo (200x230 px, 20KB-50KB). The image is resized directly in-browser with zero blur, guaranteed to pass portal dimension checks.'
+      },
+      {
         question: 'Will resizing an image reduce its file size?',
         answer: 'Yes! Reducing pixel dimensions significantly reduces file weight because fewer pixels need to be encoded.'
       },
@@ -2021,6 +2025,10 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       }
     },
     faqs: [
+      {
+        question: 'How do I use QuickVero as an online sound extractor?',
+        answer: 'Drop your video file into QuickVero Sound Extractor, choose high-bitrate MP3 or lossless WAV, and click Extract Audio. In less than 2 seconds, your audio track is ready for instant download without installing any app or uploading to the cloud.'
+      },
       {
         question: 'Does extracting audio reduce sound quality?',
         answer: 'No! QuickVero extracts the native audio track directly from the video container, preserving full original clarity.'

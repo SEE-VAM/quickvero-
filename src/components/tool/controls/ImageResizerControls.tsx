@@ -64,7 +64,7 @@ export const ImageResizerControls: React.FC<ImageResizerControlsProps> = ({
 
       {/* Quick scale pills */}
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-xs text-slate-500 font-medium mr-1">Presets:</span>
+        <span className="text-xs text-slate-500 font-medium mr-1">Scale:</span>
         {[25, 50, 75, 100, 150, 200].map((p) => (
           <button
             key={p}
@@ -75,6 +75,48 @@ export const ImageResizerControls: React.FC<ImageResizerControlsProps> = ({
             {p}%
           </button>
         ))}
+      </div>
+
+      {/* Govt & Job Exam Presets (RRB JE, SSC, Passport) */}
+      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2">
+        <span className="text-xs font-semibold text-amber-700 dark:text-amber-300 block">
+          Exam & Job Form Presets (1-Click):
+        </span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={() => {
+              setLockRatio(false);
+              setWidth(140);
+              setHeight(60);
+            }}
+            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800 transition-colors shadow-xs"
+          >
+            RRB JE / SSC Sign (140x60 px)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setLockRatio(false);
+              setWidth(200);
+              setHeight(230);
+            }}
+            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-950/40 text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-blue-800 transition-colors shadow-xs"
+          >
+            Govt Exam Photo (200x230 px)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setLockRatio(false);
+              setWidth(350);
+              setHeight(450);
+            }}
+            className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white dark:bg-slate-800 hover:bg-purple-100 dark:hover:bg-purple-950/40 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800 transition-colors shadow-xs"
+          >
+            Passport Photo (350x450 px)
+          </button>
+        </div>
       </div>
 
       {/* Width and Height Inputs with Aspect Lock */}
