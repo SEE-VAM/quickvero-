@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, Sun, Moon, Menu, X } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation';
 import { Theme } from '../../types/theme';
+import { ProfessionalDiwaliDiya } from './ProfessionalDiwaliDiya';
 
 interface HeaderProps {
   currentPath: string;
@@ -29,26 +30,38 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-surface-darker/80 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
       <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 lg:gap-4">
-        {/* Brand Logo */}
-        <button
-          onClick={() => handleLinkClick('/')}
-          className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg py-1 px-1 shrink-0"
-          aria-label="QuickVero Homepage"
-        >
-          <img
-            src="/logo.png"
-            alt="QuickVero Logo"
-            className="w-9 h-9 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-150"
+        {/* Brand Logo with Professional Glowing Diya on Left */}
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          {/* Professional Animated Diya on the LEFT of the Q Logo */}
+          <ProfessionalDiwaliDiya
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('trigger-diwali-celebration'));
+              }
+            }}
           />
-          <div className="flex flex-col text-left">
-            <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
-              QuickVero
-              <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                PRO
+
+          {/* QuickVero Logo & Name */}
+          <button
+            onClick={() => handleLinkClick('/')}
+            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg py-1 px-1"
+            aria-label="QuickVero Homepage"
+          >
+            <img
+              src="/logo.png"
+              alt="QuickVero Logo"
+              className="w-9 h-9 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-150"
+            />
+            <div className="flex flex-col text-left">
+              <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                QuickVero
+                <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                  PRO
+                </span>
               </span>
-            </span>
-          </div>
-        </button>
+            </div>
+          </button>
+        </div>
 
         {/* Desktop Navigation - Always in a single clean horizontal line without wrapping */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 shrink-0 overflow-x-auto no-scrollbar">
@@ -169,6 +182,9 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
       )}
+
+      {/* Festive Golden Lights Line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500 via-orange-400 to-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)] pointer-events-none" />
     </header>
   );
 };
