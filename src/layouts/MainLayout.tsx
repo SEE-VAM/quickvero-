@@ -5,6 +5,7 @@ import { SearchModal } from '../components/common/SearchModal';
 import { Toast, ToastMessage } from '../components/common/Toast';
 import { CookieConsent } from '../components/common/CookieConsent';
 import { DiwaliEasterEgg } from '../components/common/DiwaliEasterEgg';
+import { HangingDiwaliDiyas } from '../components/common/HangingDiwaliDiyas';
 import { useTheme } from '../hooks/useTheme';
 import { useSearch } from '../hooks/useSearch';
 import { useRecentTools } from '../hooks/useRecentTools';
@@ -37,6 +38,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-light text-slate-900 dark:bg-surface-darker dark:text-slate-100 transition-colors duration-200">
+      {/* Festive Hanging Diwali Diyas Toran on Left & Right */}
+      <HangingDiwaliDiyas />
+
       {/* Festive Diwali Celebration Easter Egg & Banner */}
       <DiwaliEasterEgg />
 

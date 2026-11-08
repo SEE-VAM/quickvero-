@@ -1,5 +1,6 @@
 import { PDFDocument, degrees, rgb, StandardFonts } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
+import JSZip from 'jszip';
 import { ProcessResult } from '../types/tool';
 import { sanitizeFilename } from '../utils/fileHelpers';
 
@@ -249,17 +250,21 @@ export async function compressPdfFile(
 }
 
 /**
- * Split PDF document by page range or single pages
+ * Split PDF document by page range or fixed page chunks (e.g. 2-2 pages into a ZIP)
  */
 export async function splitPdfFile(
   file: File,
-  options: { pageRanges?: string } = {},
+  options: {
+    mode?: 'custom' | 'fixed' | 'all';
+    pageRanges?: string;
+    chunkSize?: number;
+  } = {},
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  onProgress?.(15);
+  onProgress?.(10);
   const arrayBuffer = await file.arrayBuffer();
 
-  onProgress?.(30);
+  onProgress?.(25);
   const srcDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
   const totalPages = srcDoc.getPageCount();
 
@@ -267,7 +272,70 @@ export async function splitPdfFile(
     throw new Error('PDF document contains no pages.');
   }
 
-  // Parse page ranges (e.g. "1-3, 5, 8")
+  const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+  const mode = options.mode || (options.chunkSize && options.chunkSize > 0 ? 'fixed' : 'custom');
+
+  // MODE 1 & 2: Fixed chunk split (e.g. every 2 pages) OR All individual pages
+  if (mode === 'fixed' || mode === 'all') {
+    const chunkSize = mode === 'all' ? 1 : Math.max(1, options.chunkSize || 2);
+    const totalChunks = Math.ceil(totalPages / chunkSize);
+    const zip = new JSZip();
+
+    let partIndex = 1;
+    for (let i = 0; i < totalPages; i += chunkSize) {
+      const from = i;
+      const to = Math.min(i + chunkSize, totalPages);
+      const chunkIndices: number[] = [];
+      for (let p = from; p < to; p++) {
+        chunkIndices.push(p);
+      }
+
+      const chunkDoc = await PDFDocument.create();
+      const copiedPages = await chunkDoc.copyPages(srcDoc, chunkIndices);
+      copiedPages.forEach((page) => chunkDoc.addPage(page));
+
+      const chunkBytes = await chunkDoc.save({ useObjectStreams: true });
+      const partFilename =
+        chunkSize === 1
+          ? `${base}_page_${from + 1}.pdf`
+          : `${base}_part_${partIndex}_pages_${from + 1}-${to}.pdf`;
+
+      zip.file(partFilename, chunkBytes);
+
+      const progressStep = 25 + Math.floor((partIndex / totalChunks) * 55);
+      onProgress?.(Math.min(80, progressStep));
+      partIndex++;
+    }
+
+    onProgress?.(85);
+    const zipBlob = await zip.generateAsync({ type: 'blob' }, (meta) => {
+      onProgress?.(85 + Math.floor(meta.percent * 0.12));
+    });
+
+    const outName =
+      mode === 'all'
+        ? sanitizeFilename(`${base}_all_pages.zip`)
+        : sanitizeFilename(`${base}_split_${chunkSize}pages_each.zip`);
+
+    const downloadUrl = URL.createObjectURL(zipBlob);
+    onProgress?.(100);
+
+    return {
+      blob: zipBlob,
+      downloadUrl,
+      filename: outName,
+      originalSize: file.size,
+      processedSize: zipBlob.size,
+      savingsPercentage: 0,
+      metadata: {
+        splitMode: mode === 'all' ? 'All Pages Separated' : `Every ${chunkSize} Pages`,
+        totalFiles: totalChunks,
+        totalPages,
+      },
+    };
+  }
+
+  // MODE 3: Custom range extraction into single PDF (e.g. "1-3, 5, 8")
   const rawRange = (options.pageRanges || '').trim();
   const selectedPageIndices: number[] = [];
 
@@ -317,7 +385,6 @@ export async function splitPdfFile(
   onProgress?.(95);
 
   const splitBlob = new Blob([splitBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-  const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
   const outName = sanitizeFilename(`${base}_split.pdf`);
   const downloadUrl = URL.createObjectURL(splitBlob);
 
@@ -343,22 +410,97 @@ export async function splitPdfFile(
  */
 export async function convertPdfToJpg(
   file: File,
-  options: { pageNumber?: number; dpi?: number; quality?: number } = {},
+  options: { mode?: 'all' | 'single'; pageNumber?: number; dpi?: number; quality?: number } = {},
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  onProgress?.(15);
+  const mode = options.mode || 'all';
+  onProgress?.(10);
   const arrayBuffer = await file.arrayBuffer();
 
-  onProgress?.(30);
+  onProgress?.(20);
   const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) });
   const pdfDoc = await loadingTask.promise;
   const numPages = pdfDoc.numPages;
 
+  const scale = options.dpi === 300 ? 2.5 : 1.5;
+  const quality = (options.quality || 90) / 100;
+  const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+
+  // MODE 1: Convert ALL pages into individual JPG images and package into ZIP
+  if (mode === 'all') {
+    const zip = new JSZip();
+
+    for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw new Error('Canvas 2D rendering context not available.');
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      await page.render({
+        canvasContext: ctx,
+        viewport: viewport,
+      }).promise;
+
+      const jpgBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (b) => {
+            if (b) resolve(b);
+            else reject(new Error(`Failed to create JPG image for page ${pageNum}.`));
+          },
+          'image/jpeg',
+          quality
+        );
+      });
+
+      const jpgBuffer = await jpgBlob.arrayBuffer();
+      const pageFileName = `${base}_page_${String(pageNum).padStart(2, '0')}.jpg`;
+      zip.file(pageFileName, new Uint8Array(jpgBuffer));
+
+      const pct = Math.round(20 + (pageNum / numPages) * 70);
+      onProgress?.(pct);
+    }
+
+    onProgress?.(92);
+    const zipBlob = await zip.generateAsync({
+      type: 'blob',
+      compression: 'DEFLATE',
+      compressionOptions: { level: 6 },
+    });
+
+    onProgress?.(100);
+    const outName = sanitizeFilename(`${base}_all_pages_jpg.zip`);
+    const downloadUrl = URL.createObjectURL(zipBlob);
+
+    return {
+      blob: zipBlob,
+      downloadUrl,
+      filename: outName,
+      originalSize: file.size,
+      processedSize: zipBlob.size,
+      savingsPercentage: 0,
+      metadata: {
+        totalPages: numPages,
+        totalImages: numPages,
+        mode: `All ${numPages} Pages to JPG (.ZIP)`,
+        resolution: options.dpi === 300 ? '300 DPI (Ultra Sharp)' : '150 DPI (Fast)',
+      },
+    };
+  }
+
+  // MODE 2: Convert single specified page to JPG
   onProgress?.(50);
   const targetPage = options.pageNumber ? Math.min(Math.max(1, options.pageNumber), numPages) : 1;
   const page = await pdfDoc.getPage(targetPage);
 
-  const scale = options.dpi === 300 ? 2.5 : 1.5;
   const viewport = page.getViewport({ scale });
 
   const canvas = document.createElement('canvas');
@@ -380,7 +522,6 @@ export async function convertPdfToJpg(
   }).promise;
 
   onProgress?.(90);
-  const quality = (options.quality || 90) / 100;
   const jpgBlob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (b) => {
@@ -393,7 +534,6 @@ export async function convertPdfToJpg(
   });
 
   onProgress?.(100);
-  const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
   const outName = sanitizeFilename(`${base}_page_${targetPage}.jpg`);
   const downloadUrl = URL.createObjectURL(jpgBlob);
 
@@ -408,6 +548,7 @@ export async function convertPdfToJpg(
       totalPages: numPages,
       extractedPage: targetPage,
       dimensions: `${Math.round(viewport.width)} x ${Math.round(viewport.height)}`,
+      resolution: options.dpi === 300 ? '300 DPI (Ultra Sharp)' : '150 DPI (Fast)',
     },
   };
 }
@@ -1431,7 +1572,7 @@ export async function exportPageAsImage(
 // WORD TO PDF CONVERSION (docx-preview + html2canvas + jspdf)
 // ==========================================
 
-const CONVERT_API_SECRET = 'mfSj1lSiIUJqPU8QoEMyA0aDF70hhpkp';
+const CONVERT_API_SECRET = 'qQyytAFynf3iF9gOcaYRmEEECuwOLtH7';
 
 function base64ToBlob(base64: string, mime: string = 'application/pdf'): Blob {
   const binaryString = atob(base64);
@@ -1633,7 +1774,7 @@ export async function convertWordToPdf(
 
     onProgress?.(96);
     const pdfBytes = pdf.output('arraybuffer');
-    const pdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const pdfBlob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
     const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
     const outName = sanitizeFilename(`${base}.pdf`);
     const downloadUrl = URL.createObjectURL(pdfBlob);
@@ -1929,7 +2070,7 @@ export async function convertExcelToPdf(
 
     onProgress?.(98);
     const pdfBytes = pdf.output('arraybuffer');
-    const pdfBlob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const pdfBlob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
     const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
     const outName = sanitizeFilename(`${base}.pdf`);
     const downloadUrl = URL.createObjectURL(pdfBlob);
@@ -2225,25 +2366,69 @@ export async function convertPdfToExcel(
 }
 
 /**
- * Rotate PDF pages by 90, 180, or 270 degrees
+ * Render low-res thumbnail data URLs for PDF pages (for visual page grids & management)
+ */
+export async function getPdfThumbnails(
+  file: File,
+  maxPages: number = 60
+): Promise<{ pageNumber: number; dataUrl: string }[]> {
+  try {
+    const arrayBuffer = await file.arrayBuffer();
+    const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) });
+    const pdfDoc = await loadingTask.promise;
+    const numPages = Math.min(pdfDoc.numPages, maxPages);
+    const thumbnails: { pageNumber: number; dataUrl: string }[] = [];
+
+    for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 0.28 });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        thumbnails.push({
+          pageNumber: pageNum,
+          dataUrl: canvas.toDataURL('image/jpeg', 0.65),
+        });
+      }
+    }
+    return thumbnails;
+  } catch (err) {
+    console.error('Failed to generate PDF thumbnails:', err);
+    return [];
+  }
+}
+
+/**
+ * Rotate PDF pages by 90, 180, or 270 degrees (or individual page rotations)
  */
 export async function rotatePdfFile(
   file: File,
-  options: { angle?: number } = {},
+  options: { angle?: number; pageRotations?: Record<number, number> } = {},
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
   onProgress?.(15);
   const arrayBuffer = await file.arrayBuffer();
-  const angle = options.angle ?? 90;
+  const globalAngle = options.angle ?? 90;
+  const pageRotations = options.pageRotations;
 
   onProgress?.(40);
   const doc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
   const pages = doc.getPages();
 
+  let rotatedCount = 0;
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
-    const currentRotation = page.getRotation().angle;
-    page.setRotation(degrees((currentRotation + angle) % 360));
+    const angleDelta = pageRotations ? (pageRotations[i] ?? 0) : globalAngle;
+    if (angleDelta % 360 !== 0) {
+      const currentRotation = page.getRotation().angle;
+      page.setRotation(degrees((currentRotation + angleDelta) % 360));
+      rotatedCount++;
+    }
   }
 
   onProgress?.(80);
@@ -2262,7 +2447,11 @@ export async function rotatePdfFile(
     originalSize: file.size,
     processedSize: finalBlob.size,
     savingsPercentage: 0,
-    metadata: { pages: pages.length, rotation: angle },
+    metadata: {
+      pages: pages.length,
+      rotatedPages: pageRotations ? rotatedCount : pages.length,
+      rotationMode: pageRotations ? 'Selective Page Rotation' : `${globalAngle}° All Pages`,
+    },
   };
 }
 
@@ -2282,53 +2471,130 @@ function hexToRgb(hex: string) {
 }
 
 /**
- * Add text watermark to all PDF pages
+ * Add text or image/logo watermark to PDF pages
  */
 export async function addWatermarkToPdf(
   file: File,
   options: {
-    text: string;
+    type?: 'text' | 'image';
+    text?: string;
+    imageFile?: File;
     fontSize?: number;
     opacity?: number;
     rotation?: number;
     color?: string;
+    skipFirstPage?: boolean;
+    position?: 'center' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
   },
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
   onProgress?.(15);
   const arrayBuffer = await file.arrayBuffer();
   const doc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const pages = doc.getPages();
+
+  const isImageWatermark = options.type === 'image' && options.imageFile;
+  const skipFirst = Boolean(options.skipFirstPage);
+  const opacity = options.opacity ?? 0.35;
+  const angle = options.rotation ?? (isImageWatermark ? 0 : 45);
+  const position = options.position || 'center';
+
+  let embeddedImage: any = null;
+  let font: any = null;
+
+  if (isImageWatermark && options.imageFile) {
+    const imgBuffer = await options.imageFile.arrayBuffer();
+    const isPng =
+      options.imageFile.type === 'image/png' ||
+      options.imageFile.name.toLowerCase().endsWith('.png');
+    if (isPng) {
+      embeddedImage = await doc.embedPng(imgBuffer);
+    } else {
+      embeddedImage = await doc.embedJpg(imgBuffer);
+    }
+  } else {
+    font = await doc.embedFont(StandardFonts.HelveticaBold);
+  }
 
   const watermarkText = options.text || 'CONFIDENTIAL';
   const size = options.fontSize || 48;
-  const opacity = options.opacity ?? 0.35;
-  const angle = options.rotation ?? 45;
   const color = hexToRgb(options.color || '#ef4444');
 
-  for (let i = 0; i < pages.length; i++) {
+  const startIndex = skipFirst ? 1 : 0;
+
+  for (let i = startIndex; i < pages.length; i++) {
     const page = pages[i];
     const { width, height } = page.getSize();
-    const textWidth = font.widthOfTextAtSize(watermarkText, size);
-    const textHeight = font.heightAtSize(size);
 
-    // Approximate center with rotation
-    const rad = (angle * Math.PI) / 180;
-    const cos = Math.cos(rad);
-    const sin = Math.sin(rad);
-    const x = width / 2 - (textWidth / 2) * cos + (textHeight / 2) * sin;
-    const y = height / 2 - (textWidth / 2) * sin - (textHeight / 2) * cos;
+    if (embeddedImage) {
+      // Scale image to fit well as watermark (e.g. max width 220px or 35% page width)
+      const maxDim = Math.min(width * 0.4, 250);
+      const imgDims = embeddedImage.scaleToFit(maxDim, maxDim);
 
-    page.drawText(watermarkText, {
-      x,
-      y,
-      size,
-      font,
-      color,
-      rotate: degrees(angle),
-      opacity,
-    });
+      let x = width / 2 - imgDims.width / 2;
+      let y = height / 2 - imgDims.height / 2;
+
+      if (position === 'top-left') {
+        x = 40;
+        y = height - imgDims.height - 40;
+      } else if (position === 'top-right') {
+        x = width - imgDims.width - 40;
+        y = height - imgDims.height - 40;
+      } else if (position === 'bottom-left') {
+        x = 40;
+        y = 40;
+      } else if (position === 'bottom-right') {
+        x = width - imgDims.width - 40;
+        y = 40;
+      }
+
+      page.drawImage(embeddedImage, {
+        x,
+        y,
+        width: imgDims.width,
+        height: imgDims.height,
+        opacity,
+        rotate: degrees(angle),
+      });
+    } else if (font) {
+      const textWidth = font.widthOfTextAtSize(watermarkText, size);
+      const textHeight = font.heightAtSize(size);
+
+      let x = width / 2 - textWidth / 2;
+      let y = height / 2 - textHeight / 2;
+
+      if (angle !== 0) {
+        const rad = (angle * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        x = width / 2 - (textWidth / 2) * cos + (textHeight / 2) * sin;
+        y = height / 2 - (textWidth / 2) * sin - (textHeight / 2) * cos;
+      } else {
+        if (position === 'top-left') {
+          x = 40;
+          y = height - size - 40;
+        } else if (position === 'top-right') {
+          x = width - textWidth - 40;
+          y = height - size - 40;
+        } else if (position === 'bottom-left') {
+          x = 40;
+          y = 40;
+        } else if (position === 'bottom-right') {
+          x = width - textWidth - 40;
+          y = 40;
+        }
+      }
+
+      page.drawText(watermarkText, {
+        x,
+        y,
+        size,
+        font,
+        color,
+        rotate: degrees(angle),
+        opacity,
+      });
+    }
 
     onProgress?.(20 + Math.round(((i + 1) / pages.length) * 60));
   }
@@ -2348,12 +2614,17 @@ export async function addWatermarkToPdf(
     originalSize: file.size,
     processedSize: finalBlob.size,
     savingsPercentage: 0,
-    metadata: { pages: pages.length, watermarkText },
+    metadata: {
+      pages: pages.length,
+      watermarkType: isImageWatermark ? 'Logo / Image Watermark' : 'Text Watermark',
+      watermarkText: isImageWatermark ? options.imageFile?.name : watermarkText,
+      skipCoverPage: skipFirst ? 'Yes (Page 1 Excluded)' : 'No',
+    },
   };
 }
 
 /**
- * Add page numbers to all PDF pages
+ * Add page numbers to PDF pages (with skip cover page & custom start support)
  */
 export async function addPageNumbersToPdf(
   file: File,
@@ -2362,6 +2633,8 @@ export async function addPageNumbersToPdf(
     format?: 'Page X of Y' | 'X of Y' | 'Page X' | 'X';
     fontSize?: number;
     margin?: number;
+    skipFirstPage?: boolean;
+    startAtNumber?: number;
   } = {},
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
@@ -2377,16 +2650,21 @@ export async function addPageNumbersToPdf(
   const size = options.fontSize || 11;
   const margin = options.margin || 24;
   const textColor = rgb(0.25, 0.25, 0.25);
+  const skipFirst = Boolean(options.skipFirstPage);
+  const startAt = Math.max(1, options.startAtNumber || 1);
 
-  for (let i = 0; i < total; i++) {
+  const startIndex = skipFirst ? 1 : 0;
+  const effectiveTotal = skipFirst ? total - 1 : total;
+
+  for (let i = startIndex; i < total; i++) {
     const page = pages[i];
     const { width, height } = page.getSize();
-    const current = i + 1;
+    const currentNumber = startAt + (skipFirst ? i - 1 : i);
 
-    let text = `Page ${current} of ${total}`;
-    if (format === 'X of Y') text = `${current} of ${total}`;
-    else if (format === 'Page X') text = `Page ${current}`;
-    else if (format === 'X') text = `${current}`;
+    let text = `Page ${currentNumber} of ${effectiveTotal}`;
+    if (format === 'X of Y') text = `${currentNumber} of ${effectiveTotal}`;
+    else if (format === 'Page X') text = `Page ${currentNumber}`;
+    else if (format === 'X') text = `${currentNumber}`;
 
     const textWidth = font.widthOfTextAtSize(text, size);
     let x = width / 2 - textWidth / 2;
@@ -2432,7 +2710,12 @@ export async function addPageNumbersToPdf(
     originalSize: file.size,
     processedSize: finalBlob.size,
     savingsPercentage: 0,
-    metadata: { pages: total, style: format },
+    metadata: {
+      pages: total,
+      style: format,
+      skipCoverPage: skipFirst ? 'Yes' : 'No',
+      startNumber: startAt,
+    },
   };
 }
 
@@ -2532,7 +2815,7 @@ export async function protectPdfFile(
 
   onProgress?.(20);
   const base64Data = await fileToBase64(file);
-  const secret = 'mfSj1lSiIUJqPU8QoEMyA0aDF70hhpkp';
+  const secret = 'qQyytAFynf3iF9gOcaYRmEEECuwOLtH7';
 
   onProgress?.(45);
   const response = await fetch(`https://v2.convertapi.com/convert/pdf/to/encrypt?Secret=${secret}&StoreFile=true`, {
@@ -2597,7 +2880,7 @@ export async function unlockPdfFile(
 ): Promise<ProcessResult> {
   onProgress?.(20);
   const base64Data = await fileToBase64(file);
-  const secret = 'mfSj1lSiIUJqPU8QoEMyA0aDF70hhpkp';
+  const secret = 'qQyytAFynf3iF9gOcaYRmEEECuwOLtH7';
 
   const parameters: any[] = [
     {
