@@ -39,13 +39,21 @@ export async function mergePdfFiles(
   let totalInputPages = 0;
   let totalInputSize = 0;
 
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    totalInputSize += file.size;
-    const arrayBuffer = await file.arrayBuffer();
+  // Read all array buffers in parallel for maximum speed
+  const fileBuffers = await Promise.all(
+    files.map(async (file) => {
+      totalInputSize += file.size;
+      return { file, buffer: await file.arrayBuffer() };
+    })
+  );
+
+  onProgress?.(25);
+
+  for (let i = 0; i < fileBuffers.length; i++) {
+    const { buffer } = fileBuffers[i];
     
     // Load each document
-    const doc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+    const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
     const pageCount = doc.getPageCount();
     totalInputPages += pageCount;
 
@@ -55,15 +63,15 @@ export async function mergePdfFiles(
     copiedPages.forEach((page) => mergedPdf.addPage(page));
 
     // Progress updates
-    const currentPercent = Math.round(10 + ((i + 1) / files.length) * 75);
+    const currentPercent = Math.round(25 + ((i + 1) / fileBuffers.length) * 65);
     onProgress?.(currentPercent);
   }
 
-  onProgress?.(90);
+  onProgress?.(92);
   const mergedBytes = await mergedPdf.save({ useObjectStreams: true });
   onProgress?.(98);
 
-  const pdfBlob = new Blob([mergedBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+  const pdfBlob = new Blob([mergedBytes as any], { type: 'application/pdf' });
   const downloadUrl = URL.createObjectURL(pdfBlob);
   const outputFilename = `merged_document_${Date.now()}.pdf`;
 
@@ -99,22 +107,55 @@ export async function compressPdfFile(
   const level = options.level || 'recommended';
   onProgress?.(5);
 
-  let targetScale = 1.25;
-  let targetQuality = 0.65;
-  let maxDimension = 1400;
-
-  if (level === 'extreme') {
-    targetScale = 0.85;
-    targetQuality = 0.40;
-    maxDimension = 950;
-  } else if (level === 'low') {
-    targetScale = 1.55;
-    targetQuality = 0.82;
-    maxDimension = 1800;
-  }
-
   const arrayBuffer = await file.arrayBuffer();
   onProgress?.(15);
+
+  // FAST PATH: For recommended or low level, try ultra-fast structural stream optimization first (200-400ms)
+  if (level !== 'extreme') {
+    try {
+      const fastDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+      const streamBytes = await fastDoc.save({ useObjectStreams: true });
+      const streamBlob = new Blob([streamBytes as any], { type: 'application/pdf' });
+      const savedBytes = file.size - streamBlob.size;
+      const reductionRatio = savedBytes / file.size;
+
+      // If stream compression saved >= 10% or file is already reasonably compact, return immediately!
+      if (reductionRatio >= 0.10 || (reductionRatio > 0 && file.size < 800 * 1024)) {
+        onProgress?.(100);
+        const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+        const outName = sanitizeFilename(`${base}_compressed.pdf`);
+        const downloadUrl = URL.createObjectURL(streamBlob);
+        return {
+          blob: streamBlob,
+          downloadUrl,
+          filename: outName,
+          originalSize: file.size,
+          processedSize: streamBlob.size,
+          savingsPercentage: Math.max(1, Math.round(reductionRatio * 100)),
+          metadata: {
+            pages: fastDoc.getPageCount(),
+            compressionLevel: `${level} (Lossless Vector Stream)`,
+          },
+        };
+      }
+    } catch (e) {
+      // Continue to visual downsampling
+    }
+  }
+
+  let targetScale = 0.85;
+  let targetQuality = 0.65;
+  let maxDimension = 1100;
+
+  if (level === 'extreme') {
+    targetScale = 0.70;
+    targetQuality = 0.40;
+    maxDimension = 800;
+  } else if (level === 'low') {
+    targetScale = 1.0;
+    targetQuality = 0.80;
+    maxDimension = 1400;
+  }
 
   try {
     const loadingTask = pdfjsLib.getDocument({
@@ -158,9 +199,22 @@ export async function compressPdfFile(
         viewport,
       }).promise;
 
-      // Convert canvas to compressed JPEG directly via Data URL
-      const jpgDataUrl = canvas.toDataURL('image/jpeg', targetQuality);
-      const embeddedJpg = await newPdf.embedJpg(jpgDataUrl);
+      // Convert canvas to binary ArrayBuffer without slow base64 strings
+      const jpgBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
+        canvas.toBlob(
+          async (blob) => {
+            if (blob) {
+              resolve(await blob.arrayBuffer());
+            } else {
+              reject(new Error('Failed to encode page image'));
+            }
+          },
+          'image/jpeg',
+          targetQuality
+        );
+      });
+
+      const embeddedJpg = await newPdf.embedJpg(jpgBuffer);
 
       // Preserve exact original page dimensions so layout remains identical
       const newPage = newPdf.addPage([origW, origH]);
@@ -178,24 +232,25 @@ export async function compressPdfFile(
       const currentPercent = Math.round(15 + (pageNum / numPages) * 75);
       onProgress?.(currentPercent);
 
-      // Yield to browser event loop
-      await new Promise((r) => setTimeout(r, 10));
+      // Yield smoothly every few pages without blocking
+      if (pageNum % 4 === 0) {
+        await new Promise((r) => setTimeout(r, 0));
+      }
     }
 
     onProgress?.(92);
     const compressedBytes = await newPdf.save({ useObjectStreams: true });
     onProgress?.(98);
 
-    let finalBlob = new Blob([compressedBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+    let finalBlob = new Blob([compressedBytes as any], { type: 'application/pdf' });
     let processedSize = finalBlob.size;
 
-    // In case the input PDF was already tiny pure-vector text (e.g. 5KB) and rasterization increased it,
-    // fallback to clean stream optimization
+    // Fallback if rasterization increased file size
     if (processedSize >= file.size) {
       const fallbackDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
       const streamBytes = await fallbackDoc.save({ useObjectStreams: true });
       if (streamBytes.length < processedSize) {
-        finalBlob = new Blob([streamBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+        finalBlob = new Blob([streamBytes as any], { type: 'application/pdf' });
         processedSize = finalBlob.size;
       }
     }
@@ -308,9 +363,15 @@ export async function splitPdfFile(
     }
 
     onProgress?.(85);
-    const zipBlob = await zip.generateAsync({ type: 'blob' }, (meta) => {
-      onProgress?.(85 + Math.floor(meta.percent * 0.12));
-    });
+    const zipBlob = await zip.generateAsync(
+      {
+        type: 'blob',
+        compression: 'STORE',
+      },
+      (meta) => {
+        onProgress?.(85 + Math.floor(meta.percent * 0.12));
+      }
+    );
 
     const outName =
       mode === 'all'
@@ -472,8 +533,7 @@ export async function convertPdfToJpg(
     onProgress?.(92);
     const zipBlob = await zip.generateAsync({
       type: 'blob',
-      compression: 'DEFLATE',
-      compressionOptions: { level: 6 },
+      compression: 'STORE',
     });
 
     onProgress?.(100);
@@ -1576,12 +1636,11 @@ const CONVERT_API_SECRET = 'qQyytAFynf3iF9gOcaYRmEEECuwOLtH7';
 
 function base64ToBlob(base64: string, mime: string = 'application/pdf'): Blob {
   const binaryString = atob(base64);
-  const len = binaryString.length;
-  const bytes = new Uint8Array(len);
-  for (let i = 0; i < len; i++) {
+  const bytes = new Uint8Array(binaryString.length);
+  for (let i = 0; i < binaryString.length; i++) {
     bytes[i] = binaryString.charCodeAt(i);
   }
-  return new Blob([bytes.buffer], { type: mime });
+  return new Blob([bytes], { type: mime });
 }
 const base64ToPdfBlob = (b: string) => base64ToBlob(b, 'application/pdf');
 
@@ -2188,7 +2247,7 @@ export async function convertPdfToWord(
   const pdfDoc = await loadingTask.promise;
   const numPages = pdfDoc.numPages;
 
-  let fullHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;line-height:1.6;padding:24px;">';
+  let fullHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:\'Segoe UI\', \'Nirmala UI\', Mangal, \'Noto Sans Devanagari\', Arial, sans-serif;line-height:1.6;padding:24px;">';
 
   for (let p = 1; p <= numPages; p++) {
     const page = await pdfDoc.getPage(p);
@@ -2208,7 +2267,10 @@ export async function convertPdfToWord(
     const sortedYs = Object.keys(lineMap).map(Number).sort((a, b) => b - a);
     for (const y of sortedYs) {
       const lineItems = lineMap[y].sort((a, b) => a.x - b.x);
-      const lineStr = lineItems.map((item) => escapeHtml(item.text)).join('&nbsp;&nbsp;');
+      // Clean up standalone dotted circle glyphs (\u25CC) and normalize Devanagari/Unicode ligatures
+      const lineStr = lineItems
+        .map((item) => escapeHtml(item.text.replace(/\u25CC/g, '').normalize('NFC')))
+        .join('&nbsp;&nbsp;');
       pageText += `<p style="margin:4px 0;line-height:1.5;">${lineStr}</p>`;
     }
     pageText += `</div>`;
