@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Search, Sun, Moon, Menu, X } from 'lucide-react';
 import { HEADER_NAV_ITEMS } from '../../data/navigation';
 import { Theme } from '../../types/theme';
-import { ProfessionalDiwaliDiya } from './ProfessionalDiwaliDiya';
 
 interface HeaderProps {
   currentPath: string;
@@ -30,17 +29,8 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-surface-darker/80 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-200">
       <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 lg:gap-4">
-        {/* Brand Logo with Professional Glowing Diya on Left */}
+        {/* Brand Logo */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-          {/* Professional Animated Diya on the LEFT of the Q Logo */}
-          <ProfessionalDiwaliDiya
-            onClick={() => {
-              if (typeof window !== 'undefined') {
-                window.dispatchEvent(new CustomEvent('trigger-diwali-celebration'));
-              }
-            }}
-          />
-
           {/* QuickVero Logo & Name */}
           <button
             onClick={() => handleLinkClick('/')}
