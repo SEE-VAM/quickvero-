@@ -316,6 +316,7 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
 
                   {tool.id === 'rotate-pdf' && (
                     <RotatePdfControls
+                      file={selectedFile}
                       onRotate={(opts) => executeProcessing(opts)}
                       isProcessing={false}
                     />

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Hash, Sparkles, Layout } from 'lucide-react';
+import { Hash, Sparkles, Layout, CheckCircle2 } from 'lucide-react';
 
 interface PageNumbersPdfControlsProps {
   onAddPageNumbers: (options: {
@@ -7,6 +7,8 @@ interface PageNumbersPdfControlsProps {
     format: 'Page X of Y' | 'X of Y' | 'Page X' | 'X';
     fontSize: number;
     margin: number;
+    skipFirstPage?: boolean;
+    startAtNumber?: number;
   }) => void;
   isProcessing: boolean;
 }
@@ -18,6 +20,8 @@ export const PageNumbersPdfControls: React.FC<PageNumbersPdfControlsProps> = ({
   const [position, setPosition] = useState<'bottom-center' | 'bottom-right' | 'bottom-left' | 'top-right' | 'top-center'>('bottom-center');
   const [format, setFormat] = useState<'Page X of Y' | 'X of Y' | 'Page X' | 'X'>('Page X of Y');
   const [fontSize, setFontSize] = useState<number>(11);
+  const [skipFirstPage, setSkipFirstPage] = useState<boolean>(false);
+  const [startAtNumber, setStartAtNumber] = useState<number>(1);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,11 +30,14 @@ export const PageNumbersPdfControls: React.FC<PageNumbersPdfControlsProps> = ({
       format,
       fontSize,
       margin: 24,
+      skipFirstPage,
+      startAtNumber,
     });
   };
 
   return (
     <form onSubmit={handleSubmit} className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-subtle space-y-6">
+      {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-900 dark:text-white">
         <div className="flex items-center gap-2">
           <Hash className="w-4 h-4 text-sky-500" />
@@ -42,11 +49,12 @@ export const PageNumbersPdfControls: React.FC<PageNumbersPdfControlsProps> = ({
       </div>
 
       <div className="space-y-4">
+        {/* Position Grid */}
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
             Page Number Position
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
             {[
               { id: 'bottom-center', label: 'Bottom Center' },
               { id: 'bottom-right', label: 'Bottom Right' },
@@ -58,7 +66,7 @@ export const PageNumbersPdfControls: React.FC<PageNumbersPdfControlsProps> = ({
                 key={pos.id}
                 type="button"
                 onClick={() => setPosition(pos.id as any)}
-                className={`py-2 px-3 rounded-xl border text-xs font-medium transition-all ${
+                className={`py-2 px-3 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
                   position === pos.id
                     ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 ring-2 ring-sky-500/20'
                     : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -70,6 +78,7 @@ export const PageNumbersPdfControls: React.FC<PageNumbersPdfControlsProps> = ({
           </div>
         </div>
 
+        {/* Style & Font Size */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
@@ -103,11 +112,47 @@ export const PageNumbersPdfControls: React.FC<PageNumbersPdfControlsProps> = ({
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-400">
-          Page numbers are automatically rendered on every page of your PDF without modifying existing text or margins.
+        {/* Start Number & Skip Cover Page (iLovePDF Style) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
+            <div>
+              <p className="text-xs font-bold text-slate-900 dark:text-white">
+                Skip Cover Page
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Don't number page 1 (cover / title).
+              </p>
+            </div>
+            <input
+              type="checkbox"
+              checked={skipFirstPage}
+              onChange={(e) => setSkipFirstPage(e.target.checked)}
+              className="w-4 h-4 text-sky-600 rounded cursor-pointer accent-sky-600"
+            />
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
+            <div>
+              <p className="text-xs font-bold text-slate-900 dark:text-white">
+                First Number
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Number to start counting from.
+              </p>
+            </div>
+            <input
+              type="number"
+              min={1}
+              max={9999}
+              value={startAtNumber}
+              onChange={(e) => setStartAtNumber(Math.max(1, parseInt(e.target.value) || 1))}
+              className="w-16 px-2.5 py-1 text-xs font-bold text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+          </div>
         </div>
       </div>
 
+      {/* Action Button */}
       <button
         type="submit"
         disabled={isProcessing}

@@ -150,7 +150,7 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     id: 'image-resizer',
-    name: 'Image Resizer',
+    name: 'Photo & Signature Resizer (Exact Pixels & KB)',
     slug: 'image-resizer',
     category: 'image',
     route: '/tools/image-resizer',
@@ -179,16 +179,20 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'How do I prevent my photo from stretching?',
-        answer: 'Keep the "Lock Aspect Ratio" link active. When active, modifying the width will automatically recalculate the proportional height.'
+        question: 'How do I resize signature for RRB JE to exact 140x60 pixels and under 20KB?',
+        answer: 'Select your signature photo, click the one-click RRB JE / SSC Sign (140x60 px) preset button, and QuickVero will automatically set dimensions to 140x60 pixels and compress the file size strictly between 10 KB and 20 KB.'
+      },
+      {
+        question: 'How do I resize photo for SSC CGL, CHSL, and MTS forms to 20KB - 50KB?',
+        answer: 'Upload your passport photo, click the Govt Exam Photo (200x230 px) preset, and download an official sharp photo fitted strictly within the 20KB to 50KB limit required by the SSC application portal.'
+      },
+      {
+        question: 'Can I resize photos by exact pixels, millimeters, and file size in KB?',
+        answer: 'Yes! You can enter custom pixel dimensions, millimeter scales for print passport applications, and set maximum KB thresholds with bicubic smoothing.'
       },
       {
         question: 'Does enlarging an image make it blurry?',
         answer: 'Enlarging a low-resolution image beyond its native dimensions can introduce softness. However, scaling down produces ultra-crisp, sharp results.'
-      },
-      {
-        question: 'Does this tool support PNG transparency?',
-        answer: 'Yes! When you export as PNG or WebP, transparency channels are preserved perfectly.'
       }
     ]
   },
@@ -494,7 +498,7 @@ export const TOOLS: ToolDefinition[] = [
   },
   {
     id: 'audio-extractor',
-    name: 'Audio Extractor',
+    name: 'Sound & Audio Extractor',
     slug: 'audio-extractor',
     category: 'video',
     route: '/tools/audio-extractor',
@@ -515,7 +519,22 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download audio', description: 'Save your extracted audio track.' }
     ],
     faqs: [
-      { question: 'Can I extract audio from 4K videos?', answer: 'Yes! Only the audio stream is parsed, making the process fast even on large video files.' }
+      {
+        question: 'How to extract sound from video online for free?',
+        answer: 'Upload your video file (MP4, WebM, MOV, or MKV) to QuickVero Sound Extractor. Click Extract Audio and download your crisp 320kbps MP3 file in 2 seconds without installing any apps or software.'
+      },
+      {
+        question: 'Can I extract sound from Instagram Reels, TikTok, or YouTube clips?',
+        answer: 'Yes! Simply save your reel or video clip on your device, upload it to QuickVero, and extract the background music or voiceover directly to pristine MP3.'
+      },
+      {
+        question: 'What is the audio quality of the extracted sound file?',
+        answer: 'QuickVero performs direct stream demuxing with high-bitrate 320kbps MP3 and uncompressed lossless WAV output, preserving 100% of the original audio fidelity with zero distortion.'
+      },
+      {
+        question: 'Is this sound extractor free and private?',
+        answer: 'Yes, 100% free with unlimited extractions. Your video never gets uploaded to any remote server; all extraction happens locally in your device browser for maximum privacy.'
+      }
     ]
   },
 
