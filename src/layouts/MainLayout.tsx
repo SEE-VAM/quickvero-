@@ -4,6 +4,7 @@ import { Footer } from '../components/common/Footer';
 import { SearchModal } from '../components/common/SearchModal';
 import { Toast, ToastMessage } from '../components/common/Toast';
 import { CookieConsent } from '../components/common/CookieConsent';
+import { ChhathPujaAnimation } from '../components/common/ChhathPujaAnimation';
 import { useTheme } from '../hooks/useTheme';
 import { useSearch } from '../hooks/useSearch';
 import { useRecentTools } from '../hooks/useRecentTools';
@@ -36,6 +37,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-light text-slate-900 dark:bg-surface-darker dark:text-slate-100 transition-colors duration-200">
+      {/* Festive Chhath Puja Animation: Left Soop, Right Arghya & Center Surya Dev */}
+      <ChhathPujaAnimation />
+
       {/* Sticky Header */}
       <Header
         currentPath={currentPath}
