@@ -1645,6 +1645,93 @@ function base64ToBlob(base64: string, mime: string = 'application/pdf'): Blob {
 const base64ToPdfBlob = (b: string) => base64ToBlob(b, 'application/pdf');
 
 /**
+ * Robust ConvertAPI executor with real upload progress tracking and smooth processing tickers
+ */
+async function callConvertApiWithProgress(
+  endpoint: string,
+  file: File,
+  mimeType: string,
+  onProgress?: (percent: number) => void
+): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', endpoint);
+    xhr.setRequestHeader('Authorization', `Bearer ${CONVERT_API_SECRET}`);
+    xhr.timeout = 180000; // 3 minutes timeout for large documents
+
+    onProgress?.(5);
+
+    // Track real network upload progress from 5% to 75%
+    xhr.upload.onprogress = (evt) => {
+      if (evt.lengthComputable && evt.total > 0) {
+        const uploadPercent = evt.loaded / evt.total;
+        const mapped = Math.round(5 + uploadPercent * 70); // 5% -> 75%
+        onProgress?.(mapped);
+      }
+    };
+
+    // When upload finishes, smoothly progress from 75% to 96% while ConvertAPI processes
+    let processTicker: any = null;
+    let procProgress = 75;
+    xhr.upload.onload = () => {
+      onProgress?.(76);
+      processTicker = setInterval(() => {
+        if (procProgress < 96) {
+          procProgress += 1;
+          onProgress?.(procProgress);
+        }
+      }, 700);
+    };
+
+    xhr.onload = async () => {
+      if (processTicker) clearInterval(processTicker);
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const data = JSON.parse(xhr.responseText);
+          const fileObj = data.Files?.[0];
+          if (!fileObj) {
+            return reject(new Error('No converted file returned by conversion engine.'));
+          }
+
+          onProgress?.(98);
+
+          if (fileObj.Url) {
+            const dlRes = await fetch(fileObj.Url);
+            const blob = await dlRes.blob();
+            onProgress?.(100);
+            resolve(blob);
+          } else if (fileObj.FileData) {
+            const blob = base64ToBlob(fileObj.FileData, mimeType);
+            onProgress?.(100);
+            resolve(blob);
+          } else {
+            reject(new Error('No valid download URL or file data received.'));
+          }
+        } catch (err) {
+          reject(err);
+        }
+      } else {
+        reject(new Error(`ConvertAPI returned HTTP ${xhr.status}: ${xhr.responseText?.slice(0, 300)}`));
+      }
+    };
+
+    xhr.onerror = () => {
+      if (processTicker) clearInterval(processTicker);
+      reject(new Error('Network connection error during conversion request.'));
+    };
+
+    xhr.ontimeout = () => {
+      if (processTicker) clearInterval(processTicker);
+      reject(new Error('Conversion request timed out. Please try a smaller file or split pages.'));
+    };
+
+    const fd = new FormData();
+    fd.append('File', file, file.name);
+    xhr.send(fd);
+  });
+}
+
+/**
  * Convert a .docx / .doc Word file to PDF using ConvertAPI (Microsoft Office engine)
  * with automatic fallback to DOM renderer if offline.
  */
@@ -1652,69 +1739,33 @@ export async function convertWordToPdf(
   file: File,
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  let currentProg = 15;
-  onProgress?.(currentProg);
-  const progTimer = setInterval(() => {
-    if (currentProg < 88) {
-      currentProg += Math.floor(Math.random() * 15) + 10;
-      onProgress?.(Math.min(88, currentProg));
-    }
-  }, 250);
-
-  // 1. Primary Engine: High-fidelity Microsoft Office API
+  // 1. Primary Engine: High-fidelity Microsoft Office API with real progress
   try {
     const ext = file.name.toLowerCase().endsWith('.doc') && !file.name.toLowerCase().endsWith('.docx') ? 'doc' : 'docx';
-    const fd = new FormData();
-    fd.append('File', file, file.name);
+    const pdfBlob = await callConvertApiWithProgress(
+      `https://v2.convertapi.com/convert/${ext}/to/pdf?StoreFile=true`,
+      file,
+      'application/pdf',
+      onProgress
+    );
 
-    const res = await fetch(`https://v2.convertapi.com/convert/${ext}/to/pdf?StoreFile=false`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${CONVERT_API_SECRET}`,
-      },
-      body: fd,
-    });
+    const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+    const outName = sanitizeFilename(`${base}.pdf`);
+    const downloadUrl = URL.createObjectURL(pdfBlob);
 
-    if (res.ok) {
-      const data = await res.json();
-      const fileObj = data.Files?.[0];
+    onProgress?.(100);
 
-      if (fileObj) {
-        let pdfBlob: Blob;
-        if (fileObj.FileData) {
-          pdfBlob = base64ToPdfBlob(fileObj.FileData);
-        } else if (fileObj.Url) {
-          const dlRes = await fetch(fileObj.Url);
-          pdfBlob = await dlRes.blob();
-        } else {
-          throw new Error('No valid file output returned by conversion engine');
-        }
-
-        clearInterval(progTimer);
-        const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-        const outName = sanitizeFilename(`${base}.pdf`);
-        const downloadUrl = URL.createObjectURL(pdfBlob);
-
-        onProgress?.(100);
-
-        return {
-          blob: pdfBlob,
-          downloadUrl,
-          filename: outName,
-          originalSize: file.size,
-          processedSize: pdfBlob.size,
-          savingsPercentage: 0,
-          metadata: { engine: 'microsoft-office', quality: '100% vector' },
-        };
-      }
-    } else {
-      const errTxt = await res.text();
-      console.warn('ConvertAPI Word to PDF returned error status:', res.status, errTxt);
-    }
+    return {
+      blob: pdfBlob,
+      downloadUrl,
+      filename: outName,
+      originalSize: file.size,
+      processedSize: pdfBlob.size,
+      savingsPercentage: 0,
+      metadata: { engine: 'microsoft-office', quality: '100% vector' },
+    };
   } catch (apiErr) {
     console.warn('ConvertAPI request failed, switching to local renderer:', apiErr);
-  } finally {
-    clearInterval(progTimer);
   }
 
   // 2. Fallback Engine: In-browser DOM rendering
@@ -1870,58 +1921,31 @@ export async function convertExcelToPdf(
 ): Promise<ProcessResult> {
   onProgress?.(5);
 
-  // 1. Primary Engine: High-fidelity Microsoft Excel API
+  // 1. Primary Engine: High-fidelity Microsoft Excel API with real progress
   try {
     const ext = file.name.toLowerCase().endsWith('.xls') && !file.name.toLowerCase().endsWith('.xlsx') ? 'xls' : 'xlsx';
-    const fd = new FormData();
-    fd.append('File', file, file.name);
+    const pdfBlob = await callConvertApiWithProgress(
+      `https://v2.convertapi.com/convert/${ext}/to/pdf?StoreFile=true`,
+      file,
+      'application/pdf',
+      onProgress
+    );
 
-    onProgress?.(25);
+    const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+    const outName = sanitizeFilename(`${base}.pdf`);
+    const downloadUrl = URL.createObjectURL(pdfBlob);
 
-    const res = await fetch(`https://v2.convertapi.com/convert/${ext}/to/pdf?StoreFile=false`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${CONVERT_API_SECRET}`,
-      },
-      body: fd,
-    });
+    onProgress?.(100);
 
-    if (res.ok) {
-      onProgress?.(75);
-      const data = await res.json();
-      const fileObj = data.Files?.[0];
-
-      if (fileObj) {
-        let pdfBlob: Blob;
-        if (fileObj.Url) {
-          const dlRes = await fetch(fileObj.Url);
-          pdfBlob = await dlRes.blob();
-        } else if (fileObj.FileData) {
-          pdfBlob = base64ToPdfBlob(fileObj.FileData);
-        } else {
-          throw new Error('No valid file output returned by conversion engine');
-        }
-
-        const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-        const outName = sanitizeFilename(`${base}.pdf`);
-        const downloadUrl = URL.createObjectURL(pdfBlob);
-
-        onProgress?.(100);
-
-        return {
-          blob: pdfBlob,
-          downloadUrl,
-          filename: outName,
-          originalSize: file.size,
-          processedSize: pdfBlob.size,
-          savingsPercentage: 0,
-          metadata: { engine: 'microsoft-excel', quality: '100% vector' },
-        };
-      }
-    } else {
-      const errTxt = await res.text();
-      console.warn('ConvertAPI Excel to PDF returned error status:', res.status, errTxt);
-    }
+    return {
+      blob: pdfBlob,
+      downloadUrl,
+      filename: outName,
+      originalSize: file.size,
+      processedSize: pdfBlob.size,
+      savingsPercentage: 0,
+      metadata: { engine: 'microsoft-excel', quality: '100% vector' },
+    };
   } catch (apiErr) {
     console.warn('ConvertAPI request failed for Excel, switching to local renderer:', apiErr);
   }
@@ -2170,75 +2194,36 @@ export async function convertPdfToWord(
   file: File,
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  let currentProg = 15;
-  onProgress?.(currentProg);
-  const progTimer = setInterval(() => {
-    if (currentProg < 88) {
-      currentProg += Math.floor(Math.random() * 15) + 10;
-      onProgress?.(Math.min(88, currentProg));
-    }
-  }, 250);
-
-  // 1. Primary Engine: ConvertAPI (high-fidelity Word docx output)
+  // 1. Primary Engine: ConvertAPI (high-fidelity Word docx output with real-time network upload progress)
   try {
-    const fd = new FormData();
-    fd.append('File', file, file.name);
+    const docxBlob = await callConvertApiWithProgress(
+      'https://v2.convertapi.com/convert/pdf/to/docx?StoreFile=true',
+      file,
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      onProgress
+    );
 
-    const res = await fetch('https://v2.convertapi.com/convert/pdf/to/docx?StoreFile=false', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${CONVERT_API_SECRET}`,
-      },
-      body: fd,
-    });
+    const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+    const outName = sanitizeFilename(`${base}.docx`);
+    const downloadUrl = URL.createObjectURL(docxBlob);
 
-    if (res.ok) {
-      const data = await res.json();
-      const fileObj = data.Files?.[0];
+    onProgress?.(100);
 
-      if (fileObj) {
-        let docxBlob: Blob;
-        if (fileObj.FileData) {
-          docxBlob = base64ToBlob(
-            fileObj.FileData,
-            'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-          );
-        } else if (fileObj.Url) {
-          const dlRes = await fetch(fileObj.Url);
-          docxBlob = await dlRes.blob();
-        } else {
-          throw new Error('No valid file output returned by conversion engine');
-        }
-
-        clearInterval(progTimer);
-        const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-        const outName = sanitizeFilename(`${base}.docx`);
-        const downloadUrl = URL.createObjectURL(docxBlob);
-
-        onProgress?.(100);
-
-        return {
-          blob: docxBlob,
-          downloadUrl,
-          filename: outName,
-          originalSize: file.size,
-          processedSize: docxBlob.size,
-          savingsPercentage: 0,
-          metadata: { engine: 'microsoft-word', quality: '100% editable' },
-        };
-      }
-    } else {
-      const errTxt = await res.text();
-      console.warn('ConvertAPI PDF to Word returned error status:', res.status, errTxt);
-    }
+    return {
+      blob: docxBlob,
+      downloadUrl,
+      filename: outName,
+      originalSize: file.size,
+      processedSize: docxBlob.size,
+      savingsPercentage: 0,
+      metadata: { engine: 'microsoft-word', quality: '100% editable' },
+    };
   } catch (apiErr) {
     console.warn('ConvertAPI request failed for PDF to Word, switching to local text extractor:', apiErr);
-  } finally {
-    clearInterval(progTimer);
   }
 
   // 2. Fallback Engine: In-browser text extraction to formatted Word document
-  onProgress?.(50);
+  onProgress?.(78);
   const arrayBuffer = await file.arrayBuffer();
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(arrayBuffer),
@@ -2275,7 +2260,11 @@ export async function convertPdfToWord(
     }
     pageText += `</div>`;
     fullHtml += pageText;
-    onProgress?.(50 + Math.round((p / numPages) * 45));
+    onProgress?.(78 + Math.round((p / numPages) * 20));
+
+    if (p % 5 === 0) {
+      await new Promise((r) => setTimeout(r, 0));
+    }
   }
   fullHtml += '</body></html>';
 
@@ -2307,68 +2296,36 @@ export async function convertPdfToExcel(
   file: File,
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
-  onProgress?.(10);
-
-  // 1. Primary Engine: ConvertAPI
+  // 1. Primary Engine: ConvertAPI with real-time network upload progress
   try {
-    const fd = new FormData();
-    fd.append('File', file, file.name);
+    const xlsxBlob = await callConvertApiWithProgress(
+      'https://v2.convertapi.com/convert/pdf/to/xlsx?StoreFile=true',
+      file,
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      onProgress
+    );
 
-    onProgress?.(30);
+    const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+    const outName = sanitizeFilename(`${base}.xlsx`);
+    const downloadUrl = URL.createObjectURL(xlsxBlob);
 
-    const res = await fetch('https://v2.convertapi.com/convert/pdf/to/xlsx?StoreFile=false', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${CONVERT_API_SECRET}`,
-      },
-      body: fd,
-    });
+    onProgress?.(100);
 
-    if (res.ok) {
-      onProgress?.(80);
-      const data = await res.json();
-      const fileObj = data.Files?.[0];
-
-      if (fileObj) {
-        let xlsxBlob: Blob;
-        if (fileObj.Url) {
-          const dlRes = await fetch(fileObj.Url);
-          xlsxBlob = await dlRes.blob();
-        } else if (fileObj.FileData) {
-          xlsxBlob = base64ToBlob(
-            fileObj.FileData,
-            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-          );
-        } else {
-          throw new Error('No valid file output returned by conversion engine');
-        }
-
-        const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-        const outName = sanitizeFilename(`${base}.xlsx`);
-        const downloadUrl = URL.createObjectURL(xlsxBlob);
-
-        onProgress?.(100);
-
-        return {
-          blob: xlsxBlob,
-          downloadUrl,
-          filename: outName,
-          originalSize: file.size,
-          processedSize: xlsxBlob.size,
-          savingsPercentage: 0,
-          metadata: { engine: 'microsoft-excel', quality: '100% spreadsheet' },
-        };
-      }
-    } else {
-      const errTxt = await res.text();
-      console.warn('ConvertAPI PDF to Excel returned error status:', res.status, errTxt);
-    }
+    return {
+      blob: xlsxBlob,
+      downloadUrl,
+      filename: outName,
+      originalSize: file.size,
+      processedSize: xlsxBlob.size,
+      savingsPercentage: 0,
+      metadata: { engine: 'microsoft-excel', quality: '100% spreadsheet' },
+    };
   } catch (apiErr) {
     console.warn('ConvertAPI request failed for PDF to Excel, switching to local table extractor:', apiErr);
   }
 
   // 2. Fallback Engine: In-browser table extraction to SheetJS XLSX
-  onProgress?.(50);
+  onProgress?.(78);
   const [{ utils, write }] = await Promise.all([import('xlsx')]);
   const arrayBuffer = await file.arrayBuffer();
   const loadingTask = pdfjsLib.getDocument({

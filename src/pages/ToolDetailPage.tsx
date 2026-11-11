@@ -411,7 +411,16 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
                       disabled
                     />
                   )}
-                  <ProgressBar progress={progress} label={`Processing with ${tool.name}...`} />
+                  <ProgressBar
+                    progress={progress}
+                    label={
+                      progress < 75
+                        ? `Uploading & reading file (${progress}%)...`
+                        : progress < 98
+                        ? `Converting with ${tool.name}...`
+                        : 'Finalizing download...'
+                    }
+                  />
                 </div>
               )}
 
