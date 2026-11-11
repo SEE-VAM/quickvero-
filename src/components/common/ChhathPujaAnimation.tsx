@@ -31,7 +31,7 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
         particleCount: 50,
         angle: 60,
         spread: 65,
-        origin: { x: 0.1, y: 0.75 },
+        origin: { x: 0.12, y: 0.5 },
         colors,
       });
 
@@ -40,7 +40,7 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
         particleCount: 50,
         angle: 120,
         spread: 65,
-        origin: { x: 0.9, y: 0.75 },
+        origin: { x: 0.88, y: 0.5 },
         colors,
       });
 
@@ -178,7 +178,7 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
       >
         <div className="relative w-6 h-6 sm:w-7 sm:h-7 shrink-0 flex items-center justify-center">
           <img
-            src="/chhath-sun.png"
+            src="/chhath-sun.png?v=3"
             alt="Surya Dev"
             className="w-full h-full object-contain animate-chhath-sun-spin animate-chhath-sun-glow"
           />
@@ -192,10 +192,10 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
         </div>
       </div>
 
-      {/* 2. LEFT SIDE DEVOTEE: Standing in Holy River with Bamboo Soop Offerings */}
+      {/* 2. LEFT SIDE DEVOTEE: Flanking Hero Section with Bamboo Soop Offerings */}
       <div
-        className={`fixed bottom-0 left-0 sm:left-3 z-30 pointer-events-none select-none transition-all duration-700 ease-out ${
-          hasEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+        className={`absolute top-20 sm:top-24 md:top-28 left-1 sm:left-3 md:left-6 lg:left-8 xl:left-12 z-20 pointer-events-none select-none transition-all duration-700 ease-out hidden sm:block ${
+          hasEntered ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
         } ${className}`}
       >
         <div
@@ -204,34 +204,34 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
           title="🙏 जय छठी मइया! Click for Auspicious Flowers Shower!"
         >
           {/* Animated Incense Smoke particles above the Soop */}
-          <div className="absolute top-12 right-24 pointer-events-none">
+          <div className="absolute top-10 sm:top-14 right-16 sm:right-20 pointer-events-none">
             <span className="block w-1.5 h-1.5 rounded-full bg-amber-200/70 animate-chhath-smoke" />
             <span className="block w-1 h-1 rounded-full bg-orange-200/60 animate-chhath-smoke [animation-delay:0.8s] ml-1 -mt-1" />
           </div>
 
-          {/* Devotee Figure bobbing in water */}
-          <div className="animate-chhath-bob w-[140px] sm:w-[190px] md:w-[220px] max-w-[34vw] transition-transform duration-200 group-hover:scale-105">
+          {/* Devotee Figure bobbing gently in holy water */}
+          <div className="animate-chhath-bob w-[125px] sm:w-[155px] md:w-[190px] lg:w-[225px] xl:w-[250px] transition-transform duration-300 group-hover:scale-105">
             <img
-              src="/chhath-left.png"
+              src="/chhath-left.png?v=3"
               alt="Chhath Puja Soop Arpan"
-              className="w-full h-auto drop-shadow-[0_4px_12px_rgba(245,158,11,0.35)]"
+              className="w-full h-auto drop-shadow-[0_8px_20px_rgba(245,158,11,0.3)]"
             />
           </div>
 
           {/* Holy River Wave Ripple at Base */}
-          <div className="absolute -bottom-1 left-0 right-0 h-4 sm:h-5 bg-gradient-to-r from-blue-500/40 via-cyan-400/50 to-blue-500/30 rounded-t-full blur-[1px] animate-chhath-water" />
+          <div className="absolute -bottom-1 left-0 right-0 h-3 sm:h-4 bg-gradient-to-r from-blue-500/30 via-cyan-400/40 to-blue-500/25 rounded-t-full blur-[1px] animate-chhath-water" />
 
           {/* Hover / Tap Badge */}
-          <div className="absolute -top-3 left-4 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-md border border-amber-500/30 whitespace-nowrap pointer-events-none">
+          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-md border border-amber-500/30 whitespace-nowrap pointer-events-none">
             🙏 सूप अर्पण • ॐ सूर्याय नमः
           </div>
         </div>
       </div>
 
-      {/* 3. RIGHT SIDE DEVOTEE: Offering Holy Water (Arghya) with Kalash */}
+      {/* 3. RIGHT SIDE DEVOTEE: Flanking Hero Section with Kalash Jal Arghya */}
       <div
-        className={`fixed bottom-0 right-0 sm:right-3 z-30 pointer-events-none select-none transition-all duration-700 ease-out ${
-          hasEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+        className={`absolute top-20 sm:top-24 md:top-28 right-1 sm:right-3 md:right-6 lg:left-auto lg:right-8 xl:right-12 z-20 pointer-events-none select-none transition-all duration-700 ease-out hidden sm:block ${
+          hasEntered ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-8'
         } ${className}`}
       >
         <div
@@ -241,7 +241,7 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
         >
           {/* Animated Holy Water (Arghya) Stream Overlay */}
           <svg
-            className="absolute top-[88px] sm:top-[120px] left-[52px] sm:left-[70px] w-6 h-28 sm:h-36 pointer-events-none overflow-visible"
+            className="absolute top-[75px] sm:top-[95px] md:top-[115px] left-[40px] sm:left-[52px] md:left-[64px] w-6 h-28 sm:h-36 pointer-events-none overflow-visible"
             viewBox="0 0 24 100"
           >
             <path
@@ -274,32 +274,32 @@ export const ChhathPujaAnimation: React.FC<ChhathPujaAnimationProps> = ({ classN
             />
           </svg>
 
-          {/* Devotee Figure bobbing in water */}
-          <div className="animate-chhath-bob-delayed w-[130px] sm:w-[175px] md:w-[205px] max-w-[32vw] transition-transform duration-200 group-hover:scale-105">
+          {/* Devotee Figure bobbing gently in holy water */}
+          <div className="animate-chhath-bob-delayed w-[120px] sm:w-[150px] md:w-[180px] lg:w-[215px] xl:w-[240px] transition-transform duration-300 group-hover:scale-105">
             <img
-              src="/chhath-right.png"
+              src="/chhath-right.png?v=3"
               alt="Chhath Puja Jal Arghya"
-              className="w-full h-auto drop-shadow-[0_4px_12px_rgba(245,158,11,0.35)]"
+              className="w-full h-auto drop-shadow-[0_8px_20px_rgba(245,158,11,0.3)]"
             />
           </div>
 
           {/* Holy River Wave Ripple at Base */}
-          <div className="absolute -bottom-1 left-0 right-0 h-4 sm:h-5 bg-gradient-to-r from-cyan-400/50 via-blue-500/40 to-cyan-400/30 rounded-t-full blur-[1px] animate-chhath-water" />
+          <div className="absolute -bottom-1 left-0 right-0 h-3 sm:h-4 bg-gradient-to-r from-cyan-400/40 via-blue-500/30 to-cyan-400/25 rounded-t-full blur-[1px] animate-chhath-water" />
 
           {/* Hover / Tap Badge */}
-          <div className="absolute -top-3 right-4 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-md border border-amber-500/30 whitespace-nowrap pointer-events-none">
+          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md shadow-md border border-amber-500/30 whitespace-nowrap pointer-events-none">
             ✨ जल अर्घ्य • जय छठी मइया
           </div>
         </div>
       </div>
 
-      {/* 4. DISMISS / MINIMIZE BUTTON (In case user needs full clear view) */}
+      {/* 4. DISMISS / MINIMIZE BUTTON */}
       <button
         onClick={(e) => {
           e.stopPropagation();
           setIsVisible(false);
         }}
-        className="fixed bottom-2 right-2 sm:bottom-3 sm:right-3 z-40 w-6 h-6 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white/80 hover:text-white flex items-center justify-center text-xs shadow-md backdrop-blur-xs border border-white/20 transition-all pointer-events-auto"
+        className="fixed top-20 right-3 sm:top-24 sm:right-4 z-40 w-6 h-6 rounded-full bg-slate-900/60 hover:bg-slate-900 text-white/70 hover:text-white flex items-center justify-center text-xs shadow-md backdrop-blur-xs border border-white/20 transition-all pointer-events-auto"
         title="Hide Chhath Puja Decoration"
         aria-label="Hide Chhath Puja Decoration"
       >

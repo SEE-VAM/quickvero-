@@ -36,7 +36,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-light text-slate-900 dark:bg-surface-darker dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-surface-light text-slate-900 dark:bg-surface-darker dark:text-slate-100 transition-colors duration-200 relative overflow-x-clip">
       {/* Festive Chhath Puja Animation: Left Soop, Right Arghya & Center Surya Dev */}
       <ChhathPujaAnimation />
 
