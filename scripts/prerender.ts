@@ -1041,26 +1041,47 @@ const homepageContent = `
   <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 32px 16px; color: #1e293b; line-height: 1.6;">
     
     <!-- Hero Section -->
-    <header style="text-align: center; margin-bottom: 48px; padding: 32px 16px;">
+    <header style="text-align: center; margin-bottom: 40px; padding: 32px 16px;">
       <div style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 9999px; margin-bottom: 16px;">
         100% Free &bull; Browser-First Utilities &bull; Zero Server Uploads
       </div>
       <h1 style="font-size: 38px; font-weight: 900; color: #0f172a; margin: 0 0 16px 0; line-height: 1.2; letter-spacing: -0.02em;">
-        Powerful Online Tools. Simple, Fast &amp; 100% Private.
+        Free Sound Extractor, PDF Tools &amp; Image Compressor
       </h1>
       <p style="font-size: 18px; color: #475569; max-width: 780px; margin: 0 auto 28px auto; line-height: 1.6;">
-        Compress images, edit PDFs, convert audio, and optimize documents directly inside your web browser. 
-        Your files never leave your device &mdash; zero cloud queues, zero privacy risks.
+        Extract audio from video, compress PDF files, reduce image sizes to exact KB limits, and format exam photos directly in your web browser. 
+        100% client-side execution &mdash; your files never touch any external server.
       </p>
-      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
         <a href="/tools" style="background: #2563eb; color: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
-          Browse All 28+ Tools &rarr;
+          Browse All ${TOOLS.length} Tools &rarr;
         </a>
-        <a href="/image-tools" style="background: #f1f5f9; color: #0f172a; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; border: 1px solid #cbd5e1;">
-          Image Tools
+        <a href="/tools/audio-extractor" style="background: #f1f5f9; color: #0f172a; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; border: 1px solid #cbd5e1;">
+          Sound Extractor
         </a>
-        <a href="/pdf-tools" style="background: #f1f5f9; color: #0f172a; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; border: 1px solid #cbd5e1;">
-          PDF Tools
+        <a href="/tools/compress-image-to-20kb" style="background: #f1f5f9; color: #0f172a; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; border: 1px solid #cbd5e1;">
+          Photo to 20KB
+        </a>
+        <a href="/tools/compress-signature-to-10kb" style="background: #f1f5f9; color: #0f172a; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; border: 1px solid #cbd5e1;">
+          Signature to 10KB
+        </a>
+      </div>
+
+      <!-- SarkariFrame Gateway Card -->
+      <div style="max-width: 820px; margin: 0 auto; background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 2px solid #bfdbfe; border-radius: 18px; padding: 20px 24px; text-align: left; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-shadow: 0 4px 12px rgba(37,99,235,0.06);">
+        <div style="flex: 1; min-width: 260px;">
+          <div style="display: inline-block; background: #2563eb; color: white; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">
+            Govt Exam Special
+          </div>
+          <h3 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 4px 0;">
+            Sarkari Photo, Date-Name &amp; Signature Resizer
+          </h3>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.5;">
+            Exact presets for SSC CGL/GD, UPSC, Railway RRB, UP Police &amp; NEET. Add name/date stamp and compress to exact 20KB/50KB.
+          </p>
+        </div>
+        <a href="https://sarkariframe.quickvero.in" target="_blank" rel="noopener noreferrer" style="background: #16a34a; color: white; padding: 10px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; white-space: nowrap; box-shadow: 0 2px 8px rgba(22,163,74,0.3);">
+          Open SarkariFrame &rarr;
         </a>
       </div>
     </header>

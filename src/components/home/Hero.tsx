@@ -40,15 +40,15 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Main Headline */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-          Powerful Online Tools.{' '}
+          Free Sound Extractor, PDF &amp;{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">
-            Simple &amp; Fast.
+            Image Tools.
           </span>
         </h1>
 
         {/* Subheadline */}
         <p className="mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Compress, convert, resize and optimize your files directly with maximum privacy. No registration, no watermarks, and zero file storage.
+          Extract audio from video, compress PDF and images to exact KB limits, and format exam photos directly in your browser with zero file uploads.
         </p>
 
         {/* Search Bar Input Container */}

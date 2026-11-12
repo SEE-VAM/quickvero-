@@ -20,18 +20,18 @@ export const HomePage: React.FC<HomePageProps> = ({
   useEffect(() => {
     const base = getBaseUrl();
     updatePageMeta({
-      title: 'QuickVero — Powerful Online Tools. Simple & Fast.',
-      description: 'Free online image compressor, PDF tools, audio converters, and file utilities directly in your browser with QuickVero.',
+      title: 'QuickVero — Free Sound Extractor, PDF Tools & Image Compressor',
+      description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. 100% private in-browser utilities with zero file uploads.',
       canonicalUrl: `${base}/`,
       keywords: [
-        'online tools',
-        'image compressor',
-        'pdf converter',
-        'pdf compressor',
-        'merge pdf',
-        'split pdf',
+        'sound extractor',
+        'audio extractor',
+        'extract audio from video',
+        'image compressor 20kb',
+        'compress signature to 10kb',
+        'pdf compressor 100kb',
+        'compress pdf to 500kb',
         'mp4 to mp3',
-        'webp converter',
         'free file tools',
         'quickvero',
       ],
@@ -40,7 +40,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         '@type': 'WebSite',
         'name': 'QuickVero',
         'url': `${base}/`,
-        'description': 'Powerful Online Tools. Simple & Fast.',
+        'description': 'Free Sound Extractor, PDF Tools & Image Compressor online in browser.',
         'potentialAction': {
           '@type': 'SearchAction',
           'target': `${base}/tools?q={search_term_string}`,

@@ -5,7 +5,7 @@ import { updatePageMeta } from '../utils/seoHelpers';
 export const AboutPage: React.FC = () => {
   useEffect(() => {
     updatePageMeta({
-      title: 'About QuickVero — Powerful Online Tools. Simple & Fast.',
+      title: 'About QuickVero — Free Online Audio, PDF & Image Utilities',
       description: 'Learn about QuickVero, who runs it, how files are processed 100% in-browser, and our mission to provide private, high-speed utilities for everyone.',
       canonicalUrl: 'https://www.quickvero.in/about',
     });
