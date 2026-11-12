@@ -1276,8 +1276,8 @@ const homepageContent = `
 
 // Overwrite root dist/index.html with pre-rendered homepage!
 const homepageHtml = replaceMeta(baseTemplate, {
-  title: 'QuickVero — Powerful Online Tools. Simple & Fast.',
-  description: 'Free online image compressor, PDF tools, audio converters, and file utilities directly in your browser with QuickVero. 100% private, zero server uploads.',
+  title: 'QuickVero — Free Sound Extractor, PDF Tools & Image Compressor',
+  description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. 100% private in-browser utilities with zero file uploads.',
   canonicalUrl: 'https://www.quickvero.in/',
   rootContent: homepageContent,
 });
