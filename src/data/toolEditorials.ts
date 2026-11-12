@@ -115,7 +115,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
   // ==========================================
   'compress-image-to-20kb': {
     editorial: {
-      title: 'Official Guide to 20KB Photo and Signature Resizing for Government Portals',
+      title: 'Comprehensive Guide to 20KB Photo and Signature Resizing for Government Portals',
       leadParagraph: 'Applying for national and state public examinations requires submitting candidate photographs and signatures that strictly comply with file size caps (typically between 10KB and 20KB). Government portals reject files over 20.00KB instantly. Here is the technical breakdown of how to prepare your images without blur, distortion, or portal rejection.',
       sections: [
         {
@@ -145,7 +145,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           heading: '3. Avoiding Blurred Signatures: Contrast Enhancement, Thresholding, and Clean White Backgrounds',
           subheading: 'How to scan and photograph signatures with a mobile phone without gray shadows',
           paragraphs: [
-            'Over 60% of exam form rejections occur due to illegible signatures caused by shadow casts from smartphone cameras. Follow these golden rules before uploading your signature to QuickVero:',
+            'A frequent cause of exam form rejections is illegible signatures caused by shadow casts or low contrast from smartphone cameras. Follow these golden rules before uploading your signature to QuickVero:',
             '1. Always sign with a dark blue or black ink pen on clean, unruled white printer paper (avoid lined notebook paper).',
             '2. Place the paper under direct overhead daylight or bright white lighting so no phone shadow falls across the ink stroke.',
             '3. Crop tightly around the signature before compression so background empty white space does not consume precious kilobytes.'
@@ -155,14 +155,14 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           heading: '4. Troubleshooting Upload Failures on SSC, UPSC, and State Portals',
           subheading: 'Common error messages and their instant technical remedies',
           paragraphs: [
-            'Error: "File size must be between 10KB and 20KB": If your file is 8KB, the portal will reject it for being too small. QuickVero guarantees your file stays securely within the 12KB-19KB window.',
+            'Error: "File size must be between 10KB and 20KB": If your file is 8KB, the portal will reject it for being too small. QuickVero guarantees your file stays securely within the 15KB-19.8KB target range.',
             'Error: "Invalid File Format or Corrupted Header": This occurs when users take a WebP or HEIC image from an iPhone and simply rename it to .jpg. QuickVero re-encodes the raw canvas buffer into a pristine JFIF/JPEG baseline stream that passes all legacy portal validators.',
             'Error: "Image Dimensions Do Not Match Required Ratio": Make sure you select the proper portal preset or crop your photo into portrait orientation before exporting.'
           ]
         }
       ],
       examSpecsTable: {
-        title: 'Official Photo & Signature Specifications for Major Government Exams (2026)',
+        title: 'Standard Photo & Signature Specifications for Major Government Recruitment Exams',
         headers: ['Exam Body & Portal', 'Photo File Size', 'Photo Dimensions', 'Signature Size', 'Signature Dimensions', 'Required Background'],
         rows: [
           ['SSC (CGL, CHSL, MTS, GD)', '20 KB to 50 KB', '3.5 cm x 4.5 cm (100x120 px)', '10 KB to 20 KB', '4.0 cm x 2.0 cm (140x60 px)', 'Plain Light / White'],

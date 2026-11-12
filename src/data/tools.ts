@@ -85,6 +85,39 @@ export const TOOLS: ToolDefinition[] = [
     ]
   },
   {
+    id: 'compress-signature-to-10kb',
+    name: 'Compress Signature to 10KB',
+    slug: 'compress-signature-to-10kb',
+    category: 'image',
+    route: '/tools/compress-signature-to-10kb',
+    shortDescription: 'Reduce signature image size to 10KB or less for online forms.',
+    description: 'Compress and resize signature images to exactly 10KB online free. Complies with strict file size limits for SSC CGL, CHSL, MTS, UPSC, Railway RRB, State Police recruitment, and college admission portals.',
+    icon: 'Minimize2',
+    supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
+    maxFileSizeMB: 20,
+    engine: 'browser',
+    isPopular: true,
+    seoTitle: 'Compress Signature to 10KB Online Free - Exact Size for Govt Forms | QuickVero',
+    seoDescription: 'Compress signature to 10KB online free for SSC, UPSC, Railway, Police, and Govt exam application portals. Reduce signature image size under 10KB without blur.',
+    keywords: ['compress signature to 10kb', 'signature compressor 10kb', 'reduce signature size to 10kb', 'resize signature to 10kb online free', 'signature 10 to 20 kb for ssc', 'online signature resizer 10kb', 'signature size reducer to 10kb free', 'how to compress signature to 10kb'],
+    features: [
+      'Tailored 10KB signature compression algorithm',
+      'High-contrast ink clarity retention for official validation',
+      'Exact size compliance for SSC, UPSC & Railway recruitment',
+      '100% Client-side privacy — signature never uploaded to any server',
+      'Fast 1-click free download with zero watermarks'
+    ],
+    howToSteps: [
+      { step: 1, title: 'Upload Signature Image', description: 'Take a clear photo of your signature on white paper or select an existing scan.' },
+      { step: 2, title: 'Calibrate to 10KB', description: 'Our precision algorithm automatically balances dimensions and compression under 10KB.' },
+      { step: 3, title: 'Download & Upload', description: 'Save your 10KB signature and submit directly to your exam form.' }
+    ],
+    faqs: [
+      { question: 'Will my signature remain sharp and clear under 10KB?', answer: 'Yes! QuickVero optimizes contrast and removes redundant background noise so your signature strokes stay clean and legible.' },
+      { question: 'Is my signature safe from being copied or stored?', answer: '100% safe. Processing takes place exclusively inside your device browser using HTML5 Canvas. We never store or upload your signature.' }
+    ]
+  },
+  {
     id: 'compress-image-to-50kb',
     name: 'Compress Image to 50KB',
     slug: 'compress-image-to-50kb',
@@ -810,6 +843,38 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       { question: 'Can I compress multi-page documents to 200KB?', answer: 'Yes, multi-page PDFs are fully supported and compressed evenly.' }
+    ]
+  },
+  {
+    id: 'compress-pdf-to-500kb',
+    name: 'Compress PDF to 500KB',
+    slug: 'compress-pdf-to-500kb',
+    category: 'pdf',
+    route: '/tools/compress-pdf-to-500kb',
+    shortDescription: 'Compress large PDF files to 500KB or less for official uploads.',
+    description: 'Compress PDF files to 500KB online for free. Tailored for EPFO claim document uploads, High Court court cases, Income Tax portal attachments, Passport Seva documents, and university thesis filings.',
+    icon: 'FileText',
+    supportedFormats: ['application/pdf'],
+    maxFileSizeMB: 80,
+    engine: 'browser',
+    isPopular: true,
+    seoTitle: 'Compress PDF to 500KB Online Free - For EPFO, Passport & Legal Portals | QuickVero',
+    seoDescription: 'Compress PDF to 500KB online free with QuickVero. Reduce document PDF size under 500KB for EPFO, Passport Seva, Income Tax, and official government portals.',
+    keywords: ['compress pdf to 500kb', 'reduce pdf size to 500kb', 'pdf compressor 500kb online free', 'compress pdf under 500kb for epfo', 'compress pdf to 500kb for passport', 'resize pdf to 500kb without losing quality', 'compress pdf to 500kb free online'],
+    features: [
+      'Engineered for EPFO, Passport & High Court 500KB upload caps',
+      'Lossless font embedding and multi-page integrity',
+      '100% In-browser security — confidential documents never leave your PC',
+      'No email, registration, watermarks, or daily quotas'
+    ],
+    howToSteps: [
+      { step: 1, title: 'Upload PDF Document', description: 'Select your scanned certificates, passbook, or legal paperwork.' },
+      { step: 2, title: 'Compress to 500KB', description: 'Our engine compresses stream data and embedded pictures below 500KB.' },
+      { step: 3, title: 'Download File', description: 'Download your optimized PDF and submit to EPFO or govt portal without errors.' }
+    ],
+    faqs: [
+      { question: 'Is this 500KB tool compatible with EPFO claim portal uploads?', answer: 'Yes! EPFO requires member passbook and cheque scans to be strictly under 500KB. QuickVero produces files that pass EPFO checks seamlessly.' },
+      { question: 'Will multi-page legal PDFs lose text clarity?', answer: 'No, vector text and stamp marks remain sharp and readable.' }
     ]
   },
   {

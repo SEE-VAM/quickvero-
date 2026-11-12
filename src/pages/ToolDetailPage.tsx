@@ -81,7 +81,8 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
 
     analytics.trackPageView(tool.route, tool.name);
 
-    if (tool.id === 'compress-image-to-20kb') setCompressQuality(35);
+    if (tool.id === 'compress-signature-to-10kb') setCompressQuality(25);
+    else if (tool.id === 'compress-image-to-20kb') setCompressQuality(35);
     else if (tool.id === 'compress-image-to-50kb') setCompressQuality(55);
     else if (tool.id === 'compress-image-to-100kb') setCompressQuality(75);
     else setCompressQuality(80);
@@ -223,6 +224,7 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
 
                   {/* Tool Controls */}
                   {(tool.id === 'image-compressor' ||
+                    tool.id === 'compress-signature-to-10kb' ||
                     tool.id === 'compress-image-to-20kb' ||
                     tool.id === 'compress-image-to-50kb' ||
                     tool.id === 'compress-image-to-100kb') && (
@@ -299,7 +301,8 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
 
                   {(tool.id === 'pdf-compressor' ||
                     tool.id === 'compress-pdf-to-100kb' ||
-                    tool.id === 'compress-pdf-to-200kb') && (
+                    tool.id === 'compress-pdf-to-200kb' ||
+                    tool.id === 'compress-pdf-to-500kb') && (
                     <PdfCompressorControls
                       onCompress={(opts) => executeProcessing(opts)}
                       isProcessing={false}

@@ -49,6 +49,11 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.quickvero.in/tools/compress-signature-to-10kb</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://www.quickvero.in/tools/compress-image-to-50kb</loc>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
@@ -155,6 +160,11 @@
   </url>
   <url>
     <loc>https://www.quickvero.in/tools/compress-pdf-to-200kb</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.quickvero.in/tools/compress-pdf-to-500kb</loc>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>

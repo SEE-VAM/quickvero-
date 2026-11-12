@@ -17,11 +17,13 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenQrMenu,
 }) => {
   const exampleSearches = [
-    'Compress image',
-    'Resize photo',
-    'MP4 to MP3',
-    'Convert PDF',
-    'Merge PDF',
+    'Sound Extractor',
+    'Audio Extractor',
+    'Photo to 20KB',
+    'Signature to 10KB',
+    'PDF to Word',
+    'Video Compressor',
+    'Free QR Menu',
   ];
 
   return (
@@ -130,6 +132,40 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <span>Create Free Menu &rarr;</span>
           </button>
+        </div>
+
+        {/* Featured Sarkari Tools Gateway Banner */}
+        <div className="mt-4 max-w-2xl mx-auto p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-600/10 via-indigo-600/15 to-blue-500/10 dark:from-blue-950/40 dark:via-indigo-950/30 dark:to-blue-950/40 border border-blue-400/40 dark:border-blue-700/50 shadow-sm text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-md shadow-blue-500/20">
+              IN
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                  Govt Exams Photo &amp; Sign Engine
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+                  Exact 20-50KB Specs
+                </span>
+              </div>
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mt-0.5">
+                Sarkari Photo &amp; Signature Resizer
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Directly match SSC, UPSC, Railway RRB, Police, IBPS &amp; NEET specifications in 1 click.
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://sarkariframe.quickvero.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm shrink-0 flex items-center justify-center gap-1.5 transition-all hover:scale-105"
+          >
+            <span>Open Sarkari Tools</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
         {/* Micro Trust Indicators */}
