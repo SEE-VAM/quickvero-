@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Scissors, Play, Pause, Download, Sparkles, Film, Clock, Smartphone, Layers, CheckCircle, RefreshCw, AlertCircle } from 'lucide-react';
+import { Scissors, Play, Pause, Download, Sparkles, Film, Clock, Smartphone, Layers, CheckCircle, RefreshCw, AlertCircle, Eye } from 'lucide-react';
 import { sanitizeFilename } from '../../../utils/fileHelpers';
 
 interface VideoToShortsWorkspaceProps {
@@ -25,6 +25,7 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
   const [selectedPreset, setSelectedPreset] = useState<'30' | '60' | '90' | 'custom'>('60');
   const [customDuration, setCustomDuration] = useState<number>(45);
   const [aspectRatioMode, setAspectRatioMode] = useState<'9:16' | 'original'>('9:16');
+  const [verticalStyle, setVerticalStyle] = useState<'blur' | 'zoom'>('blur');
 
   // Processing state
   const [processingPart, setProcessingPart] = useState<number | null>(null);
@@ -148,14 +149,29 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas 2D context not available');
 
+      // Create stream and attach video + audio tracks
       const stream = canvas.captureStream(30);
+
+      try {
+        const vid = video as any;
+        const vidStream: MediaStream = vid.captureStream ? vid.captureStream() : (vid.mozCaptureStream ? vid.mozCaptureStream() : null);
+        if (vidStream) {
+          const audioTracks = vidStream.getAudioTracks();
+          if (audioTracks && audioTracks.length > 0) {
+            stream.addTrack(audioTracks[0]);
+          }
+        }
+      } catch (audioErr) {
+        console.warn('Audio capture warning:', audioErr);
+      }
+
       const mimeType = MediaRecorder.isTypeSupported('video/webm; codecs=vp9')
         ? 'video/webm; codecs=vp9'
         : 'video/webm';
 
       const mediaRecorder = new MediaRecorder(stream, {
         mimeType,
-        videoBitsPerSecond: 3000000,
+        videoBitsPerSecond: 3500000,
       });
 
       const chunks: Blob[] = [];
@@ -174,28 +190,59 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
       const interval = setInterval(() => {
         if (!video.paused && !video.ended) {
           if (isVertical) {
-            // Draw blurred background to fill 1080x1920
-            ctx.filter = 'blur(25px) brightness(0.6)';
-            ctx.drawImage(video, -100, -100, canvas.width + 200, canvas.height + 200);
-            ctx.filter = 'none';
+            // Dark letterbox base
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Draw crisp centered video maintaining aspect ratio
-            const vw = video.videoWidth || 16;
-            const vh = video.videoHeight || 9;
-            const videoAspect = vw / vh;
-            const drawW = canvas.width;
-            const drawH = drawW / videoAspect;
-            const drawY = (canvas.height - drawH) / 2;
+            const vw = video.videoWidth || 1280;
+            const vh = video.videoHeight || 720;
 
-            ctx.drawImage(video, 0, drawY, drawW, drawH);
+            if (verticalStyle === 'blur') {
+              // 1. Draw blurred background video
+              ctx.save();
+              ctx.filter = 'blur(35px) brightness(0.6)';
+              ctx.drawImage(video, -100, -100, canvas.width + 200, canvas.height + 200);
+              ctx.restore();
 
-            // Watermark / Part Tag at the top
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
-            ctx.roundRect?.(36, 60, 240, 56, 12);
-            ctx.fill?.();
+              // 2. Draw centered video preserving aspect ratio
+              const videoAspect = vw / vh;
+              const drawW = canvas.width;
+              const drawH = drawW / videoAspect;
+              const drawY = (canvas.height - drawH) / 2;
+
+              ctx.drawImage(video, 0, drawY, drawW, drawH);
+            } else {
+              // Zoom & Crop to fill 9:16 completely
+              const targetAspect = canvas.width / canvas.height;
+              const sourceAspect = vw / vh;
+              let sWidth = vw;
+              let sHeight = vh;
+              let sx = 0;
+              let sy = 0;
+
+              if (sourceAspect > targetAspect) {
+                sWidth = vh * targetAspect;
+                sx = (vw - sWidth) / 2;
+              } else {
+                sHeight = vw / targetAspect;
+                sy = (vh - sHeight) / 2;
+              }
+
+              ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, canvas.width, canvas.height);
+            }
+
+            // Part badge at top
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+            if (ctx.roundRect) {
+              ctx.beginPath();
+              ctx.roundRect(40, 60, 220, 56, 14);
+              ctx.fill();
+            } else {
+              ctx.fillRect(40, 60, 220, 56);
+            }
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 26px sans-serif';
-            ctx.fillText(`Part ${part.partNumber}`, 56, 98);
+            ctx.font = 'bold 28px sans-serif';
+            ctx.fillText(`Part ${part.partNumber}`, 68, 98);
           } else {
             // Original aspect ratio
             ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -231,7 +278,7 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
         setExportProgress(0);
         onShowToast({
           type: 'success',
-          message: `Part ${part.partNumber} (${Math.round(part.duration)}s) downloaded successfully!`,
+          message: `Part ${part.partNumber} (${Math.round(part.duration)}s) downloaded in 9:16 vertical format!`,
         });
       };
     } catch (err: any) {
@@ -286,26 +333,64 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Video Preview Player */}
-          <div className="relative rounded-2xl overflow-hidden bg-black aspect-video flex items-center justify-center shadow-inner">
-            <video
-              ref={videoRef}
-              src={videoUrl || undefined}
-              onLoadedMetadata={handleLoadedMetadata}
-              onTimeUpdate={handleTimeUpdate}
-              onEnded={() => setIsPlaying(false)}
-              className="max-h-full max-w-full"
-            />
-            {/* Play/Pause Overlay */}
-            <button
-              onClick={togglePlay}
-              className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white flex items-center justify-center backdrop-blur-xs transition-transform hover:scale-105"
-              aria-label={isPlaying ? 'Pause' : 'Play'}
+          {/* Live Mobile/Reels Preview Player */}
+          <div className="flex flex-col items-center justify-center p-4 sm:p-6 rounded-3xl bg-slate-950 border border-slate-800 shadow-inner">
+            <div className="text-xs font-bold text-slate-400 mb-3 flex items-center gap-1.5 self-start">
+              <Eye className="w-4 h-4 text-purple-400" />
+              <span>
+                Live Preview: {aspectRatioMode === '9:16' ? '9:16 Vertical Phone Frame' : 'Original 16:9 Landscape'}
+              </span>
+            </div>
+
+            {/* Smartphone Mockup Frame when 9:16 */}
+            <div
+              className={`relative rounded-3xl overflow-hidden bg-black flex items-center justify-center shadow-2xl transition-all duration-300 ${
+                aspectRatioMode === '9:16'
+                  ? 'w-[280px] sm:w-[320px] aspect-[9/16] border-4 border-slate-700/80 shadow-purple-500/10'
+                  : 'w-full aspect-video border border-slate-800'
+              }`}
             >
-              {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
-            </button>
-            <div className="absolute bottom-3 right-3 bg-black/70 px-2.5 py-1 rounded-md text-xs font-mono text-white">
-              {formatTime(currentTime)} / {formatTime(duration)}
+              {/* Blur background simulation when in 9:16 Blur mode */}
+              {aspectRatioMode === '9:16' && verticalStyle === 'blur' && (
+                <div className="absolute inset-0 bg-gradient-to-b from-purple-900/40 via-slate-900/60 to-black/80 backdrop-blur-xl" />
+              )}
+
+              {/* Main Crisp Video */}
+              <video
+                ref={videoRef}
+                src={videoUrl || undefined}
+                onLoadedMetadata={handleLoadedMetadata}
+                onTimeUpdate={handleTimeUpdate}
+                onEnded={() => setIsPlaying(false)}
+                className={`relative z-10 ${
+                  aspectRatioMode === '9:16'
+                    ? verticalStyle === 'zoom'
+                      ? 'w-full h-full object-cover'
+                      : 'w-full max-h-full object-contain drop-shadow-2xl'
+                    : 'max-h-full max-w-full'
+                }`}
+                playsInline
+              />
+
+              {/* Part Tag Overlay in 9:16 Preview */}
+              {aspectRatioMode === '9:16' && (
+                <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-xl bg-black/70 backdrop-blur-md text-white text-xs font-bold border border-white/20 shadow-md">
+                  {previewingPart ? `Part ${previewingPart}` : 'Part 1 Preview'}
+                </div>
+              )}
+
+              {/* Play/Pause Overlay */}
+              <button
+                onClick={togglePlay}
+                className="absolute inset-0 m-auto z-30 w-14 h-14 rounded-full bg-slate-900/70 hover:bg-slate-900/90 text-white flex items-center justify-center backdrop-blur-xs transition-transform hover:scale-105"
+                aria-label={isPlaying ? 'Pause' : 'Play'}
+              >
+                {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
+              </button>
+
+              <div className="absolute bottom-3 right-3 z-30 bg-black/80 px-2.5 py-1 rounded-md text-xs font-mono text-white">
+                {formatTime(currentTime)} / {formatTime(duration)}
+              </div>
             </div>
           </div>
 
@@ -322,7 +407,7 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
                   { id: '30', label: '30s', desc: 'WhatsApp' },
                   { id: '60', label: '60s', desc: 'Reels/Shorts' },
                   { id: '90', label: '90s', desc: 'Extended' },
-                  { id: 'custom', label: 'Custom', desc: 'Enter sec' },
+                  { id: 'custom', label: 'Custom', desc: 'Any sec' },
                 ].map((item) => (
                   <button
                     key={item.id}
@@ -377,7 +462,7 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
                 >
                   <div className="text-xs font-bold">9:16 Vertical</div>
                   <div className={`text-[10px] ${aspectRatioMode === '9:16' ? 'text-white/80' : 'text-slate-400'}`}>
-                    Reels &amp; Shorts with Blur BG
+                    Reels &amp; Shorts Mobile Frame
                   </div>
                 </button>
                 <button
@@ -394,6 +479,33 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
                   </div>
                 </button>
               </div>
+
+              {/* 9:16 Sub-style Selector */}
+              {aspectRatioMode === '9:16' && (
+                <div className="flex items-center gap-2 pt-1 animate-in fade-in">
+                  <span className="text-[11px] font-semibold text-slate-500">9:16 Style:</span>
+                  <button
+                    onClick={() => setVerticalStyle('blur')}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                      verticalStyle === 'blur'
+                        ? 'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-700'
+                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    Blurred Background
+                  </button>
+                  <button
+                    onClick={() => setVerticalStyle('zoom')}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                      verticalStyle === 'zoom'
+                        ? 'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-700'
+                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    Center Zoom (Fill)
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -408,7 +520,7 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
                   {parts.length} Clips Ready to Export
                 </h4>
                 <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Total duration: {formatTime(duration)} &bull; Each clip: up to {clipLength} seconds ({aspectRatioMode})
+                  Total duration: {formatTime(duration)} &bull; Each clip: up to {clipLength} seconds ({aspectRatioMode} {aspectRatioMode === '9:16' ? verticalStyle : ''})
                 </p>
               </div>
             </div>
@@ -429,7 +541,7 @@ export const VideoToShortsWorkspace: React.FC<VideoToShortsWorkspaceProps> = ({ 
           {processingPart !== null && (
             <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2 animate-in fade-in">
               <div className="flex justify-between text-xs font-bold text-amber-800 dark:text-amber-300">
-                <span>Rendering Part {processingPart}... (Canvas capture in progress)</span>
+                <span>Rendering Part {processingPart} in 9:16 Vertical HD...</span>
                 <span>{exportProgress}%</span>
               </div>
               <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
