@@ -30,6 +30,7 @@ import { Mp4ToMp3Controls } from '../components/tool/controls/Mp4ToMp3Controls';
 import { AudioCompressorControls } from '../components/tool/controls/AudioCompressorControls';
 import { AudioConverterControls } from '../components/tool/controls/AudioConverterControls';
 import { VideoTrimmerWorkspace } from '../components/tool/controls/VideoTrimmerWorkspace';
+import { VideoToShortsWorkspace } from '../components/tool/controls/VideoToShortsWorkspace';
 import { HashToolWorkspace } from '../components/tool/controls/HashToolWorkspace';
 import { Base64ToolWorkspace } from '../components/tool/controls/Base64ToolWorkspace';
 import { CalculatorWorkspace } from '../components/tool/controls/CalculatorWorkspace';
@@ -174,11 +175,12 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
   const isBase64Tool = tool.id === 'base64-encoder-decoder';
   const isCalculatorTool = tool.id === 'file-size-calculator';
   const isVideoTrimmer = tool.id === 'video-trimmer';
+  const isVideoToShorts = tool.id === 'video-to-shorts-splitter';
   const isMergePdf = tool.id === 'merge-pdf';
   const isPdfEditor = tool.id === 'pdf-editor';
   const isJpgToPdf = tool.id === 'jpg-to-pdf';
   const isQrMenuMaker = tool.id === 'qr-menu-maker';
-  const isStandaloneUtility = isHashTool || isBase64Tool || isCalculatorTool || isVideoTrimmer || isMergePdf || isPdfEditor || isJpgToPdf || isQrMenuMaker;
+  const isStandaloneUtility = isHashTool || isBase64Tool || isCalculatorTool || isVideoTrimmer || isVideoToShorts || isMergePdf || isPdfEditor || isJpgToPdf || isQrMenuMaker;
 
   return (
     <div className="py-8 sm:py-12">
@@ -195,6 +197,7 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
           {isBase64Tool && <Base64ToolWorkspace />}
           {isCalculatorTool && <CalculatorWorkspace />}
           {isVideoTrimmer && <VideoTrimmerWorkspace onShowToast={onShowToast} />}
+          {isVideoToShorts && <VideoToShortsWorkspace onShowToast={onShowToast} />}
           {isMergePdf && <MergePdfWorkspace onShowToast={onShowToast} />}
           {isPdfEditor && <PdfEditorWorkspace onShowToast={onShowToast} />}
           {isJpgToPdf && <JpgToPdfWorkspace onShowToast={onShowToast} />}

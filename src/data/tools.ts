@@ -406,6 +406,49 @@ export const TOOLS: ToolDefinition[] = [
     ]
   },
   {
+    id: 'video-to-shorts-splitter',
+    name: 'Video to Shorts & Reels Splitter',
+    slug: 'video-to-shorts-splitter',
+    category: 'video',
+    route: '/tools/video-to-shorts-splitter',
+    shortDescription: 'Split long videos into 30s, 60s, or custom duration parts for Instagram Reels, YouTube Shorts, and WhatsApp Status.',
+    description: 'Convert long podcasts, gameplay, webinars, and vlogs into 30s, 60s, 90s, or custom duration clips formatted in 9:16 vertical ratio with aesthetic blurred backgrounds or native ratio. 100% private in-browser video processing.',
+    icon: 'Smartphone',
+    supportedFormats: ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska'],
+    maxFileSizeMB: 500,
+    engine: 'browser',
+    isPopular: true,
+    seoTitle: 'Long Video to Shorts & Reels Splitter Online Free - 9:16 Auto Cutter | QuickVero',
+    seoDescription: 'Split long videos into 30s, 60s, or custom duration clips for YouTube Shorts, Instagram Reels, and WhatsApp Status online for free. Auto 9:16 vertical blur format with zero server uploads.',
+    keywords: [
+      'video to shorts splitter',
+      'long video to reels converter',
+      'split video into 60 seconds online',
+      'youtube shorts cutter',
+      'instagram reels splitter',
+      'split video for whatsapp status',
+      'video chunker online free',
+      'cut long video into parts',
+      '9 16 video converter'
+    ],
+    features: [
+      'Automatic clip breakdown (Part 1, Part 2, Part 3...)',
+      'Presets for 30s (WhatsApp), 60s (Shorts/Reels), 90s, and Custom Seconds',
+      'Aesthetic 9:16 Vertical background blur mode',
+      '100% Client-side execution in local browser RAM'
+    ],
+    howToSteps: [
+      { step: 1, title: 'Upload video', description: 'Select any long video (MP4, WebM, or MOV) from your phone or PC.' },
+      { step: 2, title: 'Choose duration & ratio', description: 'Select 30s, 60s, 90s, or enter your custom seconds, and choose 9:16 vertical mode.' },
+      { step: 3, title: 'Download clips', description: 'Preview any part and download Part 1, Part 2, etc. individually with one click.' }
+    ],
+    faqs: [
+      { question: 'Can I choose a custom duration for each clip?', answer: 'Yes! In addition to 30s, 60s, and 90s presets, you can select Custom and enter any duration in seconds (e.g. 15s, 45s, 120s).' },
+      { question: 'Does it format videos into 9:16 vertical for Instagram Reels?', answer: 'Yes! Selecting 9:16 Vertical mode automatically places your video in a 1080x1920 frame with a stylish blurred background and Part number tag.' },
+      { question: 'Are my videos uploaded to any external server?', answer: 'Never. QuickVero splits and encodes clips entirely in your browser memory using HTML5 Canvas and MediaRecorder APIs. Your files stay 100% private.' }
+    ]
+  },
+  {
     id: 'video-compressor',
     name: 'Video Compressor',
     slug: 'video-compressor',

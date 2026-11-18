@@ -725,6 +725,66 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         answer: 'Yes. If your source video has stereo or multi-channel audio, QuickVero maintains full left/right stereo channel separation in the exported MP3.'
       }
     ]
+  },
+
+  // ==========================================
+  // 9. VIDEO TO SHORTS & REELS SPLITTER
+  // ==========================================
+  'video-to-shorts-splitter': {
+    editorial: {
+      title: 'The Content Creator Guide to Splitting Long Videos into Viral Shorts & Reels',
+      leadParagraph: 'Repurposing long-form webinars, podcasts, interviews, and gaming streams into high-engagement vertical short clips is the fastest organic growth engine on modern social media algorithms. QuickVero lets creators automatically cut long videos into 30s, 60s, 90s, or custom duration parts formatted for 9:16 mobile feeds entirely inside the browser.',
+      sections: [
+        {
+          heading: '1. Optimal Clip Durations Across Social Media Platforms',
+          subheading: 'Understanding platform thresholds and viewer retention',
+          paragraphs: [
+            'Each social media algorithm rewards different video durations. YouTube Shorts caps video length at 60 seconds (with recent experiments up to 3 minutes), while Instagram Reels allows up to 90 seconds. WhatsApp Status strictly limits video uploads to 30 seconds per clip.',
+            'QuickVero provides one-click presets for 30 seconds (WhatsApp), 60 seconds (YouTube Shorts & Reels), and 90 seconds (Extended Reels), alongside a customizable second-by-second duration slider for creators needing non-standard intervals.'
+          ]
+        },
+        {
+          heading: '2. The 9:16 Vertical Canvas: Center-Focus and Aesthetic Blur',
+          subheading: 'Eliminating ugly black bars without cutting off key action',
+          paragraphs: [
+            'Standard landscape video (16:9) looks awkward and low-effort when viewed vertically on mobile smartphones. Simply cropping the center often clips important facial reactions, slides, or gameplay UI.',
+            'QuickVero solves this by generating a full 1080x1920 vertical canvas with a dynamic blurred background layer behind the centered video. This creates an aesthetic studio-quality presentation that maximizes vertical screen real estate without cropping vital horizontal footage.'
+          ]
+        },
+        {
+          heading: '3. Multi-Part Series Strategy: Maximizing Profile Engagement',
+          subheading: 'Using Part 1, Part 2 labels to drive profile visits',
+          paragraphs: [
+            'Breaking a 15-minute podcast or tutorial into 15 sequential 60-second clips turns one piece of content into two weeks of daily social media posts.',
+            'Each exported clip from QuickVero includes clean Part numbering badges (Part 1, Part 2, Part 3) that naturally prompt viewers to visit your profile to watch subsequent segments, multiplying your follower conversion rate.'
+          ]
+        }
+      ],
+      comparisonTable: {
+        title: 'Social Media Video Clip Specifications & Retention Recommendations',
+        headers: ['Platform', 'Max Allowed Limit', 'Optimal Clip Length', 'Aspect Ratio', 'Recommended Strategy'],
+        rows: [
+          ['YouTube Shorts', '60 Seconds', '45 - 58 Seconds', '9:16 Vertical', 'Fast hook in first 3s; loop seamlessly'],
+          ['Instagram Reels', '90 Seconds', '30 - 60 Seconds', '9:16 Vertical', 'Part 1/2 episodic serials; trending audio'],
+          ['WhatsApp Status', '30 Seconds', '30 Seconds', '9:16 or 16:9', 'Direct sequential chunks for family & groups'],
+          ['TikTok', '10 Minutes', '40 - 65 Seconds', '9:16 Vertical', 'Fast pacing with highlighted captions']
+        ]
+      }
+    },
+    faqs: [
+      {
+        question: 'Can I choose any custom second length for my video clips?',
+        answer: 'Yes! Select the Custom preset to specify any duration between 5 seconds and 600 seconds. The tool dynamically recalculates all parts instantly.'
+      },
+      {
+        question: 'Does splitting a 30-minute video consume my internet data?',
+        answer: 'No. QuickVero runs 100% locally in your browser memory using HTML5 Canvas and Web Media APIs. Your video is never sent over the network to external servers.'
+      },
+      {
+        question: 'Are there watermarks or daily limits on how many clips I can download?',
+        answer: 'No. QuickVero is 100% free with zero watermarks, zero brand overlays, and unlimited daily video clip exports.'
+      }
+    ]
   }
 };
 
