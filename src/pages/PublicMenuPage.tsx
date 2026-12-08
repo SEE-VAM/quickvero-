@@ -15,6 +15,28 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({ onNavigate }) =>
   const [isSample, setIsSample] = useState(false);
 
   useEffect(() => {
+    // Prevent dynamic user-generated QR menu URLs (?d=...) from being indexed by Google Search
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    const previousContent = robotsMeta ? robotsMeta.getAttribute('content') : null;
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex, nofollow');
+
+    return () => {
+      if (robotsMeta) {
+        if (previousContent) {
+          robotsMeta.setAttribute('content', previousContent);
+        } else {
+          robotsMeta.remove();
+        }
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     // Check URL parameters for menu data: ?d=... or #data=...
     const urlParams = new URLSearchParams(window.location.search);
     const queryData = urlParams.get('d');

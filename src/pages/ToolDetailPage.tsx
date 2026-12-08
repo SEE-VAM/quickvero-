@@ -31,6 +31,8 @@ import { AudioCompressorControls } from '../components/tool/controls/AudioCompre
 import { AudioConverterControls } from '../components/tool/controls/AudioConverterControls';
 import { VideoTrimmerWorkspace } from '../components/tool/controls/VideoTrimmerWorkspace';
 import { VideoToShortsWorkspace } from '../components/tool/controls/VideoToShortsWorkspace';
+import { ExifRemoverWorkspace } from '../components/tool/controls/ExifRemoverWorkspace';
+import { ObjectRemoverWorkspace } from '../components/tool/controls/ObjectRemoverWorkspace';
 import { HashToolWorkspace } from '../components/tool/controls/HashToolWorkspace';
 import { Base64ToolWorkspace } from '../components/tool/controls/Base64ToolWorkspace';
 import { CalculatorWorkspace } from '../components/tool/controls/CalculatorWorkspace';
@@ -180,7 +182,9 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
   const isPdfEditor = tool.id === 'pdf-editor';
   const isJpgToPdf = tool.id === 'jpg-to-pdf';
   const isQrMenuMaker = tool.id === 'qr-menu-maker';
-  const isStandaloneUtility = isHashTool || isBase64Tool || isCalculatorTool || isVideoTrimmer || isVideoToShorts || isMergePdf || isPdfEditor || isJpgToPdf || isQrMenuMaker;
+  const isExifRemover = tool.id === 'exif-metadata-remover';
+  const isObjectRemover = tool.id === 'object-remover';
+  const isStandaloneUtility = isHashTool || isBase64Tool || isCalculatorTool || isVideoTrimmer || isVideoToShorts || isMergePdf || isPdfEditor || isJpgToPdf || isQrMenuMaker || isExifRemover || isObjectRemover;
 
   return (
     <div className="py-8 sm:py-12">
@@ -202,6 +206,8 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
           {isPdfEditor && <PdfEditorWorkspace onShowToast={onShowToast} />}
           {isJpgToPdf && <JpgToPdfWorkspace onShowToast={onShowToast} />}
           {isQrMenuMaker && <QrMenuWorkspace onShowToast={onShowToast} />}
+          {isExifRemover && <ExifRemoverWorkspace onShowToast={onShowToast} />}
+          {isObjectRemover && <ObjectRemoverWorkspace onShowToast={onShowToast} />}
 
 
           {!isStandaloneUtility && (

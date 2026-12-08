@@ -1024,12 +1024,16 @@ const corePages = [
 
 for (const p of corePages) {
   const canonicalUrl = p.path === '404' ? 'https://www.quickvero.in/404' : `https://www.quickvero.in/${p.path}`;
-  const pageHtml = replaceMeta(baseTemplate, {
+  let pageHtml = replaceMeta(baseTemplate, {
     title: p.title,
     description: p.desc,
     canonicalUrl,
     rootContent: p.content,
   });
+
+  if (p.path === 'menu' || p.path === '404') {
+    pageHtml = pageHtml.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n</head>');
+  }
 
   writePage(p.path, pageHtml);
 }

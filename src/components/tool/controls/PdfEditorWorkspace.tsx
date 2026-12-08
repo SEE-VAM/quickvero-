@@ -252,6 +252,26 @@ export const PdfEditorWorkspace: React.FC<PdfEditorWorkspaceProps> = ({ onShowTo
 
   // Text Replacement in Matching Font
   const handleTextChange = (itemId: string, newText: string) => {
+    const targetItem = currentTextItems.find((t) => t.id === itemId);
+    const nonEditedItem = currentTextItems.find(
+      (t) => t.id !== itemId && currentPageEdits.editedItems[t.id] === undefined
+    );
+    console.log('[PDF Editor Color Check]', {
+      editedItem: {
+        id: targetItem?.id,
+        text: newText,
+        textColor: targetItem?.textColor,
+        backgroundColor: targetItem?.backgroundColor,
+      },
+      nonEditedItem: nonEditedItem
+        ? {
+            id: nonEditedItem.id,
+            text: nonEditedItem.originalText,
+            textColor: nonEditedItem.textColor,
+            backgroundColor: nonEditedItem.backgroundColor,
+          }
+        : null,
+    });
     updatePageEdits((page) => ({
       ...page,
       editedItems: {
@@ -1942,6 +1962,8 @@ export const PdfEditorWorkspace: React.FC<PdfEditorWorkspaceProps> = ({ onShowTo
                         fontWeight: item.fontWeight || (item.isBold ? 700 : 400),
                         fontStyle: item.isItalic ? 'italic' : 'normal',
                         color: item.textColor || '#000000',
+                        WebkitTextFillColor: item.textColor || '#000000',
+                        opacity: 0.95,
                         backgroundColor: 'transparent',
                         minWidth: '100%',
                         width: `${Math.max(displayText.length + 1, 4)}ch`,
@@ -1956,6 +1978,8 @@ export const PdfEditorWorkspace: React.FC<PdfEditorWorkspaceProps> = ({ onShowTo
                       style={{
                         lineHeight: 1,
                         color: item.textColor || '#000000',
+                        WebkitTextFillColor: item.textColor || '#000000',
+                        opacity: 0.95,
                         fontFamily: item.fontFamily,
                         fontSize: `${item.fontSize}px`,
                         fontWeight: item.fontWeight || (item.isBold ? 700 : 400),

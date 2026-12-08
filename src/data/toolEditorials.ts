@@ -785,6 +785,201 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         answer: 'No. QuickVero is 100% free with zero watermarks, zero brand overlays, and unlimited daily video clip exports.'
       }
     ]
+  },
+
+  // ==========================================
+  // EXIF & METADATA STRIPPER
+  // ==========================================
+  'exif-metadata-remover': {
+    editorial: {
+      title: 'The Complete Guide to Photo Metadata & EXIF Stripping: Protecting Privacy and Location Security',
+      leadParagraph: 'Every time you capture a picture with a modern smartphone or digital camera, the device automatically embeds a hidden repository of metadata directly into the image file. Known as EXIF (Exchangeable Image File Format), this invisible data stream contains your exact GPS coordinates, camera serial numbers, focal lengths, and capture timestamps. Understanding how metadata operates and how to cleanly strip it is essential for personal privacy and digital safety.',
+      sections: [
+        {
+          heading: '1. Understanding EXIF, IPTC, and XMP: The Invisible Data Inside Every Photograph',
+          subheading: 'How camera hardware silently records hundreds of technical parameters',
+          paragraphs: [
+            'Digital photographs are much more than arrays of colorful pixels. In standard JPEG, PNG, and WebP containers, the file structure includes specialized application segments (such as APP1 for EXIF and APP13 for IPTC) designed to store machine-readable tags.',
+            'Standard EXIF tags record the camera manufacturer, device model, lens specification, shutter speed, ISO sensitivity, aperture, exposure bias, and flash state. Additionally, modern smartphones equipped with GPS receivers automatically calculate and store your exact geographic coordinates—latitude, longitude, and elevation—to within a few meters of accuracy.',
+            'While these parameters are invaluable for professional photographers organizing catalog libraries in Adobe Lightroom, they represent a severe privacy hazard when images are published online or sent via unencrypted channels.'
+          ],
+          callout: {
+            type: 'warning',
+            text: 'A casual photo taken inside your home and shared on a public forum can expose your precise street address and daily routine to any anonymous user with a free metadata viewer.'
+          }
+        },
+        {
+          heading: '2. GPS Geotagging Risks: Why Sharing Raw Photos Threatens Personal Safety',
+          subheading: 'Real-world vulnerabilities from marketplace listings to children photos',
+          paragraphs: [
+            'Geotagging vulnerabilities frequently surface on second-hand marketplaces (such as Craigslist, OLX, and Facebook Marketplace). When sellers upload photos of high-value items—like electronics, bicycles, or vehicles—taken in their garages, tech-savvy thieves can extract the EXIF GPS coordinates to locate the exact address of the seller.',
+            'Similarly, sharing photos of children, family members, or school events with intact location tags exposes sensitive routines to third-party scrapers. Stripping EXIF data before uploading photos to any public forum eliminates location footprint entirely.'
+          ]
+        },
+        {
+          heading: '3. How Social Platforms Handle Metadata: The Dangerous Gap in Protection',
+          subheading: 'Why relying on automatic platform stripping leaves critical blind spots',
+          paragraphs: [
+            'Many users believe social media platforms automatically protect them. While platforms like Instagram and Twitter generally scrub metadata when compressing uploads for web display, numerous everyday communication channels do not.',
+            'Sending photos as uncompressed documents on WhatsApp, emailing attachments via Gmail or Outlook, uploading photos to Discord channels, sharing folders on Google Drive or Dropbox, and posting images to real estate or car enthusiast forums preserve 100% of the raw EXIF header untouched.',
+            'Relying on unknown third-party platforms to protect your privacy is a dangerous gamble. By sanitizing your images beforehand using QuickVero, you maintain proactive control over your personal data.'
+          ],
+          bulletPoints: [
+            'Email Attachments: Most email clients preserve original file headers and GPS coordinates intact.',
+            'Cloud Storage Links: Google Drive, OneDrive, and Dropbox never modify original camera metadata.',
+            'Chat Applications: Sending files in "document/original quality" mode keeps all EXIF tags intact.',
+            'Online Classifieds: Many local buy/sell platforms do not perform server-side metadata scrubbing.'
+          ]
+        },
+        {
+          heading: '4. The Technical Anatomy of EXIF Stripping: Binary Markers vs Canvas Redraw',
+          subheading: 'How QuickVero cleanly eliminates metadata without altering visual fidelity',
+          paragraphs: [
+            'There are two technical methods to strip image metadata: binary surgery and canvas rasterization. Binary surgery involves searching for the JPEG SOI (0xFFD8) marker, locating APP1 (0xFFE1) blocks, and deleting the TIFF IFD structure. However, this method can sometimes corrupt ICC color profiles or cause file corruption if third-party software wrote proprietary markers.',
+            'QuickVero uses an advanced, fail-safe browser rasterization technique. We load the decoded pixel data into an isolated HTML5 Canvas buffer and re-encode the pure visual image into a fresh JPEG, PNG, or WebP stream. This guarantees that 100% of EXIF, IPTC, XMP, and thumbnail markers are permanently eliminated, while pristine pixel clarity is maintained.'
+          ]
+        },
+        {
+          heading: '5. Zero-Knowledge Browser Privacy: No Uploads, No Cloud Storage',
+          subheading: 'Why local browser sanitization is critical for confidential files',
+          paragraphs: [
+            'Most online "EXIF cleaners" require uploading your private photos to remote servers. This defeats the primary purpose of privacy protection: an untrusted cloud server now possesses your un-sanitized photo, complete with your GPS coordinates and IP address.',
+            'QuickVero operates with a strict Zero-Knowledge Client-Side philosophy. Every byte of metadata parsing and image re-encoding happens in your browser memory on your CPU. No files, metadata, or logs ever leave your device.'
+          ]
+        }
+      ],
+      comparisonTable: {
+        title: 'Comparison of Photo Sharing Methods & Metadata Exposure Levels',
+        headers: ['Sharing Channel', 'GPS Coordinates Scrubbed?', 'Device Info Scrubbed?', 'Privacy Risk Level', 'Recommended Action'],
+        rows: [
+          ['Raw Email Attachment', 'No (Preserved)', 'No (Preserved)', 'Critical High', 'Strip with QuickVero before sending'],
+          ['WhatsApp (Document Mode)', 'No (Preserved)', 'No (Preserved)', 'High Risk', 'Sanitize metadata before sending'],
+          ['Cloud Storage Link', 'No (Preserved)', 'No (Preserved)', 'High Risk', 'Clean all camera tags prior to sharing'],
+          ['Classifieds / Forums', 'Varies by Website', 'Varies by Website', 'Medium to High', 'Never upload raw un-stripped photos'],
+          ['Instagram Feed', 'Yes (Stripped on upload)', 'Yes (Stripped)', 'Low Risk', 'Safe, but pre-cleaning recommended'],
+          ['QuickVero Sanitized Photo', '100% Erased Locally', '100% Erased Locally', 'Zero Risk', 'Safe to publish anywhere globally']
+        ]
+      }
+    },
+    faqs: [
+      {
+        question: 'What exact information does QuickVero remove from my photos?',
+        answer: 'QuickVero completely removes GPS latitude, longitude, and altitude tags, camera make and model, camera serial number, shutter speed, ISO, focal length, software editing signatures (e.g. Photoshop/Lightroom), capture date, and embedded thumbnail images.'
+      },
+      {
+        question: 'Will removing EXIF data make my image look blurrier or smaller?',
+        answer: 'No. EXIF is purely textual metadata stored in the file header. Removing it does not alter pixel dimensions, sharpness, or color representation. Your photo looks identical while being 15KB to 60KB lighter.'
+      },
+      {
+        question: 'Can removed EXIF data ever be recovered or restored?',
+        answer: 'No. Once metadata is stripped and re-encoded, the new image file has no memory or trace of the previous tags. The deletion is permanent and cryptographically clean.'
+      },
+      {
+        question: 'Can I choose to export to PNG or WebP when cleaning a JPEG photo?',
+        answer: 'Yes! QuickVero includes a format selector allowing you to export the sanitized image as high-quality JPEG, lossless PNG, or modern compact WebP.'
+      },
+      {
+        question: 'Do my photos get uploaded to QuickVero servers?',
+        answer: 'No. All metadata detection and cleaning occurs locally inside your web browser using HTML5 Canvas. Your photos never leave your device.'
+      }
+    ]
+  },
+
+  // ==========================================
+  // OBJECT & DATE STAMP REMOVER
+  // ==========================================
+  'object-remover': {
+    editorial: {
+      title: 'The Science of Digital Image Inpainting: Erasing Date Stamps, Watermarks, and Objects Seamlessly',
+      leadParagraph: 'Digital image inpainting is the computer vision discipline of reconstructing lost, corrupted, or unwanted parts of an image. Whether restoring retro family photographs ruined by bright orange camera date stamps or eliminating unwanted photobombers and power lines from travel memories, understanding how pixel synthesis and texture diffusion work helps you achieve seamless, natural photo cleanups directly in your web browser.',
+      sections: [
+        {
+          heading: '1. How Digital Image Inpainting Works: Mathematical Texture Synthesis',
+          subheading: 'Understanding how algorithms predict what lies behind an unwanted object',
+          paragraphs: [
+            'When an unwanted object, watermark, or text stamp is removed from an image, it leaves a void of unknown pixels. The inpainting algorithm must intelligently synthesize color, lighting gradients, and fine textures to fill this void so that human eyes detect no seam.',
+            'Classical digital inpainting, pioneered by Bertalmio, Sapiro, Caselles, and Ballester, models pixel propagation using partial differential equations (PDEs) inspired by fluid dynamics. Clean pixels along the boundary of the masked region are propagated inward along isophotes—lines of equal luminance—ensuring that structural edges (such as wall corners or horizon lines) continue smoothly across the erased area.',
+            'QuickVero implements a high-performance, browser-optimized diffusion algorithm. By combining multi-pass fast marching boundary propagation with inverse-distance weighted color blending, our engine fills masked regions cleanly without requiring gigabytes of cloud neural networks.'
+          ],
+          callout: {
+            type: 'tip',
+            text: 'For optimal results, keep your brush size slightly larger than the object so the mask completely covers faint anti-aliasing edges and translucent drop shadows.'
+          }
+        },
+        {
+          heading: '2. Erasing Camera Date Stamps: Eliminating Orange and Yellow LCD Digits',
+          subheading: 'Restoring retro 1990s and 2000s compact camera snapshots',
+          paragraphs: [
+            'During the 1990s and 2000s, millions of digital cameras and film point-and-shoots permanently burned bright neon orange or yellow date stamps (e.g., "05 12 \'98" or "2004/08/19") into the bottom-right corner of pictures.',
+            'Because these stamps feature high-contrast pixel boundaries, simple cloning or blurring creates an ugly smudged patch that draws even more visual attention. QuickVero dilates the painted mask to encompass the entire text halo, then samples the surrounding carpet, sand, grass, or fabric textures to seamlessly reconstruct the original background.'
+          ]
+        },
+        {
+          heading: '3. Best Practices for Removing People, Watermarks, and Power Lines',
+          subheading: 'Step-by-step techniques for clean, undetectable photo editing',
+          paragraphs: [
+            'Achieving professional, undetectable results depends on brush technique and background complexity:',
+            'Uniform Backgrounds (Sky, Sand, Water): These are the easiest regions to inpaint. A single brush stroke over an unwanted bird or distant tourist will yield perfection in under one second.',
+            'Textured Backgrounds (Grass, Foliage, Pavement): Use small, precise brush strokes that follow the natural grain. If removing multiple objects across a photo, erase them one by one rather than painting a giant combined mask.',
+            'Complex Architectural Lines: When erasing an object that crosses a high-contrast boundary (such as a door frame or horizon), paint the mask tightly along the line. QuickVero will continue the gradient cleanly.'
+          ],
+          bulletPoints: [
+            'Date Stamps: Use a 15-25px brush to cover the entire numeric string in one smooth stroke.',
+            'Power Lines & Cables: Use a thin 8-12px brush to trace the wire from end to end.',
+            'Photobombers: Paint closely around their silhouette, avoiding excessive overlap onto surrounding people.',
+            'Skin Blemishes & Dust Spots: Tap once with a brush size just slightly larger than the spot.'
+          ]
+        },
+        {
+          heading: '4. Ethical Photo Retouching: Cleanup vs. Artificial Manipulation',
+          subheading: 'Maintaining authenticity while presenting clean visual storytelling',
+          paragraphs: [
+            'Digital cleanup is a standard industry practice across professional photojournalism, real estate marketing, and family archiving. Removing distracting camera artifacts, date stamps, dust sensor spots, or stray litter on the ground preserves the artistic intent of a photograph without falsifying its core narrative.',
+            'Unlike generative hallucination tools that fabricate entirely non-existent objects or change faces, QuickVero strictly performs local inpainting: it uses real pixels from the immediate surroundings of the image to heal the selected area naturally.'
+          ]
+        },
+        {
+          heading: '5. Complete Browser Privacy: Instant Results Without Cloud Queueing',
+          subheading: 'Why client-side inpainting offers superior speed and data confidentiality',
+          paragraphs: [
+            'Cloud-based photo editors typically force you to wait in server queues, register an account, and risk exposing your intimate vacation or family memories to third-party databases.',
+            'QuickVero operates entirely on the client side using HTML5 Canvas and optimized TypedArrays. Your photo never leaves your browser RAM, processing is instant, and your private memories remain 100% confidential.'
+          ]
+        }
+      ],
+      comparisonTable: {
+        title: 'Comparison of Photo Retouching & Object Removal Techniques',
+        headers: ['Method', 'Processing Speed', 'Artifact Risk', 'Privacy Level', 'Best Used For'],
+        rows: [
+          ['QuickVero Fast Inpainting', 'Instant (<1 sec in browser)', 'Minimal on natural textures', '100% Private (No upload)', 'Date stamps, watermarks, tourists, spots'],
+          ['Manual Clone Stamp', 'Slow (Requires manual painting)', 'High (Repetitive patterns)', 'Private if offline', 'Precise geometric restoration by experts'],
+          ['Heavy Generative AI', 'Slow (15-45 sec cloud queue)', 'Uncanny valley hallucinations', 'Low (Images uploaded to cloud)', 'Inventing brand new scenery or objects'],
+          ['Gaussian Blurring', 'Instant', 'Severe (Ugly blurry smudge)', 'Private', 'Primitive censorship only']
+        ]
+      }
+    },
+    faqs: [
+      {
+        question: 'How do I get the cleanest result when erasing a date stamp?',
+        answer: 'Zoom in or make sure your brush size is just slightly larger than the numbers. Paint completely over the digits in one steady stroke, making sure no bright orange pixel peaks out. Then click Erase Selected Object.'
+      },
+      {
+        question: 'Can I undo if I don’t like the inpainting result?',
+        answer: 'Yes! QuickVero has full Undo and Redo buttons, plus a "Reset Original" button that restores the unedited picture instantly.'
+      },
+      {
+        question: 'Does this tool work on smartphone touchscreens?',
+        answer: 'Yes! The canvas workspace is fully touch-optimized. You can use your finger or an Apple Pencil / stylus on iPhones, iPads, and Android devices to paint precision masks.'
+      },
+      {
+        question: 'Is there any limit to the photo resolution I can clean?',
+        answer: 'QuickVero can process high-resolution photos up to 30MB directly in your browser. Because processing relies on your device RAM and CPU, performance is fast and smooth.'
+      },
+      {
+        question: 'Are my images stored or analyzed by QuickVero?',
+        answer: 'Never. QuickVero runs 100% locally in your web browser. No photos, cropped areas, or metadata are ever transmitted to any external server.'
+      }
+    ]
   }
 };
 

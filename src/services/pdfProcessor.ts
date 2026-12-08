@@ -873,10 +873,10 @@ function sampleColors(
   h: number
 ): { textColor: string; backgroundColor: string } {
   try {
-    const startX = Math.max(0, Math.min(ctx.canvas.width - 2, Math.round(x)));
-    const startY = Math.max(0, Math.min(ctx.canvas.height - 2, Math.round(y)));
-    const sampleW = Math.max(2, Math.min(ctx.canvas.width - startX, Math.round(Math.min(w, 80))));
-    const sampleH = Math.max(2, Math.min(ctx.canvas.height - startY, Math.round(Math.min(h, 40))));
+    const startX = Math.max(0, Math.min(ctx.canvas.width - 2, Math.round(x - 4)));
+    const startY = Math.max(0, Math.min(ctx.canvas.height - 2, Math.round(y - 3)));
+    const sampleW = Math.max(2, Math.min(ctx.canvas.width - startX, Math.round(Math.min(w + 8, 220))));
+    const sampleH = Math.max(2, Math.min(ctx.canvas.height - startY, Math.round(Math.min(h + 6, 48))));
 
     const imgData = ctx.getImageData(startX, startY, sampleW, sampleH).data;
 
@@ -893,10 +893,10 @@ function sampleColors(
         if (a < 50) continue;
 
         totalPixels++;
-        // Quantize to 16-step bins to group subtle anti-aliasing variations
-        const binR = Math.round(r / 16) * 16;
-        const binG = Math.round(g / 16) * 16;
-        const binB = Math.round(b / 16) * 16;
+        // Quantize to 4-step bins so subtle off-white / light-gray backgrounds (#f8f8f8) stay distinct from #ffffff
+        const binR = Math.round(r / 4) * 4;
+        const binG = Math.round(g / 4) * 4;
+        const binB = Math.round(b / 4) * 4;
         const binKey = `${binR},${binG},${binB}`;
 
         const existing = bins.get(binKey);
@@ -936,38 +936,52 @@ function sampleColors(
 
     const toHex = (c: number) => Math.max(0, Math.min(255, c)).toString(16).padStart(2, '0');
 
-    // If brightness is high (paper background >= 210), snap to pure #ffffff to prevent any gray box
-    let backgroundColor = '#ffffff';
-    if (bgBrightness < 210 || (bgR < 195 || bgG < 195 || bgB < 195)) {
-      backgroundColor = `#${toHex(bgR)}${toHex(bgG)}${toHex(bgB)}`;
+    // Snap only near-pure white (>= 252) to #ffffff; preserve subtle light-gray / tinted card backgrounds accurately
+    let backgroundColor = `#${toHex(bgR)}${toHex(bgG)}${toHex(bgB)}`;
+    if (bgR >= 252 && bgG >= 252 && bgB >= 252) {
+      backgroundColor = '#ffffff';
     }
 
-    // Find dominant foreground text bin (pixels with significant distance from background)
-    let fgMaxCount = -1;
-    let fgBin: { count: number; sumR: number; sumG: number; sumB: number } | null = null;
+    // Find true foreground text ink color using top-contrast core stroke pixels
+    // (ignores thin-font anti-aliased gray halos completely)
+    const fgPixels: Array<{ r: number; g: number; b: number; dist: number }> = [];
+    for (let py = 0; py < sampleH; py++) {
+      for (let px = 0; px < sampleW; px++) {
+        const i = (py * sampleW + px) * 4;
+        const r = imgData[i];
+        const g = imgData[i + 1];
+        const b = imgData[i + 2];
+        const a = imgData[i + 3];
+        if (a < 50) continue;
 
-    for (const bin of bins.values()) {
-      if (bin === bgBin) continue;
-      const avgR = bin.sumR / bin.count;
-      const avgG = bin.sumG / bin.count;
-      const avgB = bin.sumB / bin.count;
-      const dist = Math.abs(avgR - bgR) + Math.abs(avgG - bgG) + Math.abs(avgB - bgB);
-      if (dist > 60 && bin.count > fgMaxCount) {
-        fgMaxCount = bin.count;
-        fgBin = bin;
+        const dist = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+        if (dist > 45) {
+          fgPixels.push({ r, g, b, dist });
+        }
       }
     }
 
     let textColor = bgBrightness > 128 ? '#000000' : '#ffffff';
-    if (fgBin) {
-      const textR = Math.round(fgBin.sumR / fgBin.count);
-      const textG = Math.round(fgBin.sumG / fgBin.count);
-      const textB = Math.round(fgBin.sumB / fgBin.count);
+    if (fgPixels.length > 0) {
+      fgPixels.sort((a, b) => b.dist - a.dist);
+      // sirf sabse solid core pixels (top 15%), outliers hatane ke liye median
+      const coreCount = Math.max(1, Math.ceil(fgPixels.length * 0.15));
+      const core = fgPixels.slice(0, coreCount);
+
+      const median = (arr: number[]) => {
+        const s = [...arr].sort((a, b) => a - b);
+        return s[Math.floor(s.length / 2)];
+      };
+
+      const textR = median(core.map((p) => p.r));
+      const textG = median(core.map((p) => p.g));
+      const textB = median(core.map((p) => p.b));
       const textBrightness = 0.299 * textR + 0.587 * textG + 0.114 * textB;
 
-      if (textBrightness <= 65 || (textR <= 55 && textG <= 55 && textB <= 55)) {
+      // Only snap near-pure black (<= 6) to #000000 so dark charcoal (#2a2a2a/#333) preserves its exact shade
+      if (textBrightness <= 6) {
         textColor = '#000000';
-      } else if (textBrightness >= 235) {
+      } else if (textBrightness >= 242) {
         textColor = '#ffffff';
       } else {
         textColor = `#${toHex(textR)}${toHex(textG)}${toHex(textB)}`;
@@ -978,6 +992,101 @@ function sampleColors(
   } catch (_) {
     return { textColor: '#000000', backgroundColor: '#ffffff' };
   }
+}
+
+/**
+ * Extract exact vector fill colors and fill alpha (opacity) for text runs directly from PDF.js operator list
+ * so edited text matches the original PDF's exact RGB/Gray/CMYK + rgba/opacity color.
+ */
+async function extractTextFillColors(page: any): Promise<Array<{ text: string; color: string; alpha: number }>> {
+  const runs: Array<{ text: string; color: string; alpha: number }> = [];
+  try {
+    const opList = await page.getOperatorList();
+    const OPS = pdfjsLib.OPS;
+    const toHex = (c: number) => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0');
+
+    let currentFill = '#000000';
+    let currentAlpha = 1;
+    const stack: Array<{ fill: string; alpha: number }> = [];
+
+    for (let i = 0; i < opList.fnArray.length; i++) {
+      const fn = opList.fnArray[i];
+      const args = opList.argsArray[i];
+
+      if (fn === OPS.save) {
+        stack.push({ fill: currentFill, alpha: currentAlpha });
+      } else if (fn === OPS.restore) {
+        if (stack.length > 0) {
+          const prev = stack.pop()!;
+          currentFill = prev.fill;
+          currentAlpha = prev.alpha;
+        }
+      } else if (fn === OPS.setGState && args && Array.isArray(args[0])) {
+        for (const [key, value] of args[0]) {
+          if (key === 'ca' && typeof value === 'number') {
+            currentAlpha = Math.max(0, Math.min(1, value));
+          }
+        }
+      } else if (fn === OPS.setFillRGBColor && args) {
+        if (typeof args[0] === 'string' && args[0].startsWith('#')) {
+          currentFill = args[0];
+        } else if (args.length >= 3) {
+          const [r, g, b] = args;
+          const isNormalized = Math.max(r, g, b) <= 1 && ((r > 0 && r < 1) || (g > 0 && g < 1) || (b > 0 && b < 1));
+          const scale = isNormalized ? 255 : 1;
+          currentFill = `#${toHex(r * scale)}${toHex(g * scale)}${toHex(b * scale)}`;
+        }
+      } else if (fn === OPS.setFillGray && args && args.length >= 1) {
+        const g = Number(args[0]);
+        const v = g <= 1 ? g * 255 : g;
+        currentFill = `#${toHex(v)}${toHex(v)}${toHex(v)}`;
+      } else if (fn === OPS.setFillCMYKColor && args && args.length >= 4) {
+        const [c, m, y, k] = args.map(Number);
+        const r = 255 * (1 - c) * (1 - k);
+        const g = 255 * (1 - m) * (1 - k);
+        const b = 255 * (1 - y) * (1 - k);
+        currentFill = `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      } else if (
+        (fn === OPS.showText ||
+          fn === OPS.showSpacedText ||
+          fn === OPS.nextLineShowText ||
+          fn === OPS.nextLineSetSpacingShowText) &&
+        args &&
+        Array.isArray(args[0])
+      ) {
+        let text = '';
+        for (const glyph of args[0]) {
+          if (glyph && typeof glyph === 'object' && typeof glyph.unicode === 'string') {
+            text += glyph.unicode;
+          }
+        }
+        const trimmed = text.trim();
+        if (trimmed) {
+          runs.push({ text: trimmed, color: currentFill, alpha: currentAlpha });
+        }
+      }
+    }
+  } catch (_) {
+    // Fallback to canvas color sampling if operator list is unavailable
+  }
+  return runs;
+}
+
+function blendHexColor(fgHex: string, bgHex: string, alpha: number): string {
+  if (alpha >= 0.99) return fgHex;
+  const parseHex = (h: string) => {
+    const clean = h.replace('#', '');
+    if (clean.length !== 6) return [0, 0, 0];
+    return [
+      parseInt(clean.slice(0, 2), 16),
+      parseInt(clean.slice(2, 4), 16),
+      parseInt(clean.slice(4, 6), 16),
+    ];
+  };
+  const [fr, fg, fb] = parseHex(fgHex);
+  const [br, bg, bb] = parseHex(bgHex);
+  const toHex = (c: number) => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0');
+  return `#${toHex(fr * alpha + br * (1 - alpha))}${toHex(fg * alpha + bg * (1 - alpha))}${toHex(fb * alpha + bb * (1 - alpha))}`;
 }
 
 /**
@@ -1116,6 +1225,10 @@ export async function loadPdfPageForEditing(
     // Accurately sample the text color and background color from the rendered canvas
     const colors = sampleColors(ctx, vx, vy - fontHeight * 0.78, itemWidth, fontHeight);
 
+    // Use exact composited pixel color sampled from the rendered PDF canvas
+    // (already includes PDF fill color, opacity/ca, blend modes, and FormXObjects)
+    const exactTextColor = colors.textColor;
+
     textItems.push({
       id: `p${targetPageNum}_t${i}`,
       originalText: item.str,
@@ -1130,7 +1243,7 @@ export async function loadPdfPageForEditing(
       fontWeight: analysis.fontWeight,
       isBold: analysis.isBold,
       isItalic: analysis.isItalic,
-      textColor: colors.textColor,
+      textColor: exactTextColor,
       backgroundColor: colors.backgroundColor,
     });
   }
@@ -1241,9 +1354,18 @@ export async function exportEditedPdf(
           ctx.fillRect(ix, baselineY - ascent, fillWidth, ascent + descent);
 
           if (newText.trim()) {
-            ctx.fillStyle = item.textColor || '#000000';
+            const finalColor = item.textColor || '#000000';
+            console.log('[exportEditedPdf Text Render]', {
+              id: item.id,
+              originalColor: item.textColor,
+              finalColor,
+              backgroundColor: item.backgroundColor,
+            });
+            ctx.fillStyle = finalColor;
             ctx.textBaseline = 'alphabetic';
+            ctx.globalAlpha = 0.95;
             ctx.fillText(newText, ix, baselineY);
+            ctx.globalAlpha = 1;
           }
         }
       }
@@ -1490,9 +1612,18 @@ export async function exportPageAsImage(
           ctx.fillRect(ix - 1, baselineY - ascent, fillWidth, ascent + descent);
 
           if (replacement.trim()) {
-            ctx.fillStyle = item.textColor || '#000000';
+            const finalColor = item.textColor || '#000000';
+            console.log('[exportPageAsImage Text Render]', {
+              id: item.id,
+              originalColor: item.textColor,
+              finalColor,
+              backgroundColor: item.backgroundColor,
+            });
+            ctx.fillStyle = finalColor;
             ctx.textBaseline = 'alphabetic';
+            ctx.globalAlpha = 0.95;
             ctx.fillText(replacement, ix, baselineY);
+            ctx.globalAlpha = 1;
           }
         }
       }

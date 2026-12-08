@@ -376,6 +376,126 @@ export const TOOLS: ToolDefinition[] = [
       }
     ]
   },
+  {
+    id: 'exif-metadata-remover',
+    name: 'EXIF & Metadata Stripper',
+    slug: 'exif-metadata-remover',
+    category: 'image',
+    route: '/tools/exif-metadata-remover',
+    shortDescription: 'Strip GPS location, camera model, date timestamps, and hidden metadata from photos in 1 click.',
+    description: 'Sanitize your photos before sharing on social media or forums. Remove GPS coordinates, camera hardware details, shutter parameters, and personal timestamps directly in your browser with zero server uploads.',
+    icon: 'ShieldCheck',
+    supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
+    maxFileSizeMB: 30,
+    engine: 'browser',
+    isPopular: true,
+    seoTitle: 'EXIF Remover Online - Strip GPS & Photo Metadata Free | QuickVero',
+    seoDescription: 'Remove EXIF data, GPS location tags, camera models, and hidden timestamps from JPEG, PNG, and WebP photos online for free. Protect personal privacy with 100% browser-based sanitization.',
+    keywords: [
+      'exif remover',
+      'remove exif data online',
+      'strip photo metadata',
+      'remove gps from photo',
+      'metadata stripper online free',
+      'photo location remover',
+      'remove photo geotag',
+      'clean image metadata',
+      'privacy photo cleaner',
+      'delete exif tags'
+    ],
+    features: [
+      '1-click removal of all EXIF, IPTC, and XMP metadata blocks',
+      'Strips precise GPS latitude, longitude, and altitude coordinates',
+      'Removes device model, camera manufacturer, and serial numbers',
+      'Cleans creation date, timestamps, and editing software tags',
+      '100% client-side privacy — images are never uploaded to any remote server',
+      'Export to clean JPEG, PNG, or WebP with pristine visual fidelity'
+    ],
+    howToSteps: [
+      { step: 1, title: 'Upload your photo', description: 'Select or drag any JPG, PNG, or WebP photo into the upload box.' },
+      { step: 2, title: 'Inspect detected metadata', description: 'Review detected camera details, GPS coordinates, and timestamp tags.' },
+      { step: 3, title: 'Strip metadata & re-encode', description: 'Click Strip & Clean Metadata to sanitize the binary headers.' },
+      { step: 4, title: 'Download clean photo', description: 'Download your privacy-safe photo ready to share publicly anywhere.' }
+    ],
+    faqs: [
+      {
+        question: 'What is EXIF data and why is it dangerous to share publicly?',
+        answer: 'EXIF (Exchangeable Image File Format) contains embedded information such as your exact GPS home or vacation coordinates, smartphone model, date, and time the photo was captured. Sharing raw photos on forums, Reddit, or Craigslist can expose your personal location to strangers.'
+      },
+      {
+        question: 'Does stripping EXIF data lower the visual quality of my photo?',
+        answer: 'Not at all. EXIF data is merely text metadata stored in the file header (APP1 marker). Stripping it leaves 100% of the visible pixels intact while saving 15KB to 60KB per image.'
+      },
+      {
+        question: 'Does WhatsApp, Twitter or Instagram remove EXIF data automatically?',
+        answer: 'While some major platforms strip GPS data upon upload, email attachments, Discord uncompressed files, cloud drives, SMS, and forums frequently preserve full EXIF data intact. Sanitizing photos before sending ensures your privacy is protected everywhere.'
+      },
+      {
+        question: 'Are my private photos uploaded to QuickVero servers?',
+        answer: 'Never. QuickVero runs 100% locally on your computer or phone using browser HTML5 canvas and Web APIs. Your images never touch an external server.'
+      }
+    ]
+  },
+  {
+    id: 'object-remover',
+    name: 'Object & Date Stamp Remover',
+    slug: 'object-remover',
+    category: 'image',
+    route: '/tools/object-remover',
+    shortDescription: 'Erase camera date stamps, unwanted objects, and text watermarks with an interactive brush.',
+    description: 'Brush over orange camera date stamps, power lines, tourist photobombers, or unwanted text on any photo. QuickVero uses smart canvas inpainting to seamlessly blend surrounding pixels directly in your browser.',
+    icon: 'Paintbrush',
+    supportedFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/bmp'],
+    maxFileSizeMB: 30,
+    engine: 'browser',
+    isPopular: true,
+    seoTitle: 'Object & Date Stamp Remover Online - Erase Watermarks & Stamps | QuickVero',
+    seoDescription: 'Remove date stamps, unwanted objects, tourists, and text from photos online for free. Interactive brush with seamless pixel inpainting directly in your browser with zero uploads.',
+    keywords: [
+      'object remover from photo',
+      'remove date stamp from photo',
+      'photo inpainting online',
+      'erase unwanted object from photo',
+      'watermark remover from image',
+      'remove text from photo online free',
+      'clean photo stamp',
+      'erase photobomb',
+      'brush object eraser',
+      'photo cleanup tool'
+    ],
+    features: [
+      'Interactive brush with customizable pixel radius and eraser mode',
+      'Fast multi-pass canvas inpainting algorithm that fills pixels seamlessly',
+      'Erases orange camera date stamps ("YYYY/MM/DD") without leaving blurry halos',
+      'Removes unwanted photobombers, tourists, power lines, and spots',
+      'Hold-to-compare original vs cleaned image preview',
+      '100% browser-based processing with zero server uploads and zero watermarks'
+    ],
+    howToSteps: [
+      { step: 1, title: 'Upload image', description: 'Choose any photo with a date stamp, watermark, or unwanted object.' },
+      { step: 2, title: 'Paint over the object', description: 'Adjust brush size and paint a red mask over the object or text.' },
+      { step: 3, title: 'Click Erase Selected Object', description: 'Our browser inpainting engine synthesizes surrounding pixels to fill the area.' },
+      { step: 4, title: 'Compare & Download', description: 'Hold the "Original" button to review results, then download your cleaned photo.' }
+    ],
+    faqs: [
+      {
+        question: 'How does the object remover erase date stamps without leaving a blank hole?',
+        answer: 'QuickVero uses an advanced client-side inpainting algorithm. It analyzes surrounding clean pixels around the red mask boundary and diffuses color and gradient textures inward using inverse-distance weighted interpolation.'
+      },
+      {
+        question: 'What types of objects can I erase?',
+        answer: 'It works exceptionally well on camera date stamps (e.g., orange or yellow text), timestamps, logos, small power lines, skin blemishes, sensor dust spots, and background tourists on beaches or monuments.'
+      },
+      {
+        question: 'Can I erase multiple objects in one photo?',
+        answer: 'Yes! You can paint multiple objects at once, or erase one object, inspect the result, and paint over another object in successive passes.'
+      },
+      {
+        question: 'Is this tool free and does it add a watermark to my downloaded photo?',
+        answer: 'QuickVero is 100% free with no watermarks, no registration, and no download limits.'
+      }
+    ]
+  },
 
   // ================= VIDEO TOOLS =================
   // Note: Social media and video downloaders deactivated for AdSense compliance review
@@ -532,10 +652,10 @@ export const TOOLS: ToolDefinition[] = [
     supportedFormats: ['video/mp4', 'video/webm'],
     maxFileSizeMB: 200,
     engine: 'browser',
-    isPopular: false,
-    seoTitle: 'Video Resizer Online - Scale Video Resolution | QuickVero',
-    seoDescription: 'Resize video resolution online for vertical and widescreen aspect ratios with QuickVero.',
-    keywords: ['video resizer', 'scale video', 'resize mp4', '9:16 video converter'],
+    isPopular: true,
+    seoTitle: 'Resize Video Online Free — 9:16 Reels, 16:9 YouTube & Custom Size | QuickVero',
+    seoDescription: 'Resize video online for free without quality loss. Convert MP4 and WebM to 9:16 Reels/Shorts, 16:9 YouTube, or 1:1 Square in seconds directly in your browser — zero uploads.',
+    keywords: ['resize video online', 'video resizer', 'resize mp4 online free', '9:16 video converter', 'resize video for instagram reels', 'change video aspect ratio online', 'scale video resolution'],
     features: ['Preset aspect ratios', 'Smart cropping or letterboxing', 'Clean resolution downscaling'],
     howToSteps: [
       { step: 1, title: 'Select video', description: 'Upload your video file.' },
@@ -681,9 +801,9 @@ export const TOOLS: ToolDefinition[] = [
     maxFileSizeMB: 100,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Audio Compressor Online - Reduce MP3 & WAV Size | QuickVero',
-    seoDescription: 'Compress MP3, WAV, and audio files online. Shrink audio attachments for email and chat with QuickVero.',
-    keywords: ['audio compressor', 'compress mp3', 'reduce audio file size', 'shrink voice recording'],
+    seoTitle: 'Audio Compressor Online Free — Compress MP3, WAV & M4A Under 16MB | QuickVero',
+    seoDescription: 'Compress MP3, WAV, M4A, and voice recordings online for free. Shrink audio files under 16MB for WhatsApp, Discord, and Email without losing voice clarity — 100% private in-browser.',
+    keywords: ['audio compressor', 'audio compressor online free', 'compress mp3 online', 'compress wav file', 'compress audio for whatsapp under 16mb', 'reduce audio file size online', 'shrink m4a voice recording'],
     features: ['Smart variable bitrate (VBR) compression', 'High-pass voice filter option', 'Size reduction estimator'],
     howToSteps: [
       { step: 1, title: 'Upload audio', description: 'Upload your MP3 or audio recording.' },

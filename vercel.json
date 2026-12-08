@@ -1,14 +1,14 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/((?!ads\\.txt).*)",
       "has": [
         {
           "type": "host",
           "value": "quickvero.in"
         }
       ],
-      "destination": "https://www.quickvero.in/:path*",
+      "destination": "https://www.quickvero.in/$1",
       "permanent": true
     }
   ],
