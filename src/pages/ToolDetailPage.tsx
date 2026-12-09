@@ -315,6 +315,8 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
                     <PdfCompressorControls
                       onCompress={(opts) => executeProcessing(opts)}
                       isProcessing={false}
+                      fileSize={selectedFile?.size}
+                      toolId={tool.id}
                     />
                   )}
 

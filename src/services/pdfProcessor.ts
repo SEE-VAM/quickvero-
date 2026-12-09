@@ -99,18 +99,98 @@ export async function mergePdfFiles(
  * - recommended: Optimal balance of clear readable text & graphics (50-75% smaller)
  * - low: Minimal compression with maximum visual fidelity (25-45% smaller)
  */
+async function renderCompressedPdfBlob(
+  pdfDoc: any,
+  targetScale: number,
+  maxDimension: number,
+  targetQuality: number,
+  onProgress?: (percent: number) => void,
+  progressStart: number = 15,
+  progressSpan: number = 75
+): Promise<Blob> {
+  const numPages = pdfDoc.numPages;
+  const newPdf = await PDFDocument.create();
+
+  for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+    const page = await pdfDoc.getPage(pageNum);
+    const originalViewport = page.getViewport({ scale: 1.0 });
+    const origW = originalViewport.width;
+    const origH = originalViewport.height;
+
+    let currentScale = targetScale;
+    const longestSide = Math.max(origW, origH) * currentScale;
+    if (longestSide > maxDimension) {
+      currentScale = maxDimension / Math.max(origW, origH);
+    }
+
+    const viewport = page.getViewport({ scale: currentScale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new Error('Canvas 2D context not available.');
+    }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    await page.render({
+      canvasContext: ctx,
+      viewport,
+    }).promise;
+
+    const jpgBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
+      canvas.toBlob(
+        async (blob) => {
+          if (blob) {
+            resolve(await blob.arrayBuffer());
+          } else {
+            reject(new Error('Failed to encode page image'));
+          }
+        },
+        'image/jpeg',
+        targetQuality
+      );
+    });
+
+    const embeddedJpg = await newPdf.embedJpg(jpgBuffer);
+    const newPage = newPdf.addPage([origW, origH]);
+    newPage.drawImage(embeddedJpg, {
+      x: 0,
+      y: 0,
+      width: origW,
+      height: origH,
+    });
+
+    canvas.width = 0;
+    canvas.height = 0;
+
+    const currentPercent = Math.round(progressStart + (pageNum / numPages) * progressSpan);
+    onProgress?.(currentPercent);
+
+    if (pageNum % 4 === 0) {
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  }
+
+  const compressedBytes = await newPdf.save({ useObjectStreams: true });
+  return new Blob([compressedBytes as any], { type: 'application/pdf' });
+}
+
 export async function compressPdfFile(
   file: File,
-  options: { level?: 'recommended' | 'extreme' | 'low' } = {},
+  options: { level?: 'recommended' | 'extreme' | 'low' | 'custom'; targetSizeKB?: number } = {},
   onProgress?: (percent: number) => void
 ): Promise<ProcessResult> {
   const level = options.level || 'recommended';
+  const targetBytes = options.targetSizeKB ? options.targetSizeKB * 1024 : undefined;
   onProgress?.(5);
 
   const arrayBuffer = await file.arrayBuffer();
   onProgress?.(15);
 
-  // FAST PATH: For recommended or low level, try ultra-fast structural stream optimization first (200-400ms)
+  // FAST PATH: For recommended, low, or custom when lossless stream already meets targetSizeKB
   if (level !== 'extreme') {
     try {
       const fastDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
@@ -119,8 +199,12 @@ export async function compressPdfFile(
       const savedBytes = file.size - streamBlob.size;
       const reductionRatio = savedBytes / file.size;
 
-      // If stream compression saved >= 10% or file is already reasonably compact, return immediately!
-      if (reductionRatio >= 0.10 || (reductionRatio > 0 && file.size < 800 * 1024)) {
+      const meetsCustomTarget = targetBytes !== undefined && streamBlob.size <= targetBytes;
+      const meetsPresetTarget =
+        targetBytes === undefined &&
+        (reductionRatio >= 0.10 || (reductionRatio > 0 && file.size < 800 * 1024));
+
+      if (meetsCustomTarget || meetsPresetTarget) {
         onProgress?.(100);
         const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
         const outName = sanitizeFilename(`${base}_compressed.pdf`);
@@ -134,27 +218,16 @@ export async function compressPdfFile(
           savingsPercentage: Math.max(1, Math.round(reductionRatio * 100)),
           metadata: {
             pages: fastDoc.getPageCount(),
-            compressionLevel: `${level} (Lossless Vector Stream)`,
+            compressionLevel:
+              level === 'custom' && options.targetSizeKB
+                ? `Custom (~${options.targetSizeKB} KB Target • Lossless)`
+                : `${level} (Lossless Vector Stream)`,
           },
         };
       }
     } catch (e) {
       // Continue to visual downsampling
     }
-  }
-
-  let targetScale = 0.85;
-  let targetQuality = 0.65;
-  let maxDimension = 1100;
-
-  if (level === 'extreme') {
-    targetScale = 0.70;
-    targetQuality = 0.40;
-    maxDimension = 800;
-  } else if (level === 'low') {
-    targetScale = 1.0;
-    targetQuality = 0.80;
-    maxDimension = 1400;
   }
 
   try {
@@ -165,84 +238,85 @@ export async function compressPdfFile(
     const pdfDoc = await loadingTask.promise;
     const numPages = pdfDoc.numPages;
 
-    const newPdf = await PDFDocument.create();
+    let finalBlob: Blob;
 
-    for (let pageNum = 1; pageNum <= numPages; pageNum++) {
-      const page = await pdfDoc.getPage(pageNum);
-      const originalViewport = page.getViewport({ scale: 1.0 });
-      const origW = originalViewport.width;
-      const origH = originalViewport.height;
+    if (level === 'custom' && targetBytes) {
+      // Binary-search JPEG quality & scale to hit as close to targetBytes as possible
+      let lowQ = 0.18;
+      let highQ = 0.90;
+      let bestUnder: Blob | null = null;
+      let smallestBlob: Blob | null = null;
 
-      // Calculate scale bounded by maxDimension
-      let currentScale = targetScale;
-      const longestSide = Math.max(origW, origH) * currentScale;
-      if (longestSide > maxDimension) {
-        currentScale = maxDimension / Math.max(origW, origH);
-      }
-
-      const viewport = page.getViewport({ scale: currentScale });
-
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(viewport.width);
-      canvas.height = Math.round(viewport.height);
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        throw new Error('Canvas 2D context not available.');
-      }
-
-      // Crisp white background
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      await page.render({
-        canvasContext: ctx,
-        viewport,
-      }).promise;
-
-      // Convert canvas to binary ArrayBuffer without slow base64 strings
-      const jpgBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
-        canvas.toBlob(
-          async (blob) => {
-            if (blob) {
-              resolve(await blob.arrayBuffer());
-            } else {
-              reject(new Error('Failed to encode page image'));
-            }
-          },
-          'image/jpeg',
-          targetQuality
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const midQ = attempt === 0 ? 0.60 : (lowQ + highQ) / 2;
+        const passBlob = await renderCompressedPdfBlob(
+          pdfDoc,
+          0.90,
+          1200,
+          midQ,
+          onProgress,
+          15 + attempt * 18,
+          16
         );
-      });
 
-      const embeddedJpg = await newPdf.embedJpg(jpgBuffer);
+        if (!smallestBlob || passBlob.size < smallestBlob.size) {
+          smallestBlob = passBlob;
+        }
 
-      // Preserve exact original page dimensions so layout remains identical
-      const newPage = newPdf.addPage([origW, origH]);
-      newPage.drawImage(embeddedJpg, {
-        x: 0,
-        y: 0,
-        width: origW,
-        height: origH,
-      });
-
-      // Free canvas memory
-      canvas.width = 0;
-      canvas.height = 0;
-
-      const currentPercent = Math.round(15 + (pageNum / numPages) * 75);
-      onProgress?.(currentPercent);
-
-      // Yield smoothly every few pages without blocking
-      if (pageNum % 4 === 0) {
-        await new Promise((r) => setTimeout(r, 0));
+        if (passBlob.size <= targetBytes) {
+          bestUnder = passBlob;
+          lowQ = midQ;
+          // Close enough (within 12% below target) — stop early to save time
+          if (passBlob.size >= targetBytes * 0.88) break;
+        } else {
+          highQ = midQ;
+        }
       }
+
+      // If even low quality at 1200px exceeded target, do one compact downscaled pass
+      if (!bestUnder && smallestBlob && smallestBlob.size > targetBytes) {
+        const compactBlob = await renderCompressedPdfBlob(
+          pdfDoc,
+          0.55,
+          680,
+          0.25,
+          onProgress,
+          86,
+          8
+        );
+        if (compactBlob.size < smallestBlob.size) {
+          smallestBlob = compactBlob;
+        }
+      }
+
+      finalBlob = bestUnder || smallestBlob!;
+    } else {
+      let targetScale = 0.85;
+      let targetQuality = 0.65;
+      let maxDimension = 1100;
+
+      if (level === 'extreme') {
+        targetScale = 0.70;
+        targetQuality = 0.40;
+        maxDimension = 800;
+      } else if (level === 'low') {
+        targetScale = 1.0;
+        targetQuality = 0.80;
+        maxDimension = 1400;
+      }
+
+      finalBlob = await renderCompressedPdfBlob(
+        pdfDoc,
+        targetScale,
+        maxDimension,
+        targetQuality,
+        onProgress,
+        15,
+        75
+      );
     }
 
-    onProgress?.(92);
-    const compressedBytes = await newPdf.save({ useObjectStreams: true });
-    onProgress?.(98);
-
-    let finalBlob = new Blob([compressedBytes as any], { type: 'application/pdf' });
+    onProgress?.(95);
     let processedSize = finalBlob.size;
 
     // Fallback if rasterization increased file size
@@ -275,7 +349,10 @@ export async function compressPdfFile(
       savingsPercentage,
       metadata: {
         pages: numPages,
-        compressionLevel: level,
+        compressionLevel:
+          level === 'custom' && options.targetSizeKB
+            ? `Custom (~${options.targetSizeKB} KB Target)`
+            : level,
       },
     };
   } catch (err: any) {
