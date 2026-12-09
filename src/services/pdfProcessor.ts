@@ -2912,18 +2912,31 @@ export async function removePdfPages(
     throw new Error('Cannot remove all pages from the PDF document.');
   }
 
-  // Remove pages in descending order so earlier indices remain valid
-  const sortedToRemove = Array.from(toRemoveSet).sort((a, b) => b - a);
-  for (const idx of sortedToRemove) {
-    doc.removePage(idx);
+  // Rebuild a fresh PDF with only the kept pages so orphaned images, fonts & streams
+  // from deleted pages are completely purged and file size shrinks properly.
+  const keepIndices: number[] = [];
+  for (let i = 0; i < totalPages; i++) {
+    if (!toRemoveSet.has(i)) {
+      keepIndices.push(i);
+    }
   }
 
-  onProgress?.(70);
-  const pdfBytes = await doc.save({ useObjectStreams: true });
+  onProgress?.(45);
+  const newDoc = await PDFDocument.create();
+  const copiedPages = await newDoc.copyPages(doc, keepIndices);
+  for (const page of copiedPages) {
+    newDoc.addPage(page);
+  }
+
+  onProgress?.(75);
+  const pdfBytes = await newDoc.save({ useObjectStreams: true });
   const finalBlob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
   const base = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
   const outName = sanitizeFilename(`${base}_edited.pdf`);
   const downloadUrl = URL.createObjectURL(finalBlob);
+  const savingsPercentage = file.size > 0
+    ? Math.max(0, Math.round(((file.size - finalBlob.size) / file.size) * 100))
+    : 0;
 
   onProgress?.(100);
 
@@ -2933,8 +2946,8 @@ export async function removePdfPages(
     filename: outName,
     originalSize: file.size,
     processedSize: finalBlob.size,
-    savingsPercentage: 0,
-    metadata: { remainingPages: doc.getPageCount(), removedCount: sortedToRemove.length },
+    savingsPercentage,
+    metadata: { remainingPages: newDoc.getPageCount(), removedCount: toRemoveSet.size },
   };
 }
 
