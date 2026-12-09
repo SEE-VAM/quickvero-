@@ -21,6 +21,7 @@ import { SplitPdfControls } from '../components/tool/controls/SplitPdfControls';
 import { PdfToJpgControls } from '../components/tool/controls/PdfToJpgControls';
 import { RotatePdfControls } from '../components/tool/controls/RotatePdfControls';
 import { ProtectPdfControls } from '../components/tool/controls/ProtectPdfControls';
+import { ProtectPdfWorkspace } from '../components/tool/controls/ProtectPdfWorkspace';
 import { UnlockPdfControls } from '../components/tool/controls/UnlockPdfControls';
 import { WatermarkPdfControls } from '../components/tool/controls/WatermarkPdfControls';
 import { PageNumbersPdfControls } from '../components/tool/controls/PageNumbersPdfControls';
@@ -184,7 +185,8 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
   const isQrMenuMaker = tool.id === 'qr-menu-maker';
   const isExifRemover = tool.id === 'exif-metadata-remover';
   const isObjectRemover = tool.id === 'object-remover';
-  const isStandaloneUtility = isHashTool || isBase64Tool || isCalculatorTool || isVideoTrimmer || isVideoToShorts || isMergePdf || isPdfEditor || isJpgToPdf || isQrMenuMaker || isExifRemover || isObjectRemover;
+  const isProtectPdf = tool.id === 'protect-pdf';
+  const isStandaloneUtility = isHashTool || isBase64Tool || isCalculatorTool || isVideoTrimmer || isVideoToShorts || isMergePdf || isPdfEditor || isJpgToPdf || isQrMenuMaker || isExifRemover || isObjectRemover || isProtectPdf;
 
   return (
     <div className="py-8 sm:py-12">
@@ -208,6 +210,7 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({
           {isQrMenuMaker && <QrMenuWorkspace onShowToast={onShowToast} />}
           {isExifRemover && <ExifRemoverWorkspace onShowToast={onShowToast} />}
           {isObjectRemover && <ObjectRemoverWorkspace onShowToast={onShowToast} />}
+          {isProtectPdf && <ProtectPdfWorkspace onShowToast={onShowToast} />}
 
 
           {!isStandaloneUtility && (
