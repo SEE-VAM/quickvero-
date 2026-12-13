@@ -1132,7 +1132,7 @@ const homepageContent = `
             Most Popular Online Utilities
           </h2>
           <p style="font-size: 15px; color: #64748b; margin: 0;">
-            Fast, free, and secure processing Most tools run locally in your browser; a few use an external API..
+            Most tools run locally in your browser; a few use an external API.
           </p>
         </div>
         <a href="/tools" style="font-size: 14px; font-weight: 700; color: #2563eb; text-decoration: none;">
@@ -1306,7 +1306,7 @@ const homepageContent = `
         </div>
       </div>
       <div style="text-align: center; border-top: 1px solid #f1f5f9; padding-top: 20px;">
-        &copy; ${new Date().getFullYear()} QuickVero. All rights reserved. browser processing.
+        &copy; ${new Date().getFullYear()} QuickVero. All rights reserved.
       </div>
     </footer>
   </div>
