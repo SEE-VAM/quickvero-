@@ -113,6 +113,7 @@ console.log('Starting QuickVero Static Pre-rendering (SSG)...');
 // 1. Generate Individual Tool Pages
 const OVERLAPPING_TOOL_IDS = new Set([
   "compress-image-to-50kb",
+  "compress-signature-to-10kb",
   "compress-image-to-100kb",
   "jpg-to-png",
   "png-to-jpg",

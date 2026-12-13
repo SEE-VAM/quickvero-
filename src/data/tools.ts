@@ -751,7 +751,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Audio Extractor Online — Extract Sound from Video Free | QuickVero",
     seoDescription: "Extract clean MP3 or WAV audio from MP4, WebM, and MOV videos directly in your browser. Fast and private.",
     keywords: ['sound extractor', 'extract audio from video', 'audio extractor', 'audio extractor from video', 'extract audio from video online free', 'extract sound from video', 'extract audio from video link', 'sound extractor online', 'video to mp3 extractor', 'audio video extractor', 'extract mp3 from video', 'video sound ripper'],
-    features: ['Direct audio stream copy with minimal quality loss', 'Export to MP3, WAV, or AAC', 'Fast extraction'],
+    features: ['Extracts the audio track from MP4, WebM and MOV videos', 'Export to MP3 or WAV', 'Fast extraction'],
     howToSteps: [
       { step: 1, title: 'Upload video', description: 'Provide the video with the audio track you want.' },
       { step: 2, title: 'Select audio format', description: 'Pick MP3 (320kbps) or uncompressed WAV.' },
