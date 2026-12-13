@@ -1132,7 +1132,7 @@ const homepageContent = `
             Most Popular Online Utilities
           </h2>
           <p style="font-size: 15px; color: #64748b; margin: 0;">
-            Fast, free, and secure processing executed entirely in local browser RAM.
+            Fast, free, and secure processing Most tools run locally in your browser; a few use an external API..
           </p>
         </div>
         <a href="/tools" style="font-size: 14px; font-weight: 700; color: #2563eb; text-decoration: none;">
@@ -1185,7 +1185,7 @@ const homepageContent = `
             2. Understanding Lossy vs. lossless Image Compression
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.65; margin: 0;">
-            lossless compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP &amp; CLS).
+            Lossless compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP &amp; CLS).
           </p>
         </article>
 
@@ -1315,7 +1315,7 @@ const homepageContent = `
 // Overwrite root dist/index.html with pre-rendered homepage!
 const homepageHtml = replaceMeta(baseTemplate, {
   title: 'QuickVero — Free Sound Extractor, PDF Tools & Image Compressor',
-  description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. privacy-focused in-browser utilities with.',
+  description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. Most tools run in your browser.',
   canonicalUrl: 'https://www.quickvero.in/',
   rootContent: homepageContent,
 });
