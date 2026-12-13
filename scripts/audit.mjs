@@ -139,6 +139,22 @@ function getShingles(text, size = 5) {
   return shingles;
 }
 
+
+function newestMtime(dir) {
+  let max = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) max = Math.max(max, newestMtime(p));
+    else max = Math.max(max, fs.statSync(p).mtimeMs);
+  }
+  return max;
+}
+const distIndex = path.join(DIST_DIR, 'index.html');
+if (!fs.existsSync(distIndex) || fs.statSync(distIndex).mtimeMs < newestMtime(path.resolve('src'))) {
+  console.error('ERROR: dist/ is missing or older than src/. Run "npm run build" first.');
+  process.exit(1);
+}
+
 const htmlFiles = walkHtml(DIST_DIR).filter(
   (f) => !f.endsWith('404.html') && !path.basename(f).startsWith('google')
 );

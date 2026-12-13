@@ -1,3 +1,4 @@
+import { HOMEPAGE_DATA } from '../src/data/homepage';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -23,7 +23,7 @@ export const TOOLS: ToolDefinition[] = [
       'Adjustable quality slider from 10% to 100%',
       'Lossy and lossless optimization algorithms',
       'Format cross-conversion (Keep original or export to JPG, PNG, WebP)',
-      'browser-based privacy — images never touch a server',
+      'Local browser processing — images never touch a server',
       'Real-time before and after size calculation'
     ],
     howToSteps: [
@@ -68,10 +68,10 @@ export const TOOLS: ToolDefinition[] = [
     seoDescription: "Compress passport photos to 20KB or 18KB in JPG format for Indian exam and job portals. Processed locally in your browser.",
     keywords: ['compress image to 20kb', 'compress photo to 20kb', 'image compressor 20kb', 'reduce image size to 20kb', 'signature resizer 20kb', 'photo size reducer to 20kb for ssc'],
     features: [
-      'Targeted 20KB compression algorithm',
+      'Target 20KB size optimization',
       'Perfect for SSC, UPSC, Railway & Banking forms',
-      'lossless details retention with clear readability',
-      'browser-based privacy — photos never uploaded to a server',
+      'Clear visual details retention with clear readability',
+      'Local browser processing — photos never uploaded to a server',
       'Instant free download with zero watermarks'
     ],
     howToSteps: [
@@ -118,7 +118,7 @@ export const TOOLS: ToolDefinition[] = [
       'Tailored 10KB signature compression algorithm',
       'High-contrast ink clarity retention for official validation',
       'Exact size compliance for SSC, UPSC & Railway recruitment',
-      'browser-based privacy — signature never uploaded to any server',
+      'Local browser processing — signature never uploaded to any server',
       'Fast 1-click free download with zero watermarks'
     ],
     howToSteps: [
@@ -436,7 +436,7 @@ export const TOOLS: ToolDefinition[] = [
       'Strips precise GPS latitude, longitude, and altitude coordinates',
       'Removes device model, camera manufacturer, and serial numbers',
       'Cleans creation date, timestamps, and editing software tags',
-      'browser-based privacy — images are never uploaded to any remote server',
+      'Local browser processing — images are never uploaded to any remote server',
       'Export to clean JPEG, PNG, or WebP with pristine visual fidelity'
     ],
     howToSteps: [
@@ -1818,7 +1818,7 @@ export const TOOLS: ToolDefinition[] = [
     features: [
       'Supports SHA-256, SHA-512, SHA-384, and SHA-1',
       'Calculates directly from file stream or raw text',
-      'browser-based privacy using window.crypto.subtle',
+      'Local browser processing using window.crypto.subtle',
       'One-click checksum copy to clipboard'
     ],
     howToSteps: [
