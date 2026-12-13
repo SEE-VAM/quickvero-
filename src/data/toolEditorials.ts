@@ -8,13 +8,13 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
   'image-compressor': {
     editorial: {
       title: 'The Engineering Guide to Modern Image Compression: Algorithms, Formats, and DPI Mechanics',
-      leadParagraph: 'Digital image compression is the foundation of high-speed web browsing, efficient cloud storage, and rapid mobile communication. Understanding how lossy compression and high-clarity entropy encoding interact with pixel data enables creators, developers, and everyday users to slash file sizes by up to 85% while preserving visual clarity.',
+      leadParagraph: 'Digital image compression is the foundation of high-speed web browsing, efficient cloud storage, and rapid mobile communication. Understanding how lossy compression and lossless entropy encoding interact with pixel data enables creators, developers, and everyday users to slash file sizes by up to 85% while preserving visual clarity.',
       sections: [
         {
-          heading: '1. Lossy vs. high-clarity Compression: How JPEG DCT and Chroma Subsampling Work',
+          heading: '1. Lossy vs. lossless Compression: How JPEG DCT and Chroma Subsampling Work',
           subheading: 'Understanding how mathematical approximations discard invisible data',
           paragraphs: [
-            'Image compression falls into two fundamental categories: high-clarity and lossy. high-clarity compression (used in PNG and WebP high-clarity) operates similarly to ZIP archives: it reorganizes and indexes redundant pixel data using DEFLATE or LZ77 algorithms without altering a single color value. The reconstructed image matches the original bit-for-bit.',
+            'Image compression falls into two fundamental categories: lossless and lossy. lossless compression (used in PNG and WebP lossless) operates similarly to ZIP archives: it reorganizes and indexes redundant pixel data using DEFLATE or LZ77 algorithms without altering a single color value. The reconstructed image matches the original bit-for-bit.',
             'Lossy compression (standard in JPEG and WebP lossy) takes advantage of human visual biology. The human eye has millions of rods that detect brightness (luminance), but significantly fewer cones that perceive color (chrominance). JPEG algorithms exploit this using chroma subsampling (typically 4:2:0 or 4:2:2), reducing color resolution by half while preserving sharp luminance boundaries.',
             'Next, the image is split into 8x8 pixel blocks and transformed using Discrete Cosine Transform (DCT). High-frequency mathematical details—imperceptible micro-variations in gradient backgrounds—are rounded off during compression. By calibrating this compression step between a significant amount and 85%, QuickVero strips out up to 80% of unnecessary data without visible degradation.'
           ],
@@ -44,7 +44,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           heading: '4. Format Selection Strategy: JPG vs PNG vs WebP vs AVIF',
           subheading: 'Choosing the right container for photography, logos, and UI graphics',
           paragraphs: [
-            'Selecting the proper file extension is just as crucial as the compression slider. For continuous-tone photographic imagery, modern WebP or optimized JPEG offers the highest compression efficiency. For graphics with transparent backgrounds, crisp geometric lines, or typographic screenshots, PNG or WebP high-clarity prevents mosquito noise around high-contrast edges.'
+            'Selecting the proper file extension is just as crucial as the compression slider. For continuous-tone photographic imagery, modern WebP or optimized JPEG offers the highest compression efficiency. For graphics with transparent backgrounds, crisp geometric lines, or typographic screenshots, PNG or WebP lossless prevents mosquito noise around high-contrast edges.'
           ],
           bulletPoints: [
             'JPEG: Universal compatibility across 100% of browsers, legacy software, and government upload forms.',
@@ -67,8 +67,8 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         headers: ['Format', 'Compression Type', 'Transparency', 'Typical Size (Photo)', 'Browser Support', 'Best Practical Use Case'],
         rows: [
           ['JPEG / JPG', 'Lossy (DCT)', 'No', '250 KB - 400 KB', '100% (Universal)', 'Photographs, digital camera shots, e-commerce products'],
-          ['PNG', 'high-clarity (Deflate)', 'Yes (8/24-bit Alpha)', '1.2 MB - 2.8 MB', '100% (Universal)', 'Logos, UI icons, screenshots, transparent graphics'],
-          ['WebP', 'Lossy & high-clarity', 'Yes (Full Alpha)', '150 KB - 220 KB', '98.5% (Modern)', 'Modern websites, responsive web apps, mobile applications'],
+          ['PNG', 'lossless (Deflate)', 'Yes (8/24-bit Alpha)', '1.2 MB - 2.8 MB', '100% (Universal)', 'Logos, UI icons, screenshots, transparent graphics'],
+          ['WebP', 'Lossy & lossless', 'Yes (Full Alpha)', '150 KB - 220 KB', '98.5% (Modern)', 'Modern websites, responsive web apps, mobile applications'],
           ['AVIF', 'Lossy (AV1 Intra)', 'Yes (Full Alpha)', '110 KB - 180 KB', '93.8% (Chrome, Safari, Firefox)', 'Ultra-high compression hero images, mobile-first feeds']
         ],
         caption: 'Benchmark data measured on a 1920x1080 real-world DSLR landscape photograph compressed across standardized quality levels.'
@@ -81,7 +81,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Does QuickVero upload my personal or sensitive photos to any remote server?',
-        answer: 'No. QuickVero operates browser-based inside your local browser runtime using modern HTML5 Canvas and JavaScript APIs. Your images are never transmitted over the internet or saved to an external database, ensureing total privacy.'
+        answer: 'No. QuickVero operates inside your local browser runtime using modern HTML5 Canvas and JavaScript APIs. Your images are never transmitted over the internet or saved to an external database, ensureing total privacy.'
       },
       {
         question: 'What is the maximum file size supported by this image compressor?',
@@ -97,7 +97,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Why did my PNG file get larger when converted to JPG?',
-        answer: 'If your PNG contains solid flat colors or simple vector geometry (like a black and white line logo), PNG high-clarity compression is naturally more efficient. Converting flat graphics to JPEG introduces DCT block artifacts that can actually increase byte weight. Always use PNG for flat icons and JPG for real-world photos.'
+        answer: 'If your PNG contains solid flat colors or simple vector geometry (like a black and white line logo), PNG lossless compression is naturally more efficient. Converting flat graphics to JPEG introduces DCT block artifacts that can actually increase byte weight. Always use PNG for flat icons and JPG for real-world photos.'
       },
       {
         question: 'Does QuickVero support batch compression of multiple images at once?',
@@ -200,7 +200,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Are my exam documents and signatures kept private?',
-        answer: 'privacy-focused. Unlike other conversion portals, QuickVero does not transmit your personal documents to any remote server. Everything is calculated directly inside your browser cache, ensureing reduced privacy risk risk.'
+        answer: 'privacy-focused. Unlike other conversion portals, QuickVero does not transmit your personal documents to any remote server. Everything is calculated directly inside your browser cache, ensureing reduced privacy risk.'
       },
       {
         question: 'What should I do if the portal says "Dimensions must be 140x60 pixels"?',
@@ -311,7 +311,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           ]
         },
         {
-          heading: '2. high-clarity Stream Compression: Flate/Deflate and Font Subsetting',
+          heading: '2. lossless Stream Compression: Flate/Deflate and Font Subsetting',
           subheading: 'Stripping duplicate font glyphs and unreferenced dictionary objects',
           paragraphs: [
             'When you write a document with custom typography, standard export engines frequently embed the complete font library—thousands of unused characters, foreign ligatures, and mathematical symbols. Font subsetting discards all glyphs not actively rendered on the page, shrinking font overhead from several megabytes down to just 30-50KB.',
@@ -552,7 +552,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
   // ==========================================
   'video-trimmer': {
     editorial: {
-      title: 'The Technical Guide to Video Trimming: Keyframes, Codecs, and high-clarity Clipping',
+      title: 'The Technical Guide to Video Trimming: Keyframes, Codecs, and lossless Clipping',
       leadParagraph: 'Trimming unwanted seconds from video recordings is the most frequent editing task for content creators, social media managers, and casual smartphone users. Understanding keyframe structures, bitrate allocation, and in-browser WebAssembly processing helps ensure pixel-perfect clips without generational re-encoding blur.',
       sections: [
         {
@@ -876,7 +876,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Can I choose to export to PNG or WebP when cleaning a JPEG photo?',
-        answer: 'Yes! QuickVero includes a format selector allowing you to export the sanitized image as high-quality JPEG, high-clarity PNG, or modern compact WebP.'
+        answer: 'Yes! QuickVero includes a format selector allowing you to export the sanitized image as high-quality JPEG, lossless PNG, or modern compact WebP.'
       },
       {
         question: 'Do my photos get uploaded to QuickVero servers?',

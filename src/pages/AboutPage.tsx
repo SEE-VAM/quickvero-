@@ -68,7 +68,7 @@ export const AboutPage: React.FC = () => {
               <ServerOff className="w-5 h-5" />
             </div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              How Files Are Handled (local browser processing)
+              How Files Are Handled (browser processing)
             </h2>
           </div>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
@@ -100,7 +100,7 @@ export const AboutPage: React.FC = () => {
             </div>
             <h3 className="font-bold text-slate-900 dark:text-white">Instant Speed</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              No server upload wait times. Instant client-side computation renders results in milliseconds.
+              No server upload wait times. fast browser computation renders results in milliseconds.
             </p>
           </div>
 

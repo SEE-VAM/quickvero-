@@ -48,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Subheadline */}
         <p className="mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Extract audio from video, compress PDF and images to exact KB limits, and format exam photos directly in your browser with local browser processing.
+          Extract audio from video, compress PDF and images to exact KB limits, and format exam photos directly in your browser with browser processing.
         </p>
 
         {/* Search Bar Input Container */}

@@ -252,7 +252,7 @@ export const GUIDES: GuideArticle[] = [
     tableOfContents: [
       { id: 'anatomy-of-pdf-bloat', title: '1. What Causes PDF File Bloat?' },
       { id: 'vector-vs-raster', title: '2. Vector Text Immunity vs. Raster Image Compression' },
-      { id: 'stream-filters-deflate', title: '3. high-clarity Stream Optimization & Deflate Filters' },
+      { id: 'stream-filters-deflate', title: '3. lossless Stream Optimization & Deflate Filters' },
       { id: 'font-subsetting-mechanics', title: '4. Font Subsetting: Stripping Unused Glyphs' },
       { id: 'removing-hidden-metadata', title: '5. Eliminating Hidden Metadata & Thumbnails' },
       { id: 'worked-example', title: '6. Worked Example: 24.8 MB Contract Scan to 3.2 MB' },
@@ -281,10 +281,10 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         id: 'stream-filters-deflate',
-        title: '3. high-clarity Stream Optimization & Deflate Filters',
+        title: '3. lossless Stream Optimization & Deflate Filters',
         paragraphs: [
           'PDF content objects contain stream dictionaries that store page layout instructions, coordinates, and styling commands. In older documents, these streams are frequently stored in uncompressed ASCII or raw byte formats.',
-          'By applying standard RFC 1951 Deflate (FlateDecode) compression across all internal content streams, repetitive layout instructions and structural whitespace are compressed high-clarityly, typically reducing raw document overhead by 15% to 30% before touching image data.'
+          'By applying standard RFC 1951 Deflate (FlateDecode) compression across all internal content streams, repetitive layout instructions and structural whitespace are compressed losslessly, typically reducing raw document overhead by 15% to 30% before touching image data.'
         ]
       },
       {
@@ -325,7 +325,7 @@ export const GUIDES: GuideArticle[] = [
         },
         {
           step: 'Step 2: Stream Filter Re-Encoding & internal PDF Table Compaction',
-          detail: 'Unused metadata dictionaries, duplicate font descriptors, and uncompressed stream wrappers were compacted using high-clarity Deflate filters.',
+          detail: 'Unused metadata dictionaries, duplicate font descriptors, and uncompressed stream wrappers were compacted using lossless Deflate filters.',
           resultSize: '19,400 KB'
         },
         {
@@ -424,7 +424,7 @@ export const GUIDES: GuideArticle[] = [
     tableOfContents: [
       { id: 'evolution-of-formats', title: '1. The Evolution of Web Image Formats' },
       { id: 'jpeg-deep-dive', title: '2. JPEG / JPG: The Universal Photographic Workhorse' },
-      { id: 'png-deep-dive', title: '3. PNG: Pixel-Perfect high-clarity Transparency' },
+      { id: 'png-deep-dive', title: '3. PNG: Pixel-Perfect lossless Transparency' },
       { id: 'webp-deep-dive', title: '4. WebP: Google\'s Modern Web Standard' },
       { id: 'avif-deep-dive', title: '5. AVIF: Next-Generation Intra-Frame Efficiency' },
       { id: 'worked-example', title: '6. Worked Example: Comparing a 1920x1080 Photography Banner' },
@@ -454,9 +454,9 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         id: 'png-deep-dive',
-        title: '3. PNG: Pixel-Perfect high-clarity Transparency',
+        title: '3. PNG: Pixel-Perfect lossless Transparency',
         paragraphs: [
-          'Introduced in 1996 as an open standard, Portable Network Graphics (PNG) relies on high-clarity DEFLATE compression. It supports 8-bit indexed palettes as well as 24-bit TrueColor with full 8-bit alpha channel transparency (256 levels of opacity).',
+          'Introduced in 1996 as an open standard, Portable Network Graphics (PNG) relies on lossless DEFLATE compression. It supports 8-bit indexed palettes as well as 24-bit TrueColor with full 8-bit alpha channel transparency (256 levels of opacity).',
           'Key Strengths: Bit-for-bit mathematical accuracy, clean transparency for logos and UI icons, and zero artifacting around geometric shapes.',
           'Key Weaknesses: Inefficient for photographic textures. A continuous-tone photograph that weighs 300KB in JPEG frequently balloons to several megabytes in PNG without visible improvement.'
         ]
@@ -466,7 +466,7 @@ export const GUIDES: GuideArticle[] = [
         title: '4. WebP: Google\'s Modern Web Standard',
         paragraphs: [
           'Introduced by Google and broadly supported across all modern web browsers (including Chrome, Safari, Firefox, and Edge), WebP combines the best attributes of JPEG and PNG.',
-          'WebP supports both lossy and high-clarity modes, full 8-bit alpha transparency, and animated frame sequences. In photographic benchmarks, WebP files are typically 25% to 35% smaller than equivalent JPEGs at identical perceived visual quality.'
+          'WebP supports both lossy and lossless modes, full 8-bit alpha transparency, and animated frame sequences. In photographic benchmarks, WebP files are typically 25% to 35% smaller than equivalent JPEGs at identical perceived visual quality.'
         ]
       },
       {
@@ -481,9 +481,9 @@ export const GUIDES: GuideArticle[] = [
           headers: ['Container Format', 'Compression Mode', 'Alpha Transparency', 'Animation', 'Browser Support', 'Optimal Practical Use Case'],
           rows: [
             ['JPEG / JPG', 'Lossy (DCT)', 'No', 'No', 'Universal (All devices)', 'Government exam forms, passport portals, print, legacy apps'],
-            ['PNG', 'high-clarity (Deflate)', 'Yes (Full 8/24-bit)', 'No (APNG separate)', 'Universal (All devices)', 'Brand logos, icons, UI screenshots, transparent badges'],
-            ['WebP', 'Lossy & high-clarity', 'Yes (Full Alpha)', 'Yes (Animated WebP)', 'Broad (All modern browsers)', 'Modern websites, e-commerce product catalogs, responsive feeds'],
-            ['AVIF', 'Lossy & high-clarity (AV1)', 'Yes (Full Alpha)', 'Yes (Animated AVIF)', 'Modern browsers', 'High-compression hero banners, mobile-first web applications']
+            ['PNG', 'lossless (Deflate)', 'Yes (Full 8/24-bit)', 'No (APNG separate)', 'Universal (All devices)', 'Brand logos, icons, UI screenshots, transparent badges'],
+            ['WebP', 'Lossy & lossless', 'Yes (Full Alpha)', 'Yes (Animated WebP)', 'Broad (All modern browsers)', 'Modern websites, e-commerce product catalogs, responsive feeds'],
+            ['AVIF', 'Lossy & lossless (AV1)', 'Yes (Full Alpha)', 'Yes (Animated AVIF)', 'Modern browsers', 'High-compression hero banners, mobile-first web applications']
           ]
         }
       }
@@ -527,7 +527,7 @@ export const GUIDES: GuideArticle[] = [
         {
           mistake: 'Saving logos with high-contrast text in JPEG format',
           impact: 'Produces visible "mosquito noise" and fuzzy halos around letterforms and geometric borders.',
-          solution: 'Use PNG or high-clarity WebP to maintain pixel-perfect typographic edges.'
+          solution: 'Use PNG or lossless WebP to maintain pixel-perfect typographic edges.'
         },
         {
           mistake: 'Submitting WebP files to government recruitment portals',
@@ -1375,9 +1375,9 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         id: 'sec-priv-3',
-        title: '3. Why Local Browser Processing Is Faster for Small Files',
+        title: '3. Why browser processing Is Faster for Small Files',
         paragraphs: [
-          'Beyond privacy, local browser processing saves time on slow mobile data connections. When you compress a 5MB photo or merge three 2MB PDFs locally, your phone does not have to upload 6MB to a server and download 6MB back. Everything happens in your device memory in a second or two.',
+          'Beyond privacy, browser processing saves time on slow mobile data connections. When you compress a 5MB photo or merge three 2MB PDFs locally, your phone does not have to upload 6MB to a server and download 6MB back. Everything happens in your device memory in a second or two.',
           'The trade-off is that your browser tab uses your own device RAM. Very large files—such as a 300MB video or a 100-page scanned PDF—may feel slower on an older phone with 2GB or 3GB of RAM compared to a desktop computer.'
         ]
       },

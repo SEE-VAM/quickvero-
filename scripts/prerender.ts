@@ -329,7 +329,7 @@ for (const tool of TOOLS) {
 
       <!-- Concise Privacy Note -->
       <p style="font-size: 13px; color: #64748b; text-align: center; margin: 24px 0 36px 0;">
-        Files are processed locally in your browser wherever supported. Read our <a href="/privacy-policy" style="color: #2563eb; text-decoration: none;">Privacy Policy</a> for details.
+        ${['word-to-pdf', 'excel-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'protect-pdf', 'unlock-pdf'].includes(tool.id) ? 'Your file is sent over HTTPS to ConvertAPI for processing.' : 'Files are processed locally in your browser.'} Read our <a href="/privacy-policy" style="color: #2563eb; text-decoration: none;">Privacy Policy</a> for details.
       </p>
 
       <!-- FAQs Section -->
@@ -1042,7 +1042,7 @@ const homepageContent = `
     <!-- Hero Section -->
     <header style="text-align: center; margin-bottom: 40px; padding: 32px 16px;">
       <div style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 9999px; margin-bottom: 16px;">
-        100% Free &bull; Browser-First Utilities &bull; local browser processing
+        100% Free &bull; Browser-First Utilities &bull; browser processing
       </div>
       <h1 style="font-size: 38px; font-weight: 900; color: #0f172a; margin: 0 0 16px 0; line-height: 1.2; letter-spacing: -0.02em;">
         Free Sound Extractor, PDF Tools &amp; Image Compressor
@@ -1163,10 +1163,10 @@ const homepageContent = `
 
         <article style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px;">
           <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">
-            2. Understanding Lossy vs. high-clarity Image Compression
+            2. Understanding Lossy vs. lossless Image Compression
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.65; margin: 0;">
-            high-clarity compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP &amp; CLS).
+            lossless compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP &amp; CLS).
           </p>
         </article>
 
@@ -1175,7 +1175,7 @@ const homepageContent = `
             3. Modern Image Formats: Why WebP Outperforms JPG &amp; PNG
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.65; margin: 0;">
-            WebP is a modern image format developed by Google that provides superior high-clarity and lossy compression for images on the web. WebP images are typically 26% to 34% smaller than comparable PNGs and JPEGs while retaining identical visual fidelity. QuickVero allows you to seamlessly convert legacy JPG and PNG images to WebP with a single click.
+            WebP is a modern image format developed by Google that provides superior lossless and lossy compression for images on the web. WebP images are typically 26% to 34% smaller than comparable PNGs and JPEGs while retaining identical visual fidelity. QuickVero allows you to seamlessly convert legacy JPG and PNG images to WebP with a single click.
           </p>
         </article>
 
@@ -1205,8 +1205,7 @@ const homepageContent = `
             Are my files or images uploaded to any remote server?
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.6; margin: 0;">
-            Most QuickVero tools (image compression, PDF merge/split/edit, audio extraction, and video resizing) run locally inside your browser so your files stay on your device. A few complex Office and password-encryption tools use an external conversion API when local browser engines cannot preserve layout or encryption.
-          </p>
+            Most QuickVero tools run in your browser, while a few Office and PDF-security tools use ConvertAPI over HTTPS.</p>
         </div>
 
         <div style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px;">
@@ -1288,7 +1287,7 @@ const homepageContent = `
         </div>
       </div>
       <div style="text-align: center; border-top: 1px solid #f1f5f9; padding-top: 20px;">
-        &copy; ${new Date().getFullYear()} QuickVero. All rights reserved. local browser processing.
+        &copy; ${new Date().getFullYear()} QuickVero. All rights reserved. browser processing.
       </div>
     </footer>
   </div>

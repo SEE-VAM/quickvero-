@@ -21,7 +21,7 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['image compressor', 'compress jpg', 'compress png', 'compress webp', 'reduce image size', 'photo optimizer'],
     features: [
       'Adjustable quality slider from 10% to 100%',
-      'Lossy and high-clarity optimization algorithms',
+      'Lossy and lossless optimization algorithms',
       'Format cross-conversion (Keep original or export to JPG, PNG, WebP)',
       'browser-based privacy — images never touch a server',
       'Real-time before and after size calculation'
@@ -70,7 +70,7 @@ export const TOOLS: ToolDefinition[] = [
     features: [
       'Targeted 20KB compression algorithm',
       'Perfect for SSC, UPSC, Railway & Banking forms',
-      'high-clarity details retention with clear readability',
+      'lossless details retention with clear readability',
       'browser-based privacy — photos never uploaded to a server',
       'Instant free download with zero watermarks'
     ],
@@ -235,8 +235,8 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'jpg-to-png',
     category: 'image',
     route: '/tools/jpg-to-png',
-    shortDescription: 'Convert JPG images to high-clarity PNG format in seconds.',
-    description: 'Convert standard JPG/JPEG images into high-definition PNG format with high-clarity compression and clean raster rendering.',
+    shortDescription: 'Convert JPG images to lossless PNG format in seconds.',
+    description: 'Convert standard JPG/JPEG images into high-definition PNG format with lossless compression and clean raster rendering.',
     icon: 'Repeat',
     supportedFormats: ['image/jpeg'],
     maxFileSizeMB: 30,
@@ -246,7 +246,7 @@ export const TOOLS: ToolDefinition[] = [
     seoDescription: 'Convert JPG to PNG online with QuickVero. Fast, 100% free, browser-based conversion with zero data uploads and no file limits.',
     keywords: ['jpg to png', 'jpeg to png', 'convert jpg to png', 'image format converter'],
     features: [
-      'high-clarity 24-bit PNG conversion',
+      'lossless 24-bit PNG conversion',
       'Batch-capable client-side structure',
       'No quality degradation',
       'Safe local processing in your browser'
@@ -260,7 +260,7 @@ export const TOOLS: ToolDefinition[] = [
     faqs: [
       {
         question: 'Why convert JPG to PNG?',
-        answer: 'PNG is a high-clarity format, making it ideal for images that need repeated editing, graphics with crisp text, screenshots, and logos.'
+        answer: 'PNG is a lossless format, making it ideal for images that need repeated editing, graphics with crisp text, screenshots, and logos.'
       },
       {
         question: 'Does converting JPG to PNG automatically make transparent backgrounds?',
@@ -383,7 +383,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'image',
     route: '/tools/exif-metadata-remover',
     shortDescription: 'Strip GPS location, camera model, date timestamps, and hidden metadata from photos in 1 click.',
-    description: 'Sanitize your photos before sharing on social media or forums. Remove GPS coordinates, camera hardware details, shutter parameters, and personal timestamps directly in your browser with local browser processing.',
+    description: 'Sanitize your photos before sharing on social media or forums. Remove GPS coordinates, camera hardware details, shutter parameters, and personal timestamps directly in your browser with browser processing.',
     icon: 'ShieldCheck',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 30,
@@ -469,7 +469,7 @@ export const TOOLS: ToolDefinition[] = [
       'Erases orange camera date stamps ("YYYY/MM/DD") without leaving blurry halos',
       'Removes unwanted photobombers, tourists, power lines, and spots',
       'Hold-to-compare original vs cleaned image preview',
-      '100% browser-based processing with local browser processing and zero watermarks'
+      '100% browser-based processing with browser processing and zero watermarks'
     ],
     howToSteps: [
       { step: 1, title: 'Upload image', description: 'Choose any photo with a date stamp, watermark, or unwanted object.' },
@@ -725,7 +725,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: 'What is the audio quality of the extracted sound file?',
-        answer: 'QuickVero performs direct stream demuxing with high-bitrate 320kbps MP3 and uncompressed high-clarity WAV output, preserving 100% of the original audio fidelity with zero distortion.'
+        answer: 'QuickVero performs direct stream demuxing with high-bitrate 320kbps MP3 and uncompressed lossless WAV output, preserving 100% of the original audio fidelity with zero distortion.'
       },
       {
         question: 'Is this sound extractor free and private?',
@@ -769,7 +769,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'audio',
     route: '/tools/audio-converter',
     shortDescription: 'Convert audio files between MP3, WAV, AAC, and FLAC.',
-    description: 'Versatile audio converter supporting all popular audio codecs. Convert high-clarity FLAC to MP3, or switch between M4A, OGG, and WAV.',
+    description: 'Versatile audio converter supporting all popular audio codecs. Convert lossless FLAC to MP3, or switch between M4A, OGG, and WAV.',
     icon: 'Radio',
     supportedFormats: ['audio/mpeg', 'audio/wav', 'audio/aac', 'audio/flac', 'audio/ogg'],
     maxFileSizeMB: 100,
@@ -785,7 +785,7 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download', description: 'Download your converted sound track.' }
     ],
     faqs: [
-      { question: 'Can I convert high-clarity FLAC to MP3?', answer: 'Yes! You can choose 320kbps MP3 to retain almost all audible frequency detail while shrinking the file size by a significant amount.' }
+      { question: 'Can I convert lossless FLAC to MP3?', answer: 'Yes! You can choose 320kbps MP3 to retain almost all audible frequency detail while shrinking the file size by a significant amount.' }
     ]
   },
   {
@@ -909,7 +909,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: 'Is my confidential document secure?',
-        answer: 'Absolutely. All PDF rendering, editing, and saving happens browser-based inside your browser. No files are ever sent to any remote server.'
+        answer: 'Absolutely. All PDF rendering, editing, and saving happens inside your browser. No files are ever sent to any remote server.'
       }
     ]
   },
@@ -1026,7 +1026,7 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['compress pdf to 500kb', 'reduce pdf size to 500kb', 'pdf compressor 500kb online free', 'compress pdf under 500kb for epfo', 'compress pdf to 500kb for passport', 'resize pdf to 500kb while keeping text and details clear', 'compress pdf to 500kb free online'],
     features: [
       'Engineered for EPFO, Passport & High Court 500KB upload caps',
-      'high-clarity font embedding and multi-page integrity',
+      'lossless font embedding and multi-page integrity',
       '100% In-browser security — confidential documents never leave your PC',
       'No email, registration, watermarks, or daily quotas'
     ],
@@ -1159,32 +1159,57 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'word-to-pdf',
     category: 'pdf',
     route: '/tools/word-to-pdf',
-    shortDescription: 'Convert .docx Word documents to PDF in one click.',
-    description: 'Convert Microsoft Word (.docx) documents to clean, share-ready PDF files instantly. Text, headings, tables, and basic formatting are preserved. 100% in-browser — your documents are never uploaded to any server.',
+    shortDescription: "Convert .docx Word documents into clean PDF files.",
+    description: "Convert Microsoft Word (.docx) files into standard PDF documents ready for job applications, college portals, and printing.",
     icon: 'FileText',
     supportedFormats: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.docx'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Word to PDF Converter Online Free - Convert DOCX to PDF | QuickVero',
-    seoDescription: 'Convert Word documents (.docx) to PDF online for free with QuickVero. Fast, private in-browser conversion — no sign-up, no upload required.',
+    seoTitle: "Word to PDF Converter Online — Convert DOCX to PDF | QuickVero",
+    seoDescription: "Convert Microsoft Word (.docx) documents into clean, printable PDF files online. Sent over HTTPS to ConvertAPI for reliable layout conversion.",
     keywords: ['word to pdf', 'docx to pdf', 'convert word to pdf online free', 'microsoft word to pdf', 'docx converter'],
     features: [
-      'Supports .docx (Microsoft Word 2007+)',
-      'Preserves headings, paragraphs, tables, and bold/italic formatting',
-      'browser-based — documents never leave your browser',
-      'No watermark, no sign-up, instant download',
-      'Works on mobile, tablet, and desktop'
-    ],
+      "Converts .docx files into standard A4/Letter PDF documents.",
+      "Preserves headings, paragraphs, tables, and embedded images.",
+      "Your file is sent over HTTPS to ConvertAPI, processed, and returned to you.",
+      "No account or software installation required."
+],
     howToSteps: [
-      { step: 1, title: 'Upload Word File', description: 'Click to upload or drag & drop your .docx file.' },
-      { step: 2, title: 'Click Convert', description: 'Our in-browser engine renders your document instantly.' },
-      { step: 3, title: 'Download PDF', description: 'Save your clean, formatted PDF file.' }
-    ],
+      {
+            "step": 1,
+            "title": "Upload File",
+            "description": "Click or drag your .docx file into the upload box."
+      },
+      {
+            "step": 2,
+            "title": "Process File",
+            "description": "Click Convert to PDF to send the document over HTTPS for processing."
+      },
+      {
+            "step": 3,
+            "title": "Download Result",
+            "description": "Download your converted PDF file once processing finishes."
+      }
+],
     faqs: [
-      { question: 'Is my Word document safe?', answer: 'Yes! Your document is processed 100% locally in your browser. It is never sent to any external server.' },
-      { question: 'What Word formats are supported?', answer: 'Currently .docx (Office Open XML) files are supported. This covers all Microsoft Word 2007 and later versions.' }
-    ]
+      {
+            "question": "Which Word file format is supported?",
+            "answer": "This tool supports modern .docx files. Legacy .doc files should be saved as .docx in Microsoft Word or Google Docs before converting."
+      },
+      {
+            "question": "How are my Word documents processed?",
+            "answer": "Your file is sent over HTTPS to a third-party conversion service (ConvertAPI), processed, and returned to you. Avoid uploading highly confidential files. See our Privacy Policy."
+      },
+      {
+            "question": "Will my tables and fonts stay aligned in the PDF?",
+            "answer": "Standard fonts, tables, and margins are preserved during conversion. Custom or rare desktop fonts may fall back to standard equivalents."
+      },
+      {
+            "question": "Is there a file size limit?",
+            "answer": "Very large .docx files with dozens of high-resolution images may take longer or hit conversion service limits. Compress large images before embedding them."
+      }
+]
   },
 
   {
@@ -1193,8 +1218,8 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'excel-to-pdf',
     category: 'pdf',
     route: '/tools/excel-to-pdf',
-    shortDescription: 'Convert Excel spreadsheets to clean, printable PDF documents.',
-    description: 'Convert Microsoft Excel (.xlsx, .xls) spreadsheets to PDF in your browser. All sheets are rendered as clean, styled tables in a single PDF — no data ever leaves your device.',
+    shortDescription: "Convert .xlsx Excel spreadsheets into clean PDFs.",
+    description: "Convert Microsoft Excel (.xlsx) spreadsheets into readable PDF reports without cut-off columns.",
     icon: 'Table',
     supportedFormats: [
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -1205,25 +1230,50 @@ export const TOOLS: ToolDefinition[] = [
     maxFileSizeMB: 20,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Excel to PDF Converter Online Free - Convert XLSX to PDF | QuickVero',
-    seoDescription: 'Convert Excel spreadsheets (.xlsx, .xls) to PDF online for free with QuickVero. All sheets preserved as clean tables — privacy-focused, in-browser.',
+    seoTitle: "Excel to PDF Converter Online — Convert XLSX to PDF | QuickVero",
+    seoDescription: "Convert Excel spreadsheets (.xlsx) into clean PDF documents online. Sent over HTTPS to ConvertAPI for accurate table and column formatting.",
     keywords: ['excel to pdf', 'xlsx to pdf', 'xls to pdf', 'convert excel to pdf online free', 'spreadsheet to pdf'],
     features: [
-      'Supports .xlsx and .xls (all Excel versions)',
-      'All worksheets converted — each sheet on its own section',
-      'Clean striped table design for easy reading',
-      'browser-based — your data never leaves your browser',
-      'No watermark, no sign-up, instant download'
-    ],
+      "Converts .xlsx spreadsheets into multi-page PDF documents.",
+      "Keeps table borders, cell alignment, and number formatting intact.",
+      "Your file is sent over HTTPS to ConvertAPI, processed, and returned to you.",
+      "Ideal for invoices, budgets, and attendance sheets."
+],
     howToSteps: [
-      { step: 1, title: 'Upload Excel File', description: 'Click to upload or drag & drop your .xlsx or .xls file.' },
-      { step: 2, title: 'Click Convert', description: 'Your spreadsheet is read and rendered as tables in your browser.' },
-      { step: 3, title: 'Download PDF', description: 'Save the clean PDF with all your sheets.' }
-    ],
+      {
+            "step": 1,
+            "title": "Upload File",
+            "description": "Select or drop your .xlsx spreadsheet into the upload area."
+      },
+      {
+            "step": 2,
+            "title": "Process File",
+            "description": "Click Convert to PDF to process the workbook over HTTPS."
+      },
+      {
+            "step": 3,
+            "title": "Download Result",
+            "description": "Download the finished PDF report."
+      }
+],
     faqs: [
-      { question: 'Is my spreadsheet data safe?', answer: 'Absolutely. Your Excel file is processed entirely locally in your browser. No data is ever sent to any server.' },
-      { question: 'What if my Excel file has multiple sheets?', answer: 'All sheets are included! Each sheet appears as a clearly labelled section with its data in a clean table.' }
-    ]
+      {
+            "question": "Which spreadsheet formats work with this tool?",
+            "answer": "Modern .xlsx Excel workbooks are supported. If you have an older .xls or .csv file, save it as .xlsx first."
+      },
+      {
+            "question": "How is my spreadsheet handled?",
+            "answer": "Your file is sent over HTTPS to a third-party conversion service (ConvertAPI), processed, and returned to you. Avoid uploading highly confidential files. See our Privacy Policy."
+      },
+      {
+            "question": "Why did a wide table split across two pages?",
+            "answer": "Very wide spreadsheets with 15+ columns naturally wrap onto additional pages unless you set Landscape orientation or Fit All Columns on One Page in Excel before converting."
+      },
+      {
+            "question": "Are Excel formulas visible in the PDF?",
+            "answer": "No, the PDF displays the calculated cell values and formatting, just like a printed sheet."
+      }
+]
   },
 
   {
@@ -1232,32 +1282,57 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'pdf-to-word',
     category: 'pdf',
     route: '/tools/pdf-to-word',
-    shortDescription: 'Convert PDF files to editable Microsoft Word (.docx) documents.',
-    description: 'Convert PDF documents to editable Microsoft Word (.docx) files online for free. Extracts text, tables, fonts, and headings accurately so you can edit your documents effortlessly.',
+    shortDescription: "Convert PDF files into editable .docx Word documents.",
+    description: "Convert PDF files into editable Microsoft Word (.docx) documents so you can update text and tables easily.",
     icon: 'FileText',
     supportedFormats: ['application/pdf', '.pdf'],
     maxFileSizeMB: 50,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'PDF to Word Converter Online Free - Convert PDF to DOCX | QuickVero',
-    seoDescription: 'Convert PDF to Word online for free with QuickVero. Turn any PDF into an editable Microsoft Word document (.docx) with original formatting preserved.',
+    seoTitle: "PDF to Word Converter Online — Convert PDF to DOCX | QuickVero",
+    seoDescription: "Convert PDF documents into editable Microsoft Word (.docx) files online. Processed over HTTPS via ConvertAPI for clean paragraph and table recovery.",
     keywords: ['pdf to word', 'convert pdf to word', 'pdf to docx', 'pdf to word converter online free', 'edit pdf in word'],
     features: [
-      'Extracts editable text, paragraphs, and headings',
-      'Preserves tables, lists, and document structure',
-      'Outputs clean .docx format compatible with all Word versions',
-      'No watermark, no registration, instant download',
-      'Secure & private document processing'
-    ],
+      "Converts text-based PDFs into editable .docx Word files.",
+      "Reconstructs paragraphs, headings, lists, and basic tables.",
+      "Your file is sent over HTTPS to ConvertAPI, processed, and returned to you.",
+      "Works directly from any modern web browser."
+],
     howToSteps: [
-      { step: 1, title: 'Upload PDF File', description: 'Select or drag & drop your PDF document.' },
-      { step: 2, title: 'Convert', description: 'Click Convert to transform PDF pages into Word format.' },
-      { step: 3, title: 'Download DOCX', description: 'Download and edit your Word file in Microsoft Office or Google Docs.' }
-    ],
+      {
+            "step": 1,
+            "title": "Upload File",
+            "description": "Upload the PDF file you want to edit."
+      },
+      {
+            "step": 2,
+            "title": "Process File",
+            "description": "Click Convert to Word to process the file over HTTPS."
+      },
+      {
+            "step": 3,
+            "title": "Download Result",
+            "description": "Download the editable .docx file and open it in Word or Google Docs."
+      }
+],
     faqs: [
-      { question: 'Can I edit the converted Word document?', answer: 'Yes! The output is a standard Microsoft Word (.docx) file that you can edit, format, and save in MS Word, Google Docs, or LibreOffice.' },
-      { question: 'Will my formatting and fonts stay intact?', answer: 'Yes, our high-fidelity engine reconstructs paragraphs, headings, bullet points, and tables to mirror the original PDF layout.' }
-    ]
+      {
+            "question": "Can I edit the converted .docx file in Microsoft Word or Google Docs?",
+            "answer": "Yes. The output is a standard .docx file that opens in Microsoft Word, Google Docs, and LibreOffice Writer."
+      },
+      {
+            "question": "How is my PDF processed?",
+            "answer": "Your file is sent over HTTPS to a third-party conversion service (ConvertAPI), processed, and returned to you. Avoid uploading highly confidential files. See our Privacy Policy."
+      },
+      {
+            "question": "Does it work on scanned image PDFs?",
+            "answer": "Text-based PDFs convert cleanly into editable text. Scanned image-only PDFs may convert as embedded images unless OCR is applied."
+      },
+      {
+            "question": "Can I convert a password-protected PDF?",
+            "answer": "No. Unlock the PDF first using Unlock PDF before converting it to Word."
+      }
+]
   },
 
   {
@@ -1266,32 +1341,57 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'pdf-to-excel',
     category: 'pdf',
     route: '/tools/pdf-to-excel',
-    shortDescription: 'Extract tables and data from PDF into editable Excel (.xlsx) sheets.',
-    description: 'Convert PDF bank statements, invoices, receipts, and tabular reports into editable Microsoft Excel spreadsheets (.xlsx) instantly. Formats rows, columns, and numbers accurately.',
+    shortDescription: "Convert PDF tables into editable .xlsx spreadsheets.",
+    description: "Extract tables from PDF invoices, statements, and reports into editable Excel (.xlsx) spreadsheets.",
     icon: 'FileSpreadsheet',
     supportedFormats: ['application/pdf', '.pdf'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'PDF to Excel Converter Online Free - Extract PDF to XLSX | QuickVero',
-    seoDescription: 'Convert PDF tables and reports into editable Microsoft Excel spreadsheets (.xlsx) online for free with QuickVero. Clean row and column extraction.',
+    seoTitle: "PDF to Excel Converter Online — Extract Tables to XLSX | QuickVero",
+    seoDescription: "Convert PDF tables and financial statements into editable Excel (.xlsx) spreadsheets online. Processed over HTTPS via ConvertAPI.",
     keywords: ['pdf to excel', 'convert pdf to excel', 'pdf to xlsx', 'pdf to spreadsheet', 'extract table from pdf to excel'],
     features: [
-      'Accurate table and column extraction',
-      'Extracts numbers, financial statements, and receipts into cells',
-      'Outputs standard .xlsx format compatible with Excel and Google Sheets',
-      'No watermark, 100% free with instant download',
-      'Preserves multi-page tables seamlessly'
-    ],
+      "Converts PDF tables into structured .xlsx rows and columns.",
+      "Saves manual data entry on invoices, price lists, and reports.",
+      "Your file is sent over HTTPS to ConvertAPI, processed, and returned to you.",
+      "Opens in Microsoft Excel, Google Sheets, and LibreOffice Calc."
+],
     howToSteps: [
-      { step: 1, title: 'Upload PDF Document', description: 'Upload your PDF containing tables, receipts, or data.' },
-      { step: 2, title: 'Extract Data', description: 'Click Convert to automatically detect and extract tables.' },
-      { step: 3, title: 'Download Excel File', description: 'Download your clean .xlsx spreadsheet ready for formulas and analysis.' }
-    ],
+      {
+            "step": 1,
+            "title": "Upload File",
+            "description": "Select or drop your PDF containing tables."
+      },
+      {
+            "step": 2,
+            "title": "Process File",
+            "description": "Click Convert to Excel to process the document over HTTPS."
+      },
+      {
+            "step": 3,
+            "title": "Download Result",
+            "description": "Download the .xlsx spreadsheet and review your columns."
+      }
+],
     faqs: [
-      { question: 'Can I convert multi-page PDF bank statements to Excel?', answer: 'Yes! Multi-page PDFs are extracted sequentially into your spreadsheet so all your transaction rows appear in order.' },
-      { question: 'Are numbers formatted properly for Excel formulas?', answer: 'Yes, numeric values are parsed cleanly so you can immediately run SUM, AVERAGE, and other Excel formulas.' }
-    ]
+      {
+            "question": "What output format do I get?",
+            "answer": "You receive a standard .xlsx spreadsheet compatible with Microsoft Excel and Google Sheets."
+      },
+      {
+            "question": "How is my PDF processed?",
+            "answer": "Your file is sent over HTTPS to a third-party conversion service (ConvertAPI), processed, and returned to you. Avoid uploading highly confidential files. See our Privacy Policy."
+      },
+      {
+            "question": "Why did two columns merge into one?",
+            "answer": "If the original PDF table has very narrow spacing or no vertical grid lines, some adjacent columns may merge and need quick manual splitting in Excel."
+      },
+      {
+            "question": "Does it work on password-locked bank statements?",
+            "answer": "You must unlock the PDF first before converting it to Excel."
+      }
+]
   },
 
   {
@@ -1334,32 +1434,57 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'protect-pdf',
     category: 'pdf',
     route: '/tools/protect-pdf',
-    shortDescription: 'Encrypt PDF files with a secure password to prevent unauthorized access.',
-    description: 'Protect sensitive PDF documents with robust password encryption online. Add a secure password to prevent unauthorized viewing, printing, or copying of contracts, financial statements, and confidential records.',
+    shortDescription: "Add password protection to PDF files online.",
+    description: "Add a password to your PDF document so only people with the password can open and view it.",
     icon: 'Lock',
     supportedFormats: ['application/pdf', '.pdf'],
     maxFileSizeMB: 50,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Protect PDF Online Free - Password Protect PDF | QuickVero',
-    seoDescription: 'Encrypt and password protect your PDF files online for free with QuickVero. Lock confidential documents, contracts, and financial records with secure.',
+    seoTitle: "Protect PDF with Password Online — Lock PDF Files | QuickVero",
+    seoDescription: "Add password protection to PDF files online. Your PDF and password are sent over HTTPS to ConvertAPI to apply standard PDF encryption.",
     keywords: ['protect pdf', 'password protect pdf', 'encrypt pdf', 'lock pdf with password', 'secure pdf online'],
     features: [
-      'Standard PDF password PDF encryption',
-      'Prevents unauthorized opening, printing, and copying',
-      'Requires password prompt across all PDF viewers (Adobe Acrobat, Chrome, Preview)',
-      'Free, fast, and simple to use',
-      'No registration or personal details required'
-    ],
+      "Adds a standard open password to one or multiple PDF files.",
+      "Supports batch download as a ZIP archive when protecting multiple PDFs.",
+      "Your file and password are sent over HTTPS to ConvertAPI for encryption.",
+      "Simple interface with password confirmation check."
+],
     howToSteps: [
-      { step: 1, title: 'Upload PDF Document', description: 'Upload the PDF you want to password protect.' },
-      { step: 2, title: 'Enter Password', description: 'Type and confirm your desired confidential password.' },
-      { step: 3, title: 'Download Protected PDF', description: 'Download your encrypted PDF file immediately.' }
-    ],
+      {
+            "step": 1,
+            "title": "Upload File",
+            "description": "Upload one or more PDF files you want to lock."
+      },
+      {
+            "step": 2,
+            "title": "Process File",
+            "description": "Enter and confirm your chosen password."
+      },
+      {
+            "step": 3,
+            "title": "Download Result",
+            "description": "Click Protect PDF to apply password encryption over HTTPS and download the locked file."
+      }
+],
     faqs: [
-      { question: 'What happens if I forget the password?', answer: 'Because standard PDF encryption is secure, you will not be able to open the document without the password. Be sure to note it down safely!' },
-      { question: 'Will this password work on mobile and Mac Preview?', answer: 'Yes, the encryption follows standard PDF specifications and will prompt for a password in Adobe Acrobat, Apple Preview, Google Chrome, and iOS/Android viewers.' }
-    ]
+      {
+            "question": "How are my PDF and password processed?",
+            "answer": "Your file is sent over HTTPS to a third-party conversion service (ConvertAPI), processed, and returned to you. Avoid uploading highly confidential files. See our Privacy Policy."
+      },
+      {
+            "question": "Can I protect multiple PDFs at once?",
+            "answer": "Yes. You can select multiple PDFs, set one password, and download all protected files together."
+      },
+      {
+            "question": "What happens if I forget my password?",
+            "answer": "QuickVero does not store your password or files. If you forget the password, the protected PDF cannot be opened without it."
+      },
+      {
+            "question": "Should I upload a protected PDF to a government portal?",
+            "answer": "No. Most government and college portals reject password-protected PDFs. Only lock PDFs meant for private sharing."
+      }
+]
   },
 
   {
@@ -1368,31 +1493,57 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'unlock-pdf',
     category: 'pdf',
     route: '/tools/unlock-pdf',
-    shortDescription: 'Remove password and restrictions from protected PDF documents.',
-    description: 'Unlock password-protected PDF documents online for free. Remove view passwords and editing/printing restrictions so you can freely read, edit, print, and share your PDF without entering a password every time.',
+    shortDescription: "Remove a known password from a locked PDF.",
+    description: "Remove password protection from your PDF file (requires the current password) so you can upload or print it freely.",
     icon: 'Unlock',
     supportedFormats: ['application/pdf', '.pdf'],
     maxFileSizeMB: 50,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Unlock PDF Online Free - Remove PDF Password & Restrictions | QuickVero',
-    seoDescription: 'Unlock password protected PDF files online for free with QuickVero. Remove owner password and restrictions to view, edit, and print freely.',
+    seoTitle: "Unlock PDF Online — Remove Known PDF Password | QuickVero",
+    seoDescription: "Remove password protection from a PDF when you know the password. Processed over HTTPS via ConvertAPI so you can upload to portals.",
     keywords: ['unlock pdf', 'remove pdf password', 'decrypt pdf', 'pdf password remover', 'unprotect pdf'],
     features: [
-      'Removes passwords and permission locks permanently',
-      'Enables printing, copying, and editing restrictions',
-      'Produces clean, standard unencrypted PDF',
-      'Fast online decryption',
-      'Instant download without watermarks'
-    ],
+      "Removes the open password from PDFs when you provide the current password.",
+      "Makes e-Aadhar and bank statement PDFs ready for portal uploads.",
+      "Your file and password are sent over HTTPS to ConvertAPI for unlocking.",
+      "Outputs a standard unlocked PDF."
+],
     howToSteps: [
-      { step: 1, title: 'Upload Locked PDF', description: 'Select your encrypted or restricted PDF file.' },
-      { step: 2, title: 'Provide Password', description: 'Enter the password to authenticate and remove encryption.' },
-      { step: 3, title: 'Download Unlocked PDF', description: 'Save your open PDF file.' }
-    ],
+      {
+            "step": 1,
+            "title": "Upload File",
+            "description": "Upload your password-protected PDF file."
+      },
+      {
+            "step": 2,
+            "title": "Process File",
+            "description": "Enter the current password for that PDF."
+      },
+      {
+            "step": 3,
+            "title": "Download Result",
+            "description": "Click Unlock PDF to process over HTTPS and download the unlocked file."
+      }
+],
     faqs: [
-      { question: 'Do I need to know the password to unlock the PDF?', answer: 'For standard user-password protected documents, entering the password once decrypts the file permanently so you never need to type it again.' }
-    ]
+      {
+            "question": "Can this tool crack a PDF if I do not know the password?",
+            "answer": "No. You must enter the valid current password to remove the lock."
+      },
+      {
+            "question": "How are my PDF and password processed?",
+            "answer": "Your file is sent over HTTPS to a third-party conversion service (ConvertAPI), processed, and returned to you. Avoid uploading highly confidential files. See our Privacy Policy."
+      },
+      {
+            "question": "Why do government portals reject password-locked PDFs?",
+            "answer": "Automated portal validators cannot read encrypted PDFs without a password, so unlocking your e-Aadhar or bank statement first prevents upload errors."
+      },
+      {
+            "question": "Does unlocking change the pages or text?",
+            "answer": "No, it removes the password requirement while keeping the pages intact."
+      }
+]
   },
 
   {
@@ -1416,7 +1567,7 @@ export const TOOLS: ToolDefinition[] = [
       'Adjustable rotation angle (45° diagonal, horizontal, vertical)',
       'Opacity control from subtle 10% to prominent 90%',
       'Custom color picker for bold or delicate branding',
-      '100% in-browser processing with local browser processing'
+      '100% in-browser processing with browser processing'
     ],
     howToSteps: [
       { step: 1, title: 'Upload PDF', description: 'Select or drag & drop your PDF file.' },
@@ -1477,7 +1628,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Remove PDF Pages Online Free - Delete Pages from PDF | QuickVero',
-    seoDescription: 'Delete pages from PDF documents online for free with QuickVero. Remove unwanted single pages or page ranges in your browser with local browser processing.',
+    seoDescription: 'Delete pages from PDF documents online for free with QuickVero. Remove unwanted single pages or page ranges in your browser with browser processing.',
     keywords: ['remove pdf pages', 'delete pages from pdf', 'cut pages out of pdf', 'remove blank pages pdf', 'delete pdf page online'],
     features: [
       'Delete individual pages or ranges (e.g. 1, 3, 5-8)',

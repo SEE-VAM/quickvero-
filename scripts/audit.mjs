@@ -28,7 +28,6 @@ const FORBIDDEN_PHRASES = [
   'gpu',
   'zero quality loss',
   'without losing quality',
-  'lossless',
   'no blur',
   'flawless',
   'guarantee',
@@ -61,6 +60,12 @@ const FORBIDDEN_PHRASES = [
   'never transmitted to our servers',
   'absolute confidentiality',
   'document decomposition',
+  'high-clarity',
+  'locally in your browser locally',
+  'local browser processing',
+  'pdf password pdf',
+  'browser-based in',
+  'instant client-side',
 ];
 
 const JARGON_WORDS = [
@@ -185,6 +190,38 @@ for (const file of htmlFiles) {
     }
   }
 
+
+  // Part 2: Banned words on 6 API-backed tools
+  const API_BANNED = [
+    'in-browser',
+    'browser-based',
+    'client-side',
+    'locally',
+    'never leave',
+    'never uploaded',
+    'no upload',
+    'your device',
+    'browser memory',
+    'webassembly',
+  ];
+  if (isTool && API_TOOLS.has(toolId)) {
+    const toolOwnText = (stripTags(mainHtml) + " " + (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || "") + " " + (html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)?.[1] || "")).toLowerCase();
+    for (const bw of API_BANNED) {
+      if (toolOwnText.includes(bw)) {
+        addViolation('API_BANNED_WORD', route, `API tool contains banned word "${bw}"`);
+      }
+    }
+  }
+
+  // Adjacent duplicate words within paragraphs/headings
+  for (const el of mainHtml.matchAll(/<(?:p|h[1-6]|li)[^>]*>([\s\S]*?)<\/(?:p|h[1-6]|li)>/gi)) {
+    const elText = stripTags(el[1]);
+    const adjDup = elText.match(/\b([a-zA-Z]{2,})\s+\1\b/i);
+    if (adjDup) {
+      addViolation('DUPLICATE_WORD', route, `Adjacent duplicate word: "${adjDup[0]}"`);
+    }
+  }
+
   // API tool notice check
   if (isTool && API_TOOLS.has(toolId)) {
     if (!fullTextLower.includes('this tool uses an external conversion service')) {
@@ -245,6 +282,11 @@ for (const file of htmlFiles) {
     if (!desc) {
       addViolation('STRUCTURE', route, 'Missing meta description');
     } else {
+
+      if (!/[.!?]$/.test(desc)) {
+        addViolation('STRUCTURE', route, `Meta description does not end with punctuation: "${desc.slice(-30)}"`);
+      }
+
       if (desc.length < 50 || desc.length > 160) {
         addViolation('STRUCTURE', route, `Meta description length ${desc.length} (must be 50-160)`);
       }
@@ -306,7 +348,7 @@ for (const [pText, routes] of paragraphMap.entries()) {
   if (routes.size > 1) {
     const rList = Array.from(routes);
     // Ignore single-line privacy notice on local tools
-    if (pText.includes('processed locally in your browser') || pText.includes('this tool uses an external conversion service')) continue;
+    if (pText.includes('processed locally in your browser') || pText.includes('this tool uses an external conversion service') || pText.includes('third-party conversion service (convertapi)') || pText.includes('your file is sent over https to convertapi for processing')) continue;
     addViolation('DUPLICATE_PARAGRAPH', rList.join(', '), `Repeated paragraph: "${pText.slice(0, 70)}..."`);
   }
 }
