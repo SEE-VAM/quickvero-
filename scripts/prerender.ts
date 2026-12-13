@@ -1062,7 +1062,7 @@ const homepageContent = `
     <!-- Hero Section -->
     <header style="text-align: center; margin-bottom: 40px; padding: 32px 16px;">
       <div style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 9999px; margin-bottom: 16px;">
-        100% Free &bull; Browser-First Utilities &bull; browser processing
+        100% Free &bull; Browser-First Utilities
       </div>
       <h1 style="font-size: 38px; font-weight: 900; color: #0f172a; margin: 0 0 16px 0; line-height: 1.2; letter-spacing: -0.02em;">
         Free Sound Extractor, PDF Tools &amp; Image Compressor
