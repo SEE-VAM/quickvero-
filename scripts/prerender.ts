@@ -215,7 +215,7 @@ for (const tool of TOOLS) {
 
       <header style="margin-bottom: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 24px;">
         <div style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 9999px; margin-bottom: 12px;">
-          ${category.name} • 100% Free & In-Browser
+          ${category.name} • ${['word-to-pdf', 'excel-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'protect-pdf', 'unlock-pdf'].includes(tool.id) ? '100% Free' : '100% Free & In-Browser'}
         </div>
         <h1 style="font-size: 32px; font-weight: 900; color: #0f172a; margin: 0 0 12px 0; line-height: 1.2;">
           ${escapeHtml(tool.name)} Online

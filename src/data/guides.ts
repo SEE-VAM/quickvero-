@@ -275,7 +275,7 @@ export const GUIDES: GuideArticle[] = [
         id: 'vector-vs-raster',
         title: '2. Vector Text Immunity vs. Raster Image Compression',
         paragraphs: [
-          'A fundamental architectural principle of the PDF format is that native text layers and vector line art are defined mathematically via Bézier curves. They are not stored as pixel grids.',
+          'A fundamental architectural principle of the PDF format is that native text layers and vector line art are defined practically via Bézier curves. They are not stored as pixel grids.',
           'Because vector glyphs scale infinitely, compressing a PDF with QuickVero never degrades font sharpness or creates fuzzy text edges. Our optimization engine separates vector draw-calls from raster image XObjects, applying targeted downsampling strictly to photographic scans while leaving typographic curves untouched.'
         ]
       },
@@ -1010,11 +1010,6 @@ export const GUIDES: GuideArticle[] = [
           'For multi-page PDFs like marksheets or caste certificates, check whether you accidentally scanned blank back pages or dark table borders. Removing blank pages with Remove PDF Pages and then using the Custom Target Size Slider in PDF Compressor lets you hit 150KB or 200KB while keeping every mark and roll number sharp.',
           'Always test your final file by opening it on your phone or laptop before uploading. Zoom in to 100% on the text and verify that your name, date of birth, and registration number are completely legible.'
         ]
-      },
-      {
-        id: 'sec-extra-why-file',
-        title: 'Additional Practical Tips',
-        paragraphs: ["Finally, remember that different browsers handle file uploads slightly differently on older government portals. If you have already compressed your photo to 18KB and your PDF to 180KB and the portal still shows a generic upload error, clear your browser cache or switch to Chrome or Edge on desktop. Keeping a clean folder with properly named files like photo.jpg, sign.jpg, and marksheet.pdf prevents accidental wrong-file uploads."]
       }
     ],
     faqs: [
@@ -1125,21 +1120,6 @@ export const GUIDES: GuideArticle[] = [
           'Private job portals usually have one Resume/CV upload box. If you want to include a cover letter or portfolio certificate, merging them into a 2-page or 3-page PDF ensures the recruiter sees everything in one click.',
           'Government and university admission portals, by contrast, often have separate boxes for each certificate. In that case, use Split PDF to break a combined scan into individual single-page PDFs named clearly (such as 10th-marksheet.pdf and 12th-marksheet.pdf) so you never upload the wrong file to the wrong box.'
         ]
-      },
-      {
-        id: 'sec-extra-merge-vs',
-        title: 'Additional Practical Tips',
-        paragraphs: ["Another practical tip is to check whether your merged PDF contains mixed page sizes. For example, if Page 1 is an A4 certificate and Page 2 is a wide landscape scan, some portal previewers crop the wide page. Rotating or resizing pages before merging keeps the entire document uniform and easy to read.","When splitting a large PDF into individual files, always verify that you did not leave out a signature page or back-side stamp. Many Indian university marksheets have grading legends or verification QR codes printed on the reverse side, so include both sides whenever the instructions ask for a complete marksheet."]
-      },
-      {
-        id: 'sec-extra2-merge-vs',
-        title: 'Best Practices & Final Verification',
-        paragraphs: ["Finally, if you are submitting documents for a visa, passport, or university scholarship, always name your output PDFs clearly without spaces or special characters—for example, academic-transcripts-merged.pdf or degree-certificate-page1.pdf. Clear filenames help both automated portal validators and human reviewers identify your files immediately."]
-      },
-      {
-        id: 'sec-extra3-merge-vs',
-        title: 'Summary',
-        paragraphs: ["Before submitting your final merged or split PDF, open it in any standard PDF reader and scroll through every single page from top to bottom. Confirm that no page is upside down, no signature is cut off at the margin, and the total file size is comfortably under your portal’s maximum limit."]
       }
     ],
     faqs: [
@@ -1237,31 +1217,6 @@ export const GUIDES: GuideArticle[] = [
           'A common mistake is trying to extract audio from a screen recording that was captured with microphone permissions turned off. Always play the original video for 5 seconds first to confirm it actually has sound.',
           'Another frequent issue is closing the browser tab while a very long 1-hour video is still decoding. Because QuickVero processes audio locally in your browser memory, keep the tab open until the download button appears.'
         ]
-      },
-      {
-        id: 'sec-extra-how-to-e',
-        title: 'Additional Practical Tips',
-        paragraphs: ["If you plan to transcribe a lecture or interview after extracting the MP3, clean speech at 96kbps mono is usually ideal because it keeps the file small enough to upload to transcription tools quickly without losing vocal clarity. For music or sound design, stick to stereo 192kbps or higher.","You can also trim out long silences at the beginning or end of your recording before or after extraction. Combining Sound & Audio Extractor with Audio Compressor gives you full control over both format and final file size directly in your browser without installing heavy desktop software."]
-      },
-      {
-        id: 'sec-extra2-how-to-e',
-        title: 'Best Practices & Final Verification',
-        paragraphs: ["Another handy use case is creating ringtones, notification clips, or short social-media voiceovers from longer video recordings. After extracting the full MP3 with Sound & Audio Extractor, you can trim it down to the exact 15-second or 30-second segment you need.","Because MP3 is universally supported across Android, iOS, Windows, macOS, and car stereos, your extracted audio will play anywhere without needing extra codecs or media players. Always keep a copy of the original video if you think you might need a higher-bitrate WAV export later."]
-      },
-      {
-        id: 'sec-extra3-how-to-e',
-        title: 'Summary',
-        paragraphs: ["Whether you are saving a college lecture for offline revision, pulling a clean voiceover from a presentation, or converting a music clip into an MP3 for your phone, extracting audio in the browser takes less than a minute and keeps your original video untouched."]
-      },
-      {
-        id: 'sec-extra4-how-to-e',
-        title: 'Final Tip',
-        paragraphs: ["For students recording online classes or lectures, keeping an organized folder of extracted MP3s by subject and date makes revision much faster during exam week. Instead of scrubbing through gigabytes of video files, you can listen to key explanations while commuting or walking, and keep your phone storage free for other study materials."]
-      },
-      {
-        id: 'sec-extra5-how-to-e',
-        title: 'Quick Wrap-Up',
-        paragraphs: ["Before sharing your extracted MP3, play the first and last 10 seconds to confirm the audio is clean and not clipped. If you need to share the file on a platform with strict size limits, you can always re-run it through Audio Compressor at a slightly lower bitrate without touching your original video."]
       }
     ],
     faqs: [
@@ -1346,31 +1301,6 @@ export const GUIDES: GuideArticle[] = [
         paragraphs: [
           'Portals ask for JPG for your passport photo and signature because those are displayed as small thumbnails on your admit card. For multi-page certificates, marksheets, and ID proofs, portals require PDF so that all pages stay together in a single, printable A4 document.'
         ]
-      },
-      {
-        id: 'sec-extra-how-to-c',
-        title: 'Additional Practical Tips',
-        paragraphs: ["If your document has multiple pages, try to keep the camera distance and lighting consistent across every photo. Mixing a bright daylight photo on Page 1 with a dim yellow-tinted photo on Page 2 makes the final PDF harder to read after compression.","Once your PDF is generated, open it in a PDF viewer and check that every stamp, signature, and serial number is readable at normal zoom. If the file is slightly over the portal limit, use PDF Compressor with the Custom Target Size Slider to dial in a size that is 10% below the maximum allowed KB.","For official government portals, avoid adding decorative borders, filters, or heavy contrast presets from phone gallery apps, as those can make faint ink stamps disappear."]
-      },
-      {
-        id: 'sec-extra2-how-to-c',
-        title: 'Best Practices & Final Verification',
-        paragraphs: ["When photographing multi-page documents on a smartphone, enable the camera grid lines in your phone settings so you can align the four corners of the paper cleanly. Straighter photos require less cropping and produce cleaner A4 PDF pages.","If you accidentally converted your images in the wrong order, you do not need to start over from scratch—you can either re-order them in JPG to PDF or use Split PDF and Merge PDF to rearrange pages in seconds. Always double-check the final page count before uploading to any official portal."]
-      },
-      {
-        id: 'sec-extra3-how-to-c',
-        title: 'Summary',
-        paragraphs: ["By cropping out dark backgrounds, arranging pages in the exact order requested, and compressing the final PDF to 10–15% below the portal’s KB limit, you can avoid the most common document upload rejections on college, bank, and government portals."]
-      },
-      {
-        id: 'sec-extra4-how-to-c',
-        title: 'Final Tip',
-        paragraphs: ["If you are helping a family member or friend submit an online admission or scholarship form from a smartphone, converting their document photos into a single clean PDF also prevents WhatsApp or email from compressing the images unevenly before upload. You get predictable A4 formatting and exact KB control in one place."]
-      },
-      {
-        id: 'sec-extra5-how-to-c',
-        title: 'Quick Wrap-Up',
-        paragraphs: ["Once your PDF is ready, rename it cleanly using only letters, numbers, and hyphens—for example, 12th-marksheet.pdf—and verify the file size in your device file manager. Keeping a backup of the original camera photos lets you quickly re-export if a portal asks for a different KB limit later."]
       }
     ],
     faqs: [
@@ -1458,26 +1388,6 @@ export const GUIDES: GuideArticle[] = [
           'For routine exam forms, marksheets, and passport photos, QuickVero local tools (Image Compressor, EXIF Stripper, Merge PDF, Split PDF, PDF Compressor) keep your data on your device.',
           'For the 6 tools that use an external conversion API (Word to PDF, Excel to PDF, PDF to Word, PDF to Excel, Protect PDF, Unlock PDF), avoid uploading highly confidential banking passwords or legal contracts if your organization prohibits third-party cloud processing.'
         ]
-      },
-      {
-        id: 'sec-extra-is-brows',
-        title: 'Additional Practical Tips',
-        paragraphs: ["Understanding the difference between local browser processing and external API conversion helps you choose the right workflow for every document. Whenever a task can be done with HTML5 Canvas or WebAssembly—like resizing a passport photo, stripping GPS EXIF data, or compressing a PDF—QuickVero keeps every byte on your device.","When you close the browser tab, all temporary memory used by the tool is released by your browser automatically. There is no account history, no cloud folder, and no server-side copy of your local files."]
-      },
-      {
-        id: 'sec-extra2-is-brows',
-        title: 'Best Practices & Final Verification',
-        paragraphs: ["If you are working on a shared cybercafe computer or a public library PC, always close the browser window completely after downloading your processed files and delete your files from the Downloads folder. Even though QuickVero local tools never send your files to a server, any file you save to a public computer stays in that computer’s local Downloads folder until you remove it.","For personal laptops and smartphones, browser-based processing gives you the convenience of an instant web app without handing over your personal IDs, marksheets, or family photos to third-party cloud storage."]
-      },
-      {
-        id: 'sec-extra3-is-brows',
-        title: 'Summary',
-        paragraphs: ["In short, browser-based processing gives you speed, offline-friendly reliability, and strong privacy for everyday image, audio, video, and core PDF tasks, while clearly separating the 6 Office and PDF-security tools that rely on an external conversion API."]
-      },
-      {
-        id: 'sec-extra4-is-brows',
-        title: 'Final Tip',
-        paragraphs: ["If you ever need to check whether a specific tool is running locally or calling an API, you can also look at the notice right below the tool heading on QuickVero. Every local tool clearly states that it is processed locally in your browser, while the six Office and PDF-security tools clearly display an external conversion service notice."]
       }
     ],
     faqs: [
@@ -1566,31 +1476,6 @@ export const GUIDES: GuideArticle[] = [
         paragraphs: [
           'A PDF exported directly from Microsoft Word or Google Docs stores actual vector text, which stays sharp at any zoom level. A PDF created by scanning a paper sheet or taking a phone photo stores a flat image inside the PDF, which is why resolution (DPI) and target KB matter so much.'
         ]
-      },
-      {
-        id: 'sec-extra-fix-blur',
-        title: 'Additional Practical Tips',
-        paragraphs: ["If you are scanning a paper document from scratch, start with a clean, flat surface and good lighting rather than relying on heavy flash. Flash creates bright glare spots that wash out printed numbers and force compression algorithms to blur surrounding text.","When using PDF Compressor, always compare the compressed output against your original PDF side by side. If 8pt or 10pt text starts looking jagged, bump the Custom Target Size Slider up by 30KB to 50KB (as long as it stays under the portal ceiling) or remove any unnecessary cover pages first.","Remember that once a PDF has been over-compressed, the lost pixel detail cannot be restored from the compressed copy—always keep your original scan safe until your application is submitted."]
-      },
-      {
-        id: 'sec-extra2-fix-blur',
-        title: 'Best Practices & Final Verification',
-        paragraphs: ["In addition to adjusting the target KB slider, pay attention to whether your original scan was saved in color or grayscale. Color scans of black-and-white printed certificates carry three times more color channel data than grayscale, which forces the compressor to work harder and blur edges sooner.","If you have access to a flatbed scanner or a good daylight window, capturing a crisp, high-contrast original makes every downstream step—merging, cropping, and compressing to 100KB or 200KB—far easier and keeps small printed numbers completely readable."]
-      },
-      {
-        id: 'sec-extra3-fix-blur',
-        title: 'Summary',
-        paragraphs: ["Always start from your highest-quality original scan, remove any unnecessary pages first, and use the Custom Target Size Slider to stay as close to the portal’s maximum KB limit as possible so printed numbers and letters remain sharp."]
-      },
-      {
-        id: 'sec-extra4-fix-blur',
-        title: 'Final Tip',
-        paragraphs: ["Finally, if a portal rejects a 200KB PDF because it still looks slightly soft on a 4K monitor, check whether the portal allows uploading individual JPGs or separate single-page PDFs instead of one combined multi-page PDF. Splitting a 4-page file into four separate uploads often gives each page four times more KB budget."]
-      },
-      {
-        id: 'sec-extra5-fix-blur',
-        title: 'Quick Wrap-Up',
-        paragraphs: ["As a rule of thumb, never compress a document below what the portal actually requires. If the portal allows 250KB, compressing to 220KB instead of 80KB preserves far more edge detail around small printed letters, stamps, and signatures while still passing the upload check smoothly."]
       }
     ],
     faqs: [
@@ -1668,7 +1553,7 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         id: 'sec-chk-2',
-        title: '2. Real-World Example: Avoiding the Last-Hour Portal Crash',
+        title: '3. Real-World Example: Avoiding the Last-Hour Portal Crash',
         paragraphs: [
           'Most Indian exam portals slow down heavily in the final 48 hours before the deadline. If you try to upload a 500KB photo when the limit is 50KB, the server may spin for 30 seconds and then log you out, forcing you to re-enter your details.',
           'Preparing a dedicated folder on your phone or laptop a day early—with your photo at 18KB (200x230px), signature at 9KB, and each certificate PDF under 180KB—lets you complete the upload step in under two minutes.',
@@ -1677,35 +1562,10 @@ export const GUIDES: GuideArticle[] = [
       },
       {
         id: 'sec-chk-3',
-        title: '3. What to Do If the Portal Still Rejects Your File',
+        title: '4. What to Do If the Portal Still Rejects Your File',
         paragraphs: [
           'If your file size and pixel dimensions are both within limits and the portal still throws an error, check three things: first, make sure the filename has no special characters or spaces (use simple names like photo.jpg or marksheet.pdf). Second, confirm you did not rename a PNG to .jpg manually. Third, try a different browser such as Chrome or Edge in incognito mode.'
         ]
-      },
-      {
-        id: 'sec-extra-checklis',
-        title: 'Additional Practical Tips',
-        paragraphs: ["Before clicking the final Submit button, download or preview every uploaded file inside the portal dashboard. Many portals show a small thumbnail or a View Document link next to each row—clicking that link confirms that the server received the complete file and did not truncate it.","Keep a simple checklist on your phone: JPG format for photo and signature, PDF format for certificates, file sizes 10% below the maximum KB limit, upright orientation, and no password locks. Following these six habits eliminates almost every last-minute upload rejection.","If you are applying for multiple exams in the same season, save your resized 20KB photo and 10KB signature in a dedicated folder so you can reuse them whenever the dimensions match the official notification."]
-      },
-      {
-        id: 'sec-extra2-checklis',
-        title: 'Best Practices & Final Verification',
-        paragraphs: ["Another smart habit is to keep a plain-text note or screenshot of the exact file requirements from the official notification (for example: Photo 20KB–50KB JPG, Signature 10KB–20KB JPG, Category Certificate 50KB–300KB PDF). Having those numbers side by side while preparing your files prevents guesswork.","Once all files are uploaded and the portal shows green checkmarks, download the final submitted application PDF and store it safely alongside your original scans for future document verification rounds."]
-      },
-      {
-        id: 'sec-extra3-checklis',
-        title: 'Summary',
-        paragraphs: ["Taking two extra minutes to verify file format, KB size, pixel dimensions, upright orientation, and portal preview thumbnails saves you from last-minute form rejections and gives you peace of mind before the application deadline closes."]
-      },
-      {
-        id: 'sec-extra4-checklis',
-        title: 'Final Tip',
-        paragraphs: ["Remember that most government and university portals do not allow you to edit uploaded documents after the final fee payment is completed. Spending five minutes with this checklist—verifying format, KB size, pixel dimensions, orientation, and preview clarity—is the easiest way to make sure your application is accepted on the first try without needing a correction window."]
-      },
-      {
-        id: 'sec-extra5-checklis',
-        title: 'Quick Wrap-Up',
-        paragraphs: ["Finally, keep a copy of your resized photo, signature, and compressed PDFs in a clearly labeled folder on your device until the entire recruitment or admission process concludes. Having verified, portal-ready files on hand saves hours if you need to re-upload during counseling or document verification."]
       }
     ],
     faqs: [

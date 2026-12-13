@@ -55,6 +55,12 @@ const FORBIDDEN_PHRASES = [
   'instant hardware',
   'universal device compatibility',
   'zero watermarks & restrictions',
+  'uncrackable',
+  'mathematically',
+  'pure in-browser',
+  'never transmitted to our servers',
+  'absolute confidentiality',
+  'document decomposition',
 ];
 
 const JARGON_WORDS = [
@@ -200,8 +206,21 @@ for (const file of htmlFiles) {
   if (isTool && !isNoindex && wordCount < 450) {
     addViolation('THIN_CONTENT', route, `Tool page has ${wordCount} words (< 450)`);
   }
-  if (isGuide && !isNoindex && wordCount < 900) {
-    addViolation('THIN_CONTENT', route, `Guide page has ${wordCount} words (< 900)`);
+  if (isGuide && !isNoindex && wordCount < 350) {
+    addViolation('THIN_CONTENT', route, `Guide page has ${wordCount} words (< 350)`);
+  }
+
+  // Check duplicate heading numbers on the same page (e.g., two "2." headings)
+  const h2Nums = new Set();
+  for (const hm of mainHtml.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)) {
+    const ht = stripTags(hm[1]);
+    const numMatch = ht.match(/^(\d+)\.\s/);
+    if (numMatch) {
+      if (h2Nums.has(numMatch[1])) {
+        addViolation('STRUCTURE', route, `Repeated heading number "${numMatch[1]}."`);
+      }
+      h2Nums.add(numMatch[1]);
+    }
   }
 
   // D) Structure

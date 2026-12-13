@@ -39,7 +39,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: 'Are my private photos uploaded to your servers?',
-        answer: 'No! QuickVero processes your images 100% locally inside your browser using HTML5 Canvas. Your photos are processed locally in your browser for most tools, ensuring complete privacy and security.'
+        answer: 'No! QuickVero processes your images 100% locally inside your browser using HTML5 Canvas. Your photos are processed locally in your browser, ensuring complete privacy and security.'
       },
       {
         question: 'What is the maximum file size supported?',
@@ -890,7 +890,7 @@ export const TOOLS: ToolDefinition[] = [
       'Add new custom text boxes anywhere on the document',
       'Whiteout and redaction eraser tool',
       'Multi-page PDF document editing and pagination',
-      'privacy-focused in-browser editing — files are processed locally in your browser for most tools'
+      'privacy-focused in-browser editing — files are processed locally in your browser'
     ],
     howToSteps: [
       { step: 1, title: 'Upload your PDF', description: 'Select or drag-and-drop the PDF document you want to edit.' },
@@ -1345,7 +1345,7 @@ export const TOOLS: ToolDefinition[] = [
     seoDescription: 'Encrypt and password protect your PDF files online for free with QuickVero. Lock confidential documents, contracts, and financial records with secure.',
     keywords: ['protect pdf', 'password protect pdf', 'encrypt pdf', 'lock pdf with password', 'secure pdf online'],
     features: [
-      'Standard 128-bit / 256-bit AES PDF encryption',
+      'Standard PDF password PDF encryption',
       'Prevents unauthorized opening, printing, and copying',
       'Requires password prompt across all PDF viewers (Adobe Acrobat, Chrome, Preview)',
       'Free, fast, and simple to use',

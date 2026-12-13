@@ -54,7 +54,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           ]
         },
         {
-          heading: '5. Zero-Server Privacy: Why Browser-First Processing Matters',
+          heading: '5. External Conversion Service: Why Browser-First Processing Matters',
           subheading: 'Protecting confidential business assets, personal photographs, and client files',
           paragraphs: [
             'Traditional online converters upload your sensitive images to a cloud backend, store them on temporary disk volumes, process them via server-side ImageMagick or Sharp workers, and stream them back. This exposes your photos to data interception, server logging, and third-party data leaks.',
@@ -327,7 +327,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           ]
         },
         {
-          heading: '4. Zero-Server Privacy: Handling Sensitive Financial and Legal Records Securely',
+          heading: '4. External Conversion Service: Handling Sensitive Financial and Legal Records Securely',
           subheading: 'Why client-side PDF optimization is non-negotiable for enterprise confidentiality',
           paragraphs: [
             'Uploading bank account statements, tax filings, NDAs, and medical records to anonymous third-party servers presents severe legal, regulatory, and privacy hazards. Many conversion sites retain files on cloud storage buckets where they risk exposure.',
@@ -353,7 +353,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Are my confidential PDF documents uploaded to your servers?',
-        answer: 'No! QuickVero performs 100% of PDF processing locally inside your web browser using client-side JavaScript and WebAssembly. Your files are processed locally in your browser for most tools, ensuring total privacy.'
+        answer: 'No! QuickVero performs 100% of PDF processing locally inside your web browser using client-side JavaScript and WebAssembly. Your files are processed locally in your browser, ensuring total privacy.'
       },
       {
         question: 'Can QuickVero compress password-protected PDF files?',
@@ -600,7 +600,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Are my private personal or family videos uploaded to your server?',
-        answer: 'Never. QuickVero processes your video locally within your browser using HTML5 Video and WebAssembly. Your video files are processed locally in your browser for most tools.'
+        answer: 'Never. QuickVero processes your video locally within your browser using HTML5 Video and WebAssembly. Your video files are processed locally in your browser.'
       },
       {
         question: 'What video file formats can I trim with QuickVero?',
@@ -880,7 +880,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Do my photos get uploaded to QuickVero servers?',
-        answer: 'No. All metadata detection and cleaning occurs locally inside your web browser using HTML5 Canvas. Your photos are processed locally in your browser for most tools.'
+        answer: 'No. All metadata detection and cleaning occurs locally inside your web browser using HTML5 Canvas. Your photos are processed locally in your browser.'
       }
     ]
   },

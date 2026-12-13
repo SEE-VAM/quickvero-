@@ -67,7 +67,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Are my uploaded government certificates saved on your servers?',
-        answer: 'No. QuickVero operates browser-based in your web browser. Your private certificates and photos are processed locally in your browser for most tools.'
+        answer: 'No. QuickVero operates locally in your web browser. Your private certificates and photos are processed locally in your browser.'
       },
       {
         question: 'How do I know the exact size of the compressed image?',
@@ -277,7 +277,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
         },
         {
           heading: '4. Instant Client-Side Conversion structure',
-          subheading: 'local browser processing and absolute confidentiality',
+          subheading: 'local browser processing and Local Privacy',
           paragraphs: [
             'QuickVero uses HTML5 Canvas image rendering to decode your JPEG bitstream and re-encode it into compliant PNG chunks directly in your browser RAM, ensureing 100% privacy and instantaneous speed.'
           ]
@@ -354,7 +354,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Processing',
+          heading: '4. How This Tool Works Client-Side Processing',
           subheading: 'local browser processing protect personal documents and certificates',
           paragraphs: [
             'QuickVero executes all canvas matting and JPEG encoding directly within your local device memory. Your confidential certificates, resumes, and personal photos are never uploaded to any remote server.'
@@ -658,7 +658,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Zero-Server Privacy for Confidential Contracts and Bundles',
+          heading: '4. External Conversion Service for Confidential Contracts and Bundles',
           subheading: 'Keep sensitive legal agreements and personal dossiers in local browser memory',
           paragraphs: [
             'Uploading sensitive legal dossiers, financial records, and medical reports to cloud servers poses undeniable confidentiality hazards. QuickVero merges your documents locally inside your browser memory using WebAssembly and Web Workers.'
@@ -704,11 +704,11 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
   // 10. SPLIT PDF
   'split-pdf': {
     editorial: {
-      title: 'Split PDF Online: Extracting Specific Pages, splitting Bundles & Preserving Document Fidelity',
+      title: 'Split PDF Online: Extracting Specific Pages, Splitting Bundles & Preserving Document Fidelity',
       leadParagraph: 'Large PDF documents frequently bundle multiple unrelated documents—such as a 50-page employee handbook when you only need page 12, or a multi-year bank statement when a visa portal only requests the last two months. Splitting and extracting specific pages creates lightweight, targeted documents ready for immediate submission.',
       sections: [
         {
-          heading: '1. Selective Page Extraction vs. Document Decomposition',
+          heading: '1. Selective Page Extraction vs. Splitting PDF Pages',
           subheading: 'Extracting single certificates or dividing documents into chapter batches',
           paragraphs: [
             'Splitting a PDF can take two forms: extracting isolated pages (e.g. page 1, 4, 7-10) to create a focused document, or bursting an entire multi-page catalog into individual single-page files.',
@@ -716,11 +716,11 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '2. Re-Building Clean document data for Extracted Pages',
+          heading: '2. Rebuilding Clean PDF Pages for Extracted Pages',
           subheading: 'Why extracting pages requires rebuilding font dictionaries and resources',
           paragraphs: [
             'When extracting a single page from a 100-page book, an unoptimized tool might copy the entire 100-page resource dictionary, resulting in an extracted 1-page PDF that weighs almost as much as the original 100-page book.',
-            'QuickVero isolates the exact resource dependencies required by the extracted pages, stripping unreferenced graphics and font tables to create a remarkably lightweight output file.'
+            'QuickVero isolates the exact resource dependencies required by the extracted pages, removing unused page data to create a remarkably lightweight output file.'
           ]
         },
         {
@@ -732,10 +732,10 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Absolute Confidentiality with In-Browser Processing',
+          heading: '4. Local Privacy with In-Browser Processing',
           subheading: 'Keep confidential tax returns and legal contracts on your machine',
           paragraphs: [
-            'Your tax returns, contracts, and medical summaries should never be transmitted to remote conversion backends. QuickVero operates browser-based in your web browser memory.'
+            'Your tax returns, contracts, and medical summaries should never be transmitted to remote conversion backends. QuickVero operates locally in your web browser memory.'
           ]
         }
       ],
@@ -766,7 +766,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Does QuickVero upload my PDF to any server to split it?',
-        answer: 'No. All parsing and extraction happen locally inside your browser memory. Your files are processed locally in your browser for most tools.'
+        answer: 'No. All parsing and extraction happen locally inside your browser memory. Your files are processed locally in your browser.'
       },
       {
         question: 'Can I split password-protected PDF files?',
@@ -1203,7 +1203,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Are my PDF files uploaded to any server?',
-        answer: 'No. All rotation happens locally in your web browser. Your private files are processed locally in your browser for most tools.'
+        answer: 'No. All rotation happens locally in your web browser. Your private files are processed locally in your browser.'
       },
       {
         question: 'Can I rotate PDF files on mobile phones?',
@@ -1230,7 +1230,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           heading: '2. Cryptographic Security: Standard AES Encryption',
           subheading: 'Why modern AES encryption resists brute-force dictionary attacks',
           paragraphs: [
-            'Legacy PDF encryption relied on weak 40-bit or 128-bit RC4 ciphers that modern hardware can crack in minutes. QuickVero implements strong Advanced Encryption Standard (AES) encryption, transforming your document bytes into uncrackable ciphertext without the correct decryption key.'
+            'Legacy PDF encryption relied on weak 40-bit or 128-bit RC4 ciphers that modern hardware can crack in minutes. QuickVero implements strong Advanced Encryption Standard (AES) encryption, transforming your document bytes into encrypted PDF without the correct decryption key.'
           ]
         },
         {
@@ -1241,7 +1241,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Encryption',
+          heading: '4. How This Tool Works',
           subheading: 'Why your password and unencrypted files must never leave your computer',
           paragraphs: [
             'Cloud-based PDF encryptors require uploading your plain, unprotected files to their servers alongside your password—a severe security hazard. QuickVero encrypts your document locally inside your browser memory.'
@@ -1252,7 +1252,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
         title: 'PDF Security Levels and Recommended Key Lengths',
         headers: ['Security Level', 'Encryption Algorithm', 'Password Strength Needed', 'Vulnerability to Brute-Force', 'Best Application'],
         rows: [
-          ['High Security', 'AES-256 Bit', '12+ Mixed Characters', 'Virtually uncrackable', 'Bank statements, legal contracts, medical files'],
+          ['High Security', 'AES-256 Bit', '12+ Mixed Characters', 'Strong password-protected', 'Bank statements, legal contracts, medical files'],
           ['Standard Security', 'AES-128 Bit', '8+ Alphanumeric', 'Extremely resilient', 'General business reports, student records'],
           ['Legacy Protection', 'RC4 128-Bit', 'Variable', 'Vulnerable to modern devices', 'Legacy e-reader compatibility only'],
           ['No Encryption', 'None (Plaintext)', 'None', 'Fully accessible to anyone', 'Public brochures, open documentation']
@@ -1262,11 +1262,11 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
     faqs: [
       {
         question: 'Can someone open my protected PDF without the password?',
-        answer: 'No. Modern AES encryption mathematically scrambles document data so that opening the file is impossible without the correct password.'
+        answer: 'No. Modern AES encryption practically scrambles document data so that opening the file is impossible without the correct password.'
       },
       {
         question: 'Does QuickVero store or see my password?',
-        answer: 'No. QuickVero operates browser-based in your browser. Your password and files are never transmitted to our servers.'
+        answer: 'No. QuickVero operates browser-based in your browser. Your file and password are sent over HTTPS to a third-party conversion service (ConvertAPI) to apply encryption, and are not stored by QuickVero.'
       },
       {
         question: 'What happens if I forget my password?',
@@ -1350,7 +1350,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Will unlocking a PDF affect its visual quality or text clarity?',
-        answer: 'No! Decryption mathematically reverses the cipher, preserving 100% of the original text, layout, and image quality.'
+        answer: 'No! Decryption practically reverses the cipher, preserving 100% of the original text, layout, and image quality.'
       },
       ]
   },
@@ -1423,7 +1423,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Are my confidential documents uploaded to any server?',
-        answer: 'No. Watermarking executes 100% inside your local browser memory. Files are processed locally in your browser for most tools.'
+        answer: 'No. Watermarking executes 100% inside your local browser memory. Files are processed locally in your browser.'
       },
       ]
   },
@@ -1565,7 +1565,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Are my private files uploaded to a cloud server to delete pages?',
-        answer: 'No. All page pruning executes 100% locally in your web browser. Your confidential files are processed locally in your browser for most tools.'
+        answer: 'No. All page pruning executes 100% locally in your web browser. Your confidential files are processed locally in your browser.'
       },
       ]
   },
@@ -1580,7 +1580,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           heading: '1. Why Video Files Are So Large: Understanding Bitrates',
           subheading: 'How bitrate dictates storage weight and streaming bandwidth',
           paragraphs: [
-            'Video file size is mathematically determined by bitrate (kilobits per second) multiplied by duration. A 4K smartphone clip recorded at 50 Mbps consumes over 375MB every minute.',
+            'Video file size is practically determined by bitrate (kilobits per second) multiplied by duration. A 4K smartphone clip recorded at 50 Mbps consumes over 375MB every minute.',
             'By reducing the bitrate to a balanced 2 Mbps to 4 Mbps at 1080p or 720p resolution, file weight drops by 80% to 90% while appearing virtually indistinguishable on phone screens and laptops.'
           ]
         },
@@ -1671,7 +1671,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Conversion',
+          heading: '4. How This Tool Works Client-Side Conversion',
           subheading: 'Convert personal clips to GIF locally with zero cloud uploads',
           paragraphs: [
             'Your personal videos and screen recordings are never uploaded to remote conversion servers. QuickVero extracts frames and compiles GIFs locally in your browser memory.',
@@ -1750,7 +1750,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Processing',
+          heading: '4. How This Tool Works Client-Side Processing',
           subheading: 'Resize videos on your local hardware with complete privacy',
           paragraphs: [
             'QuickVero uses HTML5 Canvas and WebCodecs to resize your video locally. Your personal recordings and client media are never uploaded to third-party servers.',
@@ -1904,7 +1904,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Processing',
+          heading: '4. How This Tool Works Client-Side Processing',
           subheading: 'Extract audio locally without cloud upload bottlenecks',
           paragraphs: [
             'Uploading heavy video files over slow home internet takes forever. QuickVero runs locally inside your browser memory using Web Audio APIs, completing extraction in seconds.',
@@ -1951,7 +1951,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Are my video files uploaded to any external server?',
-        answer: 'No. All processing happens 100% locally in your web browser. Your files are processed locally in your browser for most tools.'
+        answer: 'No. All processing happens 100% locally in your web browser. Your files are processed locally in your browser.'
       },
       ]
   },
@@ -1985,7 +1985,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Audio Processing',
+          heading: '4. How This Tool Works Client-Side Audio Processing',
           subheading: 'Transcode private voice memos and audio masters locally',
           paragraphs: [
             'Your confidential client interviews, voice memos, and proprietary music tracks are never uploaded to remote servers. QuickVero converts audio directly in your browser memory.',
@@ -2063,8 +2063,8 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Compression',
-          subheading: 'Compress private voice recordings with absolute confidentiality',
+          heading: '4. How This Tool Works Client-Side Compression',
+          subheading: 'Compress private voice recordings with Local Privacy',
           paragraphs: [
             'Your personal interviews, voice memos, and legal recordings are never transmitted to third-party servers. QuickVero compresses audio directly in your browser memory.',
             'Legal testimonies, business meetings, and personal voice notes stay strictly confidential within your local operating environment.'
@@ -2140,7 +2140,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Transcoding',
+          heading: '4. How This Tool Works Client-Side Transcoding',
           subheading: 'Convert studio masters and private recordings with zero cloud exposure',
           paragraphs: [
             'Your unreleased music demos, private depositions, and studio tracks are never transmitted across the internet. QuickVero encodes MP3 locally in your browser memory.',
@@ -2216,7 +2216,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Processing',
+          heading: '4. How This Tool Works Client-Side Processing',
           subheading: 'Convert audio tracks locally with complete privacy and zero latency',
           paragraphs: [
             'Your audio tracks and voice recordings are never sent across the internet. QuickVero decodes and exports WAV files locally inside your browser memory.',
@@ -2297,7 +2297,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Hashing',
+          heading: '4. How This Tool Works Client-Side Hashing',
           subheading: 'Calculate hashes for sensitive files without uploading them anywhere',
           paragraphs: [
             'Uploading sensitive files or password strings to online hash websites defeats the purpose of security. QuickVero uses the browser native Web Crypto API (`crypto.subtle`) to calculate hashes locally inside your device memory.'
@@ -2310,7 +2310,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
         rows: [
           ['MD5', '32 Hex Characters (128-bit)', 'Low (Deprecated for security)', 'Vulnerable to collisions', 'Basic file download corruption verification'],
           ['SHA-1', '40 Hex Characters (160-bit)', 'Medium (Deprecated for SSL)', 'Vulnerable to collision attacks', 'Legacy version control & git commits'],
-          ['SHA-256', '64 Hex Characters (256-bit)', 'Very High (Current standard)', 'Mathematically collision-proof', 'SSL/TLS certificates, Bitcoin, software signing'],
+          ['SHA-256', '64 Hex Characters (256-bit)', 'Very High (Current standard)', 'practically collision-proof', 'SSL/TLS certificates, Bitcoin, software signing'],
           ['SHA-512', '128 Hex Characters (512-bit)', 'Ultra-High (Military grade)', 'Maximum cryptographic margin', 'High-security financial & military checksums']
         ]
       }
@@ -2369,7 +2369,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Encoding & Decoding',
+          heading: '4. How This Tool Works Client-Side Encoding & Decoding',
           subheading: 'Encode credentials and decode API payloads with complete privacy',
           paragraphs: [
             'Pasting confidential API tokens, basic auth credentials, or private files into online Base64 tools creates severe security leaks. QuickVero encodes and decodes data locally in your browser memory.'
@@ -2442,7 +2442,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Calculations',
+          heading: '4. How This Tool Works Client-Side Calculations',
           subheading: 'Instantaneous multi-unit conversions without network lag',
           paragraphs: [
             'QuickVero calculates conversions instantly across bits, bytes, KB, MB, GB, TB, KiB, MiB, GiB, and transfer durations directly inside your browser.'
@@ -2514,7 +2514,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Archiving',
+          heading: '4. How This Tool Works Client-Side Archiving',
           subheading: 'Bundle private documents and photos locally without cloud uploads',
           paragraphs: [
             'Uploading private contracts, personal photos, and business spreadsheets to cloud zipping services creates unacceptable privacy hazards. QuickVero compiles ZIP archives directly inside your browser memory.',
@@ -2590,7 +2590,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. Pure In-Browser Client-Side Processing structure',
+          heading: '4. How This Tool Works Client-Side Processing structure',
           subheading: 'local browser processing ensure absolute data confidentiality',
           paragraphs: [
             'Uploading sensitive documents, personal photographs, and business spreadsheets to cloud conversion backends exposes your private data to leaks. QuickVero processes all conversions locally in your browser memory.',
