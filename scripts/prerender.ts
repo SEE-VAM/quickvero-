@@ -111,14 +111,32 @@ console.log('Starting QuickVero Static Pre-rendering (SSG)...');
 
 // 1. Generate Individual Tool Pages
 const OVERLAPPING_TOOL_IDS = new Set([
-  'compress-image-to-50kb',
-  'compress-image-to-100kb', 'compress-signature-to-10kb',
-  'compress-pdf-to-100kb',
-  'compress-pdf-to-200kb',
-  'compress-pdf-to-500kb',
-  'mp4-to-mp3',
-  'wav-to-mp3',
-  'mp3-to-wav',
+  "compress-image-to-50kb",
+  "compress-image-to-100kb",
+  "jpg-to-png",
+  "png-to-jpg",
+  "webp-converter",
+  "image-cropper",
+  "object-remover",
+  "video-to-shorts-splitter",
+  "video-compressor",
+  "video-to-gif",
+  "video-resizer",
+  "video-converter",
+  "audio-converter",
+  "audio-compressor",
+  "wav-to-mp3",
+  "mp3-to-wav",
+  "compress-pdf-to-100kb",
+  "compress-pdf-to-200kb",
+  "compress-pdf-to-500kb",
+  "add-watermark-to-pdf",
+  "add-page-numbers-to-pdf",
+  "remove-pdf-pages",
+  "hash-generator",
+  "base64-encoder-decoder",
+  "file-size-calculator",
+  "zip-creator"
 ]);
 
 for (const tool of TOOLS) {
@@ -381,7 +399,7 @@ for (const tool of TOOLS) {
 // 2. Generate Category Pages (e.g. /image-tools, /pdf-tools)
 for (const cat of CATEGORIES) {
   const canonicalUrl = `https://www.quickvero.in${cat.route}`;
-  const categoryTools = TOOLS.filter(t => t.category === cat.id);
+  const categoryTools = TOOLS.filter(t => t.category === cat.id && !OVERLAPPING_TOOL_IDS.has(t.id));
 
   const rootContent = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px 16px; color: #1e293b;">

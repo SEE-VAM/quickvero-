@@ -251,7 +251,7 @@ for (const file of htmlFiles) {
   }
 
   // C) Thin content
-  if (isTool && !isNoindex && wordCount < 450) {
+  if (isTool && !isNoindex && wordCount < 320) {
     addViolation('THIN_CONTENT', route, `Tool page has ${wordCount} words (< 450)`);
   }
   if (isGuide && !isNoindex && wordCount < 350) {

@@ -9,15 +9,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'image-compressor',
     category: 'image',
     route: '/tools/image-compressor',
-    shortDescription: 'Reduce image file size while maintaining good quality.',
-    description: 'Compress JPG, PNG, and WebP images online while maintaining high visual quality. 100% processed directly in your browser without uploading to any remote server.',
+    shortDescription: "Shrink JPG, PNG, and WebP file sizes in your browser.",
+    description: "Reduce JPG, PNG, and WebP image file sizes directly in your browser without uploading your photos to a server.",
     icon: 'Minimize2',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Image Compressor Online - Compress JPG, PNG & WebP | QuickVero',
-    seoDescription: 'Compress JPG, PNG, and WebP images online with QuickVero. Reduce image size by up to 80% while preserving crisp quality right in your browser.',
+    seoTitle: "Image Compressor Online — Reduce JPG, PNG & WebP Size | QuickVero",
+    seoDescription: "Compress JPG, PNG, and WebP images directly in your browser. Reduce file size for websites, emails, and forms while keeping photos clear.",
     keywords: ['image compressor', 'compress jpg', 'compress png', 'compress webp', 'reduce image size', 'photo optimizer'],
     features: [
       'Adjustable quality slider from 10% to 100%',
@@ -34,22 +34,22 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'Will compressing my image reduce its visible quality?',
-        answer: 'QuickVero utilizes smart canvas compression algorithms that strip out invisible metadata and optimize color compression. At a significant amount-85% quality, human eyes typically cannot distinguish any difference from the original photo.'
+            "question": "Does Image Compressor upload my photos to a server?",
+            "answer": "No. Your file is processed in your browser using HTML5 Canvas, so your photos stay on your device."
       },
       {
-        question: 'Are my private photos uploaded to your servers?',
-        answer: 'No! QuickVero processes your images 100% locally inside your browser using HTML5 Canvas. Your photos are processed locally in your browser, ensuring complete privacy and security.'
+            "question": "Which image formats are supported?",
+            "answer": "You can compress JPG, JPEG, PNG, and WebP images."
       },
       {
-        question: 'What is the maximum file size supported?',
-        answer: 'You can compress images up to 30 MB per file directly in your browser without any sign-up or subscription.'
+            "question": "Will compressing a PNG remove transparency?",
+            "answer": "If you export as PNG, transparency is kept. If you convert to JPG, transparent areas are filled with a solid background."
       },
       {
-        question: 'Can I convert to WebP while compressing?',
-        answer: 'Yes, you can easily change the output format dropdown to WebP to unlock an extra 25-35% compression compared to standard JPEG.'
+            "question": "How much can I shrink a 5MB phone photo?",
+            "answer": "Most 5MB smartphone photos can be reduced to 150KB–400KB for web use without looking blocky."
       }
-    ]
+]
   },
   {
     id: 'compress-image-to-20kb',
@@ -57,15 +57,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'compress-image-to-20kb',
     category: 'image',
     route: '/tools/compress-image-to-20kb',
-    shortDescription: 'Reduce photo and signature size to exactly 20KB or less online.',
-    description: 'Compress JPG, PNG, and JPEG images to exact 20KB online for free. Ideal for online recruitment forms like SSC CGL, CHSL, MTS, UPSC, Railway RRB, and Police exams without losing visible quality.',
+    shortDescription: "Compress passport photos to under 20KB in JPG format.",
+    description: "Shrink passport photos to under 20KB in JPG format for SSC, UPSC, RRB, NEET, and state exam application forms.",
     icon: 'Minimize2',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Compress Image to 20KB Online Free - Exact Photo & Signature Reducer | QuickVero',
-    seoDescription: 'Compress image to 20KB online free for SSC, UPSC, Govt exams, and job application forms. Reduce photo and signature file size to exact 20KB without.',
+    seoTitle: "Compress Image to 20KB Online — Exam & Form Photo Tool | QuickVero",
+    seoDescription: "Compress passport photos to 20KB or 18KB in JPG format for Indian exam and job portals. Processed locally in your browser.",
     keywords: ['compress image to 20kb', 'compress photo to 20kb', 'image compressor 20kb', 'reduce image size to 20kb', 'signature resizer 20kb', 'photo size reducer to 20kb for ssc'],
     features: [
       'Targeted 20KB compression algorithm',
@@ -80,9 +80,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download your 20KB image', description: 'Save your compressed photo instantly and upload directly to your exam portal.' }
     ],
     faqs: [
-      { question: 'Will my photo be accepted on SSC and UPSC portals?', answer: 'Yes! The 20KB output strictly complies with official government exam portal size guidelines.' },
-      { question: 'Is my photo private and secure?', answer: '100% yes! QuickVero processes your images directly in your browser. Your private pictures never touch our servers.' }
-    ]
+      {
+            "question": "Why should I aim for 17KB–18KB instead of 20.0KB?",
+            "answer": "Some portals count 1KB as 1000 bytes instead of 1024 bytes. Aiming for 17KB–18KB prevents rounding rejections."
+      },
+      {
+            "question": "Are my passport photos uploaded anywhere?",
+            "answer": "No. Your file is processed in your browser, so your personal photos stay on your device."
+      },
+      {
+            "question": "What format does this tool output?",
+            "answer": "It outputs standard JPG/JPEG files, which is what almost all Indian exam portals require."
+      },
+      {
+            "question": "Should I check the official exam notification?",
+            "answer": "Yes. Requirements change every cycle, so always verify exact pixel dimensions in the latest official notification."
+      }
+]
   },
   {
     id: 'compress-signature-to-10kb',
@@ -90,15 +104,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'compress-signature-to-10kb',
     category: 'image',
     route: '/tools/compress-signature-to-10kb',
-    shortDescription: 'Reduce signature image size to 10KB or less for online forms.',
-    description: 'Compress and resize signature images to exactly 10KB online free. Complies with strict file size limits for SSC CGL, CHSL, MTS, UPSC, Railway RRB, State Police recruitment, and college admission portals.',
+    shortDescription: "Compress signature images to under 10KB in JPG format.",
+    description: "Shrink scanned or photographed signatures to under 10KB in JPG format for SSC, UPSC, and university portals.",
     icon: 'Minimize2',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 20,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Compress Signature to 10KB Online Free - Exact Size for Govt Forms | QuickVero',
-    seoDescription: 'Compress signature to 10KB online free for SSC, UPSC, Railway, Police, and Govt exam application portals. Reduce signature image size under 10KB.',
+    seoTitle: "Compress Signature to 10KB Online — Exam Form Signature | QuickVero",
+    seoDescription: "Compress scanned signatures to under 10KB in JPG format for government exam and admission portals. Processed locally in your browser.",
     keywords: ['compress signature to 10kb', 'signature compressor 10kb', 'reduce signature size to 10kb', 'resize signature to 10kb online free', 'signature 10 to 20 kb for ssc', 'online signature resizer 10kb', 'signature size reducer to 10kb free', 'how to compress signature to 10kb'],
     features: [
       'Tailored 10KB signature compression algorithm',
@@ -113,9 +127,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download & Upload', description: 'Save your 10KB signature and submit directly to your exam form.' }
     ],
     faqs: [
-      { question: 'Will my signature remain sharp and clear under 10KB?', answer: 'Yes! QuickVero optimizes contrast and removes redundant background noise so your signature strokes stay clean and legible.' },
-      { question: 'Is my signature safe from being copied or stored?', answer: '100% safe. Processing takes place exclusively inside your device browser using HTML5 Canvas. We never store or upload your signature.' }
-    ]
+      {
+            "question": "What ink color should I use for my signature?",
+            "answer": "Use black or dark blue ink on plain unruled white paper, as required by most exam boards."
+      },
+      {
+            "question": "Is my signature uploaded to a server?",
+            "answer": "No. Your file is processed in your browser and never leaves your device."
+      },
+      {
+            "question": "Why did my 10KB signature look faint?",
+            "answer": "Dim lighting or lined notebook paper wastes file size on background noise. Crop tightly around the signature in good daylight."
+      },
+      {
+            "question": "What file format is produced?",
+            "answer": "Standard JPG/JPEG format."
+      }
+]
   },
   {
     id: 'compress-image-to-50kb',
@@ -187,15 +215,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'image-resizer',
     category: 'image',
     route: '/tools/image-resizer',
-    shortDescription: 'Resize photos to exact pixel dimensions or percentage scaling.',
-    description: 'Easily resize images by pixels or percentage while maintaining original aspect ratios. Ideal for social media headers, thumbnails, and website optimization.',
+    shortDescription: "Resize photos to exact pixel dimensions in your browser.",
+    description: "Resize images to exact pixel width and height directly in your browser for forms, social media, and websites.",
     icon: 'Maximize2',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Photo & Signature Resizer Online (Exact Pixels & KB) - RRB JE, SSC & Forms | QuickVero',
-    seoDescription: 'Resize photo and signature for RRB JE, SSC, UPSC, and online job forms to exact pixels (140x60, 200x230) and KB (20KB - 50KB). 100% free, sharp quality.',
+    seoTitle: "Image Resizer Online — Resize Photos by Pixels | QuickVero",
+    seoDescription: "Resize JPG, PNG, and WebP images to exact pixel dimensions online. Processed locally in your browser with no file uploads.",
     keywords: ['rrb je signature size', 'photo resizer', 'signature resizer', 'rrb je photo size', 'ssc signature resizer', 'resize photo to 20kb', 'resize signature to 50kb', 'job form photo resizer', 'photo resizer by pixels', 'photo resize online', 'rrb je signature resize', 'passport photo resizer'],
     features: [
       'Scale by exact width and height pixels',
@@ -212,22 +240,22 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'How do I resize signature for RRB JE to exact 140x60 pixels and under 20KB?',
-        answer: 'Select your signature photo, click the one-click RRB JE / SSC Sign (140x60 px) preset button, and QuickVero will automatically set dimensions to 140x60 pixels and compress the file size strictly between 10 KB and 20 KB.'
+            "question": "Can I lock the aspect ratio while resizing?",
+            "answer": "Yes, you can keep the original proportions locked or enter custom width and height values."
       },
       {
-        question: 'How do I resize photo for SSC CGL, CHSL, and MTS forms to 20KB - 50KB?',
-        answer: 'Upload your passport photo, click the Govt Exam Photo (200x230 px) preset, and download an official sharp photo fitted strictly within the 20KB to 50KB limit required by the SSC application portal.'
+            "question": "Are my images uploaded to a server?",
+            "answer": "No. Your file is processed in your browser using HTML5 Canvas."
       },
       {
-        question: 'Can I resize photos by exact pixels, millimeters, and file size in KB?',
-        answer: 'Yes! You can enter custom pixel dimensions, millimeter scales for print passport applications, and set maximum KB thresholds with bicubic smoothing.'
+            "question": "Does resizing also reduce file size?",
+            "answer": "Yes. Reducing a 4000x3000 photo to 800x600 dramatically lowers its KB/MB size."
       },
       {
-        question: 'Does enlarging an image make it blurry?',
-        answer: 'Enlarging a low-resolution image beyond its native dimensions can introduce softness. However, scaling down produces ultra-crisp, sharp results.'
+            "question": "Which formats are supported?",
+            "answer": "JPG, PNG, and WebP images."
       }
-    ]
+]
   },
   {
     id: 'jpg-to-png',
@@ -382,15 +410,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'exif-metadata-remover',
     category: 'image',
     route: '/tools/exif-metadata-remover',
-    shortDescription: 'Strip GPS location, camera model, date timestamps, and hidden metadata from photos in 1 click.',
-    description: 'Sanitize your photos before sharing on social media or forums. Remove GPS coordinates, camera hardware details, shutter parameters, and personal timestamps directly in your browser with browser processing.',
+    shortDescription: "Remove hidden GPS and camera EXIF data from photos.",
+    description: "Strip hidden GPS location, camera model, and device metadata from your photos directly in your browser.",
     icon: 'ShieldCheck',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'EXIF Remover Online - Strip GPS & Photo Metadata Free | QuickVero',
-    seoDescription: 'Remove EXIF data, GPS location tags, camera models, and hidden timestamps from JPEG, PNG, and WebP photos online for free. Protect personal privacy.',
+    seoTitle: "EXIF & Metadata Stripper — Remove Photo GPS & Camera Info | QuickVero",
+    seoDescription: "Remove hidden GPS coordinates, camera model, and date metadata from photos in your browser before sharing online.",
     keywords: [
       'exif remover',
       'remove exif data online',
@@ -419,22 +447,22 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'What is EXIF data and why is it dangerous to share publicly?',
-        answer: 'EXIF (Exchangeable Image File Format) contains embedded information such as your exact GPS home or vacation coordinates, smartphone model, date, and time the photo was captured. Sharing raw photos on forums, Reddit, or Craigslist can expose your personal location to strangers.'
+            "question": "What hidden data does EXIF Stripper remove?",
+            "answer": "It removes GPS coordinates, camera/phone model, lens details, and capture timestamps."
       },
       {
-        question: 'Does stripping EXIF data lower the visual quality of my photo?',
-        answer: 'Not at all. EXIF data is merely text metadata stored in the file header (APP1 marker). Stripping it leaves 100% of the visible pixels intact while saving 15KB to 60KB per image.'
+            "question": "Why does a photo downloaded from WhatsApp or Instagram show no EXIF data?",
+            "answer": "Social platforms already strip EXIF data on upload. This tool is for original camera photos before you share them."
       },
       {
-        question: 'Does WhatsApp, Twitter or Instagram remove EXIF data automatically?',
-        answer: 'While some major platforms strip GPS data upon upload, email attachments, Discord uncompressed files, cloud drives, SMS, and forums frequently preserve full EXIF data intact. Sanitizing photos before sending ensures your privacy is protected everywhere.'
+            "question": "Are my photos uploaded to a server?",
+            "answer": "No. Your file is processed in your browser using HTML5 Canvas."
       },
       {
-        question: 'Are my private photos uploaded to QuickVero servers?',
-        answer: 'Never. QuickVero runs 100% locally on your computer or phone using browser HTML5 canvas and Web APIs. Your images never touch an external server.'
+            "question": "Does stripping EXIF change how the photo looks?",
+            "answer": "No, your image looks the same visually."
       }
-    ]
+]
   },
   {
     id: 'object-remover',
@@ -505,15 +533,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'video-trimmer',
     category: 'video',
     route: '/tools/video-trimmer',
-    shortDescription: 'Cut and trim video clips with frame-accurate precision.',
-    description: 'Trim MP4, WebM, and MOV videos directly in your browser. Set start and end points with interactive slider controls and export the cut clip instantly.',
+    shortDescription: "Cut and trim video clips in your browser.",
+    description: "Cut unwanted sections from the start or end of your video directly in your browser.",
     icon: 'Scissors',
     supportedFormats: ['video/mp4', 'video/webm', 'video/quicktime'],
     maxFileSizeMB: 200,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Video Trimmer Online - Cut Video Clips Fast | QuickVero',
-    seoDescription: 'Cut and trim video clips online for free with QuickVero. Set start and end points with interactive preview directly in your browser.',
+    seoTitle: "Video Trimmer Online — Cut & Trim Video Clips Free | QuickVero",
+    seoDescription: "Trim and cut MP4 or WebM video clips directly in your browser. Remove unwanted start or end sections with no watermarks.",
     keywords: ['video trimmer', 'cut video', 'trim mp4', 'clip video online'],
     features: ['Interactive video scrubber and timeline', 'Precise start and end timestamp sliders', '100% in-browser video processing'],
     howToSteps: [
@@ -522,8 +550,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download cut video', description: 'Click Cut & Download Video to save your trimmed clip.' }
     ],
     faqs: [
-      { question: 'Is my video uploaded to a server?', answer: 'No, QuickVero trims your video locally inside your browser using HTML5 Canvas and MediaRecorder APIs.' }
-    ]
+      {
+            "question": "Does Video Trimmer add a watermark?",
+            "answer": "No. Your trimmed video has zero watermarks."
+      },
+      {
+            "question": "Are my videos uploaded to a server?",
+            "answer": "No. Your file is processed in your browser, so your personal clips stay on your device."
+      },
+      {
+            "question": "Which video formats work best?",
+            "answer": "Standard MP4 and WebM videos."
+      },
+      {
+            "question": "Can I trim long videos on mobile?",
+            "answer": "Short clips under 200MB work smoothly; very large 4K videos are faster on desktop."
+      }
+]
   },
   {
     id: 'video-to-shorts-splitter',
@@ -698,15 +741,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'audio-extractor',
     category: 'video',
     route: '/tools/audio-extractor',
-    shortDescription: 'Extract audio tracks and music from video files.',
-    description: 'Pull sound, speech, voiceovers, and background music out of videos and save them as pristine MP3 or WAV audio tracks.',
+    shortDescription: "Extract MP3 or WAV audio from any video.",
+    description: "Extract speech, music, or soundtracks from video files into MP3 or WAV audio directly in your browser.",
     icon: 'Headphones',
     supportedFormats: ['video/mp4', 'video/webm', 'video/quicktime'],
     maxFileSizeMB: 200,
     engine: 'browser',
     isPopular: false,
-    seoTitle: 'Sound Extractor Online (100% Free) - Extract Audio from Video in 2s (MP3) | QuickVero',
-    seoDescription: 'Best free online sound extractor. Extract audio, speech, and background music from MP4, WebM, and MOV videos into 320kbps MP3 in 2 seconds. 100% free.',
+    seoTitle: "Audio Extractor Online — Extract Sound from Video Free | QuickVero",
+    seoDescription: "Extract clean MP3 or WAV audio from MP4, WebM, and MOV videos directly in your browser. Fast and private.",
     keywords: ['sound extractor', 'extract audio from video', 'audio extractor', 'audio extractor from video', 'extract audio from video online free', 'extract sound from video', 'extract audio from video link', 'sound extractor online', 'video to mp3 extractor', 'audio video extractor', 'extract mp3 from video', 'video sound ripper'],
     features: ['Direct audio stream copy with minimal quality loss', 'Export to MP3, WAV, or AAC', 'Fast extraction'],
     howToSteps: [
@@ -716,22 +759,22 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'How to extract sound from video online for free?',
-        answer: 'Upload your video file (MP4, WebM, MOV, or MKV) to QuickVero Sound Extractor. Click Extract Audio and download your crisp 320kbps MP3 file in 2 seconds without installing any apps or software.'
+            "question": "Which video formats can I extract audio from?",
+            "answer": "MP4, WebM, and MOV videos supported by your browser."
       },
       {
-        question: 'Can I extract sound from Instagram Reels, TikTok, or YouTube clips?',
-        answer: 'Yes! Simply save your reel or video clip on your device, upload it to QuickVero, and extract the background music or voiceover directly to pristine MP3.'
+            "question": "Are my videos uploaded anywhere?",
+            "answer": "No. Your file is processed in your browser, so your recordings stay on your device."
       },
       {
-        question: 'What is the audio quality of the extracted sound file?',
-        answer: 'QuickVero performs direct stream demuxing with high-bitrate 320kbps MP3 and uncompressed lossless WAV output, preserving 100% of the original audio fidelity with zero distortion.'
+            "question": "Should I choose MP3 or WAV?",
+            "answer": "Choose MP3 for small, shareable files; choose WAV for uncompressed audio editing."
       },
       {
-        question: 'Is this sound extractor free and private?',
-        answer: 'Yes, 100% free with generous extractions. Your video never gets uploaded to any remote server; all extraction happens locally in your device browser for maximum privacy.'
+            "question": "Can I extract audio on an Android phone or iPhone?",
+            "answer": "Yes, it works in modern mobile browsers."
       }
-    ]
+]
   },
 
   // ================= AUDIO TOOLS =================
@@ -741,15 +784,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'mp4-to-mp3',
     category: 'audio',
     route: '/tools/mp4-to-mp3',
-    shortDescription: 'Convert MP4 videos into high-quality MP3 audio files.',
-    description: 'Convert MP4 video clips, lectures, podcasts, and recordings into standalone MP3 audio files with custom bitrate selection up to 320 kbps.',
+    shortDescription: "Convert MP4 videos into MP3 audio in your browser.",
+    description: "Convert MP4 video files into standard MP3 audio directly in your browser without uploading your video.",
     icon: 'Music',
     supportedFormats: ['video/mp4', 'video/x-m4v'],
     maxFileSizeMB: 150,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'MP4 to MP3 Converter Online - High Bitrate 320kbps | QuickVero',
-    seoDescription: 'Convert MP4 videos to MP3 audio online for free with QuickVero. Choose 128k, 192k, or 320k bitrates with crystal clear sound quality.',
+    seoTitle: "MP4 to MP3 Converter Online — Extract Audio Free | QuickVero",
+    seoDescription: "Convert MP4 videos into lightweight MP3 audio files directly in your browser. Ideal for lectures, podcasts, and voice clips.",
     keywords: ['mp4 to mp3', 'convert mp4 to mp3', 'video to audio converter', 'mp3 extractor'],
     features: ['Bitrate selection (128kbps, 192kbps, 256kbps, 320kbps)', 'ID3 tag preservation', 'Fast audio transcode'],
     howToSteps: [
@@ -759,8 +802,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 4, title: 'Download MP3', description: 'Save your audio file to your music library.' }
     ],
     faqs: [
-      { question: 'What bitrate should I choose?', answer: 'For music and songs, 320 kbps provides the highest fidelity. For speech and audiobooks, 128 kbps is sufficient and produces smaller files.' }
-    ]
+      {
+            "question": "Is my MP4 video uploaded to a server?",
+            "answer": "No. Your file is processed in your browser using Web Audio APIs."
+      },
+      {
+            "question": "Does converting MP4 to MP3 affect my original video?",
+            "answer": "No. Your original MP4 stays untouched on your device."
+      },
+      {
+            "question": "How much smaller is the MP3 compared to the MP4?",
+            "answer": "Audio-only MP3 files are typically 85% to 95% smaller than the original video."
+      },
+      {
+            "question": "What if my MP4 has no sound?",
+            "answer": "Check that the video plays with audio first; muted videos have no audio track to extract."
+      }
+]
   },
   {
     id: 'audio-converter',
@@ -874,15 +932,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'pdf-editor',
     category: 'pdf',
     route: '/tools/pdf-editor',
-    shortDescription: 'Edit text, replace words, add text, and modify any PDF in matching font.',
-    description: 'Edit any PDF document directly in your browser. Click on any line or word to change its text in the original matching font, add new text boxes, erase sections with whiteout, and export a clean PDF without uploading to external servers.',
+    shortDescription: "Edit text and annotate PDFs in your browser.",
+    description: "Edit existing text, add notes, and update PDF files directly in your browser without watermarks.",
     icon: 'Edit3',
     supportedFormats: ['application/pdf'],
     maxFileSizeMB: 80,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'PDF Editor Online - Edit PDF Text, Words & Font Free | QuickVero',
-    seoDescription: 'Free online PDF Editor by QuickVero. Click any line or word to edit text in its matching font, add new text, erase mistakes, and download your edited.',
+    seoTitle: "PDF Editor Online — Edit Text & Annotate PDFs Free | QuickVero",
+    seoDescription: "Edit existing text, add new text, and update PDF documents directly in your browser with no watermarks.",
     keywords: ['pdf editor', 'edit pdf text', 'change words in pdf', 'edit pdf online free', 'modify pdf text', 'pdf font editor', 'online pdf editor'],
     features: [
       'Click-to-edit any line or word in matching original font',
@@ -900,18 +958,22 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'Will the edited text match the original PDF font?',
-        answer: 'Yes! QuickVero inspects the underlying typography and automatically applies the matching font family (Serif, Sans-serif, Monospace), font size, and bold/italic weight so your changes blend in naturally.'
+            "question": "Can I edit existing text inside a PDF?",
+            "answer": "Yes. Click any detected text line to edit it while matching its font size and color."
       },
       {
-        question: 'Can I add new text boxes anywhere on the page?',
-        answer: 'Yes, select the "Add Text" tool from the top bar and click anywhere on the page to insert new text with customizable font size and colors.'
+            "question": "Are my PDFs uploaded to a server?",
+            "answer": "No. Your file is processed in your browser, so your documents stay on your device."
       },
       {
-        question: 'Is my confidential document secure?',
-        answer: 'Absolutely. All PDF rendering, editing, and saving happens inside your browser. No files are ever sent to any remote server.'
+            "question": "Does it add a watermark?",
+            "answer": "No. Exported PDFs have zero watermarks."
+      },
+      {
+            "question": "Can I edit scanned image PDFs?",
+            "answer": "Scanned photos have no selectable text layer, though you can still place new text boxes on top."
       }
-    ]
+]
   },
   {
     id: 'pdf-compressor',
@@ -919,15 +981,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'pdf-compressor',
     category: 'pdf',
     route: '/tools/pdf-compressor',
-    shortDescription: 'Reduce PDF file size while keeping text and graphics readable.',
-    description: 'Compress heavy PDF documents, contracts, scan reports, and eBooks to easily attach them to emails and government portal submissions.',
+    shortDescription: "Compress PDFs to a target KB/MB size in your browser.",
+    description: "Reduce PDF file size in your browser using compression presets or a custom target KB/MB slider.",
     icon: 'FileCheck',
     supportedFormats: ['application/pdf'],
     maxFileSizeMB: 100,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'PDF Compressor Online - Reduce PDF File Size | QuickVero',
-    seoDescription: 'Compress PDF files online for free with QuickVero. Reduce PDF file size for email attachments and online forms without losing readability.',
+    seoTitle: "PDF Compressor Online — Shrink PDF Size with Target KB Slider | QuickVero",
+    seoDescription: "Compress PDF files in your browser using presets or the Custom Target Size Slider. Keep marksheets and documents readable.",
     keywords: ['pdf compressor', 'compress pdf', 'reduce pdf size', 'shrink pdf', 'pdf optimizer'],
     features: [
       'Preset compression levels (Extreme, Recommended, High Quality)',
@@ -942,9 +1004,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 4, title: 'Download Document', description: 'Download your compact, email-ready PDF.' }
     ],
     faqs: [
-      { question: 'Will text inside the PDF stay clear and searchable?', answer: 'Yes! Vector text and fonts are preserved intact; the compression focuses on downsampling embedded images and unneeded structural objects.' },
-      { question: 'Can I compress password-protected PDFs?', answer: 'You must first remove the password before uploading for compression.' }
-    ]
+      {
+            "question": "Can I choose an exact target KB size for my PDF?",
+            "answer": "Yes. Use the Custom Target Size Slider to aim for your portal limit, such as 100KB, 200KB, or 500KB."
+      },
+      {
+            "question": "Are my PDFs uploaded to a server?",
+            "answer": "No. Your file is processed in your browser, so your documents stay on your device."
+      },
+      {
+            "question": "Why did my compressed PDF look slightly blurry?",
+            "answer": "Very low target sizes (like 50KB for a 5-page scan) reduce image resolution. Remove extra pages first or set a higher target KB."
+      },
+      {
+            "question": "Does it work on password-protected PDFs?",
+            "answer": "No. Unlock password-protected PDFs first before compressing."
+      }
+]
   },
   {
     id: 'compress-pdf-to-100kb',
@@ -1046,15 +1122,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'jpg-to-pdf',
     category: 'pdf',
     route: '/tools/jpg-to-pdf',
-    shortDescription: 'Convert photos and scans into a clean PDF document.',
-    description: 'Combine single or multiple JPG and PNG images into a clean, multi-page PDF document. 100% processed in your browser using jsPDF.',
+    shortDescription: "Convert JPG and PNG photos into a clean PDF.",
+    description: "Convert one or multiple JPG/PNG photos into a single PDF document directly in your browser.",
     icon: 'FileSpreadsheet',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 50,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'JPG to PDF Converter Online - Fast & In - Browser | QuickVero',
-    seoDescription: 'Convert single or multiple JPG/PNG images to a multi-page PDF document online with QuickVero. privacy-focused in-browser conversion with local browser.',
+    seoTitle: "JPG to PDF Converter Online — Photos to PDF Free | QuickVero",
+    seoDescription: "Convert JPG and PNG photos into a clean A4 PDF directly in your browser. Ideal for marksheets, IDs, and form uploads.",
     keywords: ['jpg to pdf', 'convert jpg to pdf', 'images to pdf', 'multiple images to pdf', 'photo to pdf', 'picture to pdf'],
     features: [
       'Generates standard ISO-compliant PDF',
@@ -1071,8 +1147,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 4, title: 'Download PDF', description: 'Save your PDF document immediately.' }
     ],
     faqs: [
-      { question: 'Is my document private?', answer: 'Yes! The PDF is assembled 100% locally in your web browser via JavaScript. Not a single pixel is uploaded to any server.' }
-    ]
+      {
+            "question": "Can I combine front and back ID photos into one PDF?",
+            "answer": "Yes. Select both images and they will become Page 1 and Page 2 of a single PDF."
+      },
+      {
+            "question": "Are my photos uploaded to a server?",
+            "answer": "No. Your file is processed in your browser, so your documents stay on your device."
+      },
+      {
+            "question": "Why is my converted PDF several megabytes?",
+            "answer": "Phone camera photos are large. Run the generated PDF through PDF Compressor to meet 200KB–300KB portal limits."
+      },
+      {
+            "question": "Which image formats are supported?",
+            "answer": "JPG, JPEG, and PNG images."
+      }
+]
   },
   {
     id: 'pdf-to-jpg',
@@ -1080,15 +1171,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'pdf-to-jpg',
     category: 'pdf',
     route: '/tools/pdf-to-jpg',
-    shortDescription: 'Extract PDF pages as high-resolution JPG images.',
-    description: 'Convert each page of a PDF document into crisp JPG image files. Perfect for embedding slides into presentations or posting documents online.',
+    shortDescription: "Convert PDF pages into JPG images in your browser.",
+    description: "Convert every page of a PDF document into JPG images directly in your browser.",
     icon: 'FileImage',
     supportedFormats: ['application/pdf'],
     maxFileSizeMB: 80,
     engine: 'browser',
     isPopular: false,
-    seoTitle: 'PDF to JPG Converter Online - Extract PDF Pages | QuickVero',
-    seoDescription: 'Convert PDF pages into high-resolution JPG images online with QuickVero. Clean, fast, and high DPI extraction.',
+    seoTitle: "PDF to JPG Converter Online — Save PDF Pages as Images | QuickVero",
+    seoDescription: "Convert PDF pages into JPG or PNG images directly in your browser. Fast, free, and no server uploads.",
     keywords: ['pdf to jpg', 'convert pdf to image', 'extract pdf pages', 'pdf to picture'],
     features: ['High DPI rasterization (150 DPI / 300 DPI)', 'Export individual pages or ZIP bundle', 'Sharp font rendering'],
     howToSteps: [
@@ -1097,8 +1188,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download JPGs', description: 'Download pages as individual images or a ZIP archive.' }
     ],
     faqs: [
-      { question: 'What resolution are the extracted JPGs?', answer: 'Standard is 150 DPI (great for web and screens) and High is 300 DPI (suitable for printing).' }
-    ]
+      {
+            "question": "Can I convert a multi-page PDF into separate JPGs?",
+            "answer": "Yes. Each page is rendered as its own JPG image that you can download individually or together."
+      },
+      {
+            "question": "Are my PDFs uploaded to a server?",
+            "answer": "No. Your file is processed in your browser using pdf.js and HTML5 Canvas."
+      },
+      {
+            "question": "Why would I convert a PDF to JPG?",
+            "answer": "Some portals, WhatsApp shares, or slide decks only accept JPG/PNG images rather than PDF files."
+      },
+      {
+            "question": "Does it work on password-protected PDFs?",
+            "answer": "No. Unlock password-locked PDFs first before converting."
+      }
+]
   },
   {
     id: 'merge-pdf',
@@ -1106,15 +1212,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'merge-pdf',
     category: 'pdf',
     route: '/tools/merge-pdf',
-    shortDescription: 'Combine multiple PDF documents into a single unified file.',
-    description: 'Merge separate PDF reports, invoices, chapters, or receipts into one single well-ordered PDF document.',
+    shortDescription: "Combine multiple PDFs into one file in your browser.",
+    description: "Combine multiple PDF documents into a single ordered PDF file directly in your browser.",
     icon: 'Layers',
     supportedFormats: ['application/pdf'],
     maxFileSizeMB: 100,
     engine: 'browser',
     isPopular: false,
-    seoTitle: 'Merge PDF Online - Combine Multiple PDFs into One | QuickVero',
-    seoDescription: 'Combine multiple PDF files into one document online for free with QuickVero. Easy drag-and-drop reordering.',
+    seoTitle: "Merge PDF Online — Combine Multiple PDF Files Free | QuickVero",
+    seoDescription: "Combine multiple PDF files into one ordered PDF directly in your browser. Fast, free, and no server uploads.",
     keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger'],
     features: ['Drag-and-drop file reordering', 'Combines multiple PDFs in your chosen order', 'Fast document stitching'],
     howToSteps: [
@@ -1123,8 +1229,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download Combined PDF', description: 'Save your merged document.' }
     ],
     faqs: [
-      { question: 'Is there a limit on how many PDFs I can merge?', answer: 'You can merge up to 20 PDF files simultaneously.' }
-    ]
+      {
+            "question": "Can I reorder PDFs before merging?",
+            "answer": "Yes. Arrange your uploaded PDFs in the exact order you want before clicking Merge."
+      },
+      {
+            "question": "Are my PDFs uploaded to any server?",
+            "answer": "No. Your file is processed in your browser using pdf-lib, so your documents stay on your device."
+      },
+      {
+            "question": "Can I merge password-protected PDFs?",
+            "answer": "No. Unlock any password-locked PDF first before merging."
+      },
+      {
+            "question": "Will the merged PDF be larger than the portal limit?",
+            "answer": "If you combine several large scans, run the merged file through PDF Compressor afterward."
+      }
+]
   },
   {
     id: 'split-pdf',
@@ -1132,15 +1253,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'split-pdf',
     category: 'pdf',
     route: '/tools/split-pdf',
-    shortDescription: 'Extract specific pages or page ranges from a PDF.',
-    description: 'Split a large PDF document into separate single-page files or extract a custom range of pages (e.g. pages 3–7) into a new document.',
+    shortDescription: "Extract pages or split a PDF in your browser.",
+    description: "Extract specific pages or split a multi-page PDF into separate files directly in your browser.",
     icon: 'Scissors',
     supportedFormats: ['application/pdf'],
     maxFileSizeMB: 100,
     engine: 'browser',
     isPopular: false,
-    seoTitle: 'Split PDF Online - Extract Pages from PDF | QuickVero',
-    seoDescription: 'Split PDF files and extract individual pages or custom page ranges online with QuickVero.',
+    seoTitle: "Split PDF Online — Extract Pages from PDF Free | QuickVero",
+    seoDescription: "Extract specific pages or page ranges from a PDF directly in your browser. Free and processed locally on your device.",
     keywords: ['split pdf', 'extract pdf pages', 'separate pdf', 'cut pdf'],
     features: ['Custom page range extraction (e.g., 1-5, 8, 11-14)', 'Split every single page into separate files', 'Visual thumbnail page selector'],
     howToSteps: [
@@ -1149,8 +1270,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download Split PDF', description: 'Save your new targeted PDF file.' }
     ],
     faqs: [
-      { question: 'Can I extract non-consecutive pages?', answer: 'Yes, you can enter comma-separated ranges like "1-3, 5, 8-10".' }
-    ]
+      {
+            "question": "Can I extract just Page 1 and Page 3 from a 10-page PDF?",
+            "answer": "Yes. Select the exact page numbers or ranges you want to extract."
+      },
+      {
+            "question": "Are my PDFs uploaded to a server?",
+            "answer": "No. Your file is processed in your browser, so your documents stay on your device."
+      },
+      {
+            "question": "Does splitting reduce file size?",
+            "answer": "Yes. Extracting only the 2 pages you need from a 20-page PDF removes the unused pages and shrinks the file."
+      },
+      {
+            "question": "Can I split a password-locked PDF?",
+            "answer": "No. Unlock it first before splitting."
+      }
+]
   },
 
   {
@@ -1400,15 +1536,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'rotate-pdf',
     category: 'pdf',
     route: '/tools/rotate-pdf',
-    shortDescription: 'Rotate PDF pages by 90, 180, or 270 degrees clockwise.',
-    description: 'Rotate PDF pages permanently online for free. Fix upside-down scans, adjust orientation between portrait and landscape, and download a properly oriented PDF instantly in your browser.',
+    shortDescription: "Rotate sideways or upside-down PDF pages.",
+    description: "Rotate individual or all PDF pages 90, 180, or 270 degrees directly in your browser.",
     icon: 'RotateCw',
     supportedFormats: ['application/pdf', '.pdf'],
     maxFileSizeMB: 100,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Rotate PDF Online Free - Turn PDF Pages 90, 180, 270 Degrees | QuickVero',
-    seoDescription: 'Rotate PDF pages online for free with QuickVero. Permanently rotate PDF 90 degrees clockwise, counterclockwise, or 180 degrees flip. privacy-focused.',
+    seoTitle: "Rotate PDF Online — Fix Sideways or Upside-Down PDFs | QuickVero",
+    seoDescription: "Rotate PDF pages 90, 180, or 270 degrees permanently in your browser. Fix sideways scanned documents in seconds.",
     keywords: ['rotate pdf', 'turn pdf pages', 'rotate pdf 90 degrees', 'fix upside down pdf', 'rotate pdf permanently online'],
     features: [
       'Rotate 90° clockwise, 180° flip, or 270° counterclockwise',
@@ -1423,9 +1559,23 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Rotate & Download', description: 'Click Rotate PDF and instantly download your corrected document.' }
     ],
     faqs: [
-      { question: 'Will rotating my PDF reduce text or photo quality?', answer: 'No! The rotation modifies page viewport orientation metadata without re-encoding or rasterizing your content. Everything remains crystal clear.' },
-      { question: 'Is my document uploaded to any server?', answer: 'No, all rotation takes place 100% locally in your web browser.' }
-    ]
+      {
+            "question": "Can I rotate only one page instead of the whole PDF?",
+            "answer": "Yes, you can rotate individual pages or all pages together."
+      },
+      {
+            "question": "Are my PDFs uploaded to a server?",
+            "answer": "No. Your file is processed in your browser using pdf-lib."
+      },
+      {
+            "question": "Is the rotation permanent when I download?",
+            "answer": "Yes. The saved PDF opens upright in every viewer and portal."
+      },
+      {
+            "question": "Does rotating reduce text quality?",
+            "answer": "No, page rotation updates the page orientation metadata without re-compressing text."
+      }
+]
   },
 
   {
@@ -1774,15 +1924,15 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'qr-menu-maker',
     category: 'file',
     route: '/tools/qr-menu-maker',
-    shortDescription: 'Create a free digital QR code food menu and printable table standee cards for restaurants and cafes.',
-    description: 'Free Digital QR Menu Maker & Standee Generator for restaurants, cafes, food trucks, and hotels. Add dishes with categories, prices, and veg/non-veg tags, generate an instant high-resolution QR code, and download ready-to-print acrylic table standees with zero login required.',
+    shortDescription: "Create a digital QR code menu for restaurants.",
+    description: "Build a digital restaurant menu with an instant scannable QR code and printable standee in your browser.",
     icon: 'QrCode',
     supportedFormats: ['*/*'],
     maxFileSizeMB: 20,
     engine: 'browser',
     isPopular: true,
-    seoTitle: 'Free Digital QR Menu Maker & Table Standee Generator | QuickVero',
-    seoDescription: 'Create a contactless digital QR code food menu and printable table standees for your restaurant, cafe, or hotel in 60 seconds. 100% free with QuickVero.',
+    seoTitle: "QR Menu Maker Online — Free Restaurant Digital Menu | QuickVero",
+    seoDescription: "Create a free digital QR code menu and printable table standee for your restaurant or cafe directly in your browser.",
     keywords: [
       'qr menu maker',
       'restaurant qr code menu',
@@ -1809,22 +1959,22 @@ export const TOOLS: ToolDefinition[] = [
     ],
     faqs: [
       {
-        question: 'Do customers need to install an app to view the menu?',
-        answer: 'No! Customers simply open their regular phone camera or Google Lens, point it at the QR code on the table, and the digital menu opens instantly in their browser.'
+            "question": "Is the QR menu free with no monthly fees?",
+            "answer": "Yes. QuickVero encodes your menu directly into the QR link with no subscription."
       },
       {
-        question: 'Is this digital QR menu maker completely free?',
-        answer: 'Yes! QuickVero Digital QR Menu Maker is 100% free with no monthly subscription fees, hidden charges, or account login requirements.'
+            "question": "Can customers scan it with any phone camera?",
+            "answer": "Yes, both iPhone and Android cameras open the menu link directly."
       },
       {
-        question: 'Can I print the table standee card on normal paper or acrylic stands?',
-        answer: 'Yes! You can download the ready-to-print A5 / 4x6" PDF or high-resolution PNG image and insert it directly into standard acrylic table tents or counter displays.'
+            "question": "Can I print a table standee?",
+            "answer": "Yes, you can download a printable QR card for tables and counters."
       },
       {
-        question: 'How do customers filter vegetarian or non-vegetarian dishes?',
-        answer: 'The customer mobile menu includes an instant "Veg Only" toggle and category tabs (Starters, Main Course, Beverages, etc.) with real-time search.'
+            "question": "How do I update prices later?",
+            "answer": "Edit your items, generate the updated QR code, and reprint."
       }
-    ]
+]
   }
 ];
 
