@@ -110,6 +110,17 @@ function replaceMeta(
 console.log('Starting QuickVero Static Pre-rendering (SSG)...');
 
 // 1. Generate Individual Tool Pages
+const OVERLAPPING_TOOL_IDS = new Set([
+  'compress-image-to-50kb',
+  'compress-image-to-100kb',
+  'compress-pdf-to-100kb',
+  'compress-pdf-to-200kb',
+  'compress-pdf-to-500kb',
+  'mp4-to-mp3',
+  'wav-to-mp3',
+  'mp3-to-wav',
+]);
+
 for (const tool of TOOLS) {
   const category = CATEGORIES.find(c => c.id === tool.category) || CATEGORIES[0];
   const canonicalUrl = `https://www.quickvero.in${tool.route}`;
@@ -217,7 +228,7 @@ for (const tool of TOOLS) {
       <!-- Interactive Tool Container (Protected from Auto-Ads via google-anno-skip) -->
       <section class="google-anno-skip" style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 20px; padding: 40px 20px; text-align: center; margin-bottom: 40px;">
         <h2 style="font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 8px;">Upload Your File to Begin</h2>
-        <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">Fast, private, and secure. Your files never leave your device.</p>
+        <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">${['word-to-pdf', 'excel-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'protect-pdf', 'unlock-pdf'].includes(tool.id) ? 'Uses an external conversion API when needed for complex formatting or encryption.' : 'Processed locally in your browser — your files stay on your device.'}</p>
         <div style="display: inline-block; background: #2563eb; color: white; font-weight: 700; padding: 12px 28px; border-radius: 12px; font-size: 15px;">
           Select File to Start
         </div>
@@ -340,7 +351,7 @@ for (const tool of TOOLS) {
       <section style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #e2e8f0;">
         <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 16px;">Explore More ${escapeHtml(category.name)}</h2>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          ${TOOLS.filter(t => t.category === tool.category && t.id !== tool.id).map(relTool => `
+          ${TOOLS.filter(t => t.category === tool.category && t.id !== tool.id && !OVERLAPPING_TOOL_IDS.has(t.id)).slice(0, 5).map(relTool => `
             <a href="${relTool.route}" style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none;">
               ${escapeHtml(relTool.name)} &rarr;
             </a>
@@ -359,16 +370,6 @@ for (const tool of TOOLS) {
     rootContent,
   });
 
-  const OVERLAPPING_TOOL_IDS = new Set([
-    'compress-image-to-50kb',
-    'compress-image-to-100kb',
-    'compress-pdf-to-100kb',
-    'compress-pdf-to-200kb',
-    'compress-pdf-to-500kb',
-    'mp4-to-mp3',
-    'wav-to-mp3',
-    'mp3-to-wav',
-  ]);
   if (OVERLAPPING_TOOL_IDS.has(tool.id)) {
     pageHtml = pageHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
   }
@@ -1033,7 +1034,7 @@ for (const p of corePages) {
 }
 
 // 5. Generate Rich Pre-rendered Homepage (/index.html)
-const popularToolList = TOOLS.filter(t => t.popular || ['image-compressor', 'pdf-compressor', 'compress-image-to-20kb', 'compress-image-to-50kb', 'merge-pdf', 'jpg-to-pdf', 'mp4-to-mp3', 'qr-menu-maker'].includes(t.id));
+const popularToolList = TOOLS.filter(t => ['image-compressor', 'pdf-compressor', 'compress-image-to-20kb', 'pdf-editor', 'merge-pdf', 'jpg-to-pdf', 'audio-extractor', 'qr-menu-maker'].includes(t.id));
 
 const homepageContent = `
   <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 32px 16px; color: #1e293b; line-height: 1.6;">
@@ -1048,7 +1049,7 @@ const homepageContent = `
       </h1>
       <p style="font-size: 18px; color: #475569; max-width: 780px; margin: 0 auto 28px auto; line-height: 1.6;">
         Extract audio from video, compress PDF files, reduce image sizes to exact KB limits, and format exam photos directly in your web browser. 
-        100% client-side execution &mdash; your files never touch any external server.
+        Browser-first execution &mdash; most image, audio, video, and PDF tools run locally on your device without uploading files.
       </p>
       <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
         <a href="/tools" style="background: #2563eb; color: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
@@ -1204,7 +1205,7 @@ const homepageContent = `
             Are my files or images uploaded to any remote server?
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.6; margin: 0;">
-            No. QuickVero is designed as a browser-first utility suite. All image compression, PDF manipulation, audio extraction, and format conversions happen locally inside your browser using HTML5 Canvas, WebAssembly, and local JavaScript workers. Your files never leave your device.
+            Most QuickVero tools (image compression, PDF merge/split/edit, audio extraction, and video resizing) run locally inside your browser so your files stay on your device. A few complex Office and password-encryption tools use an external conversion API when local browser engines cannot preserve layout or encryption.
           </p>
         </div>
 

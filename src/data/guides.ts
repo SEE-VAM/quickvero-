@@ -936,7 +936,7 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'Why smartphone photos and scanned PDFs trigger "File size exceeded" errors on Indian exam and job portals, and how to fix them in under a minute.',
     tableOfContents: [],
     lead: 'You fill out an entire college admission, scholarship, or government job form, click Upload on your marksheet or passport photo, and get hit with "File size exceeded" or "Invalid dimensions". Here is why that happens and how to fix it in under a minute.',
     sections: [
@@ -944,24 +944,63 @@ export const GUIDES: GuideArticle[] = [
         id: 'sec-1',
         title: '1. Why Phone Cameras Exceed Portal Limits by 20x',
         paragraphs: [
-          'A modern smartphone camera captures 12MP to 50MP photos that weigh 3MB to 8MB each. Meanwhile, most Indian exam and job portals still enforce limits written for 2012-era web servers—typically 20KB to 50KB for photos, 10KB to 20KB for signatures, and 100KB to 300KB for PDFs.',
-          'Even if you crop a 5MB photo, its pixel dimensions (e.g., 3000x4000) remain huge, keeping the file well above 500KB.'
-        ]
+          'A modern smartphone camera captures 12MP to 50MP photos that weigh 3MB to 8MB each. Meanwhile, most Indian exam, scholarship, and job portals still enforce strict upload limits designed for fast server storage—typically 20KB to 50KB for passport photos, 10KB to 20KB for signatures, and 100KB to 300KB for supporting PDFs.',
+          'Even if you crop a 5MB photo tightly around your face, its pixel dimensions (for example, 2400x3000 pixels) remain massive. A JPEG at that resolution will still weigh 600KB to 1.5MB, which is 30 times larger than a 20KB portal limit.',
+          'To pass the upload check without turning your face into a blurry block, you must reduce both the pixel dimensions (such as 200x230 pixels or 3.5cm x 4.5cm at 100 DPI) and the JPEG quality factor.'
+        ],
+        table: {
+          title: 'Typical Portal Limits vs Smartphone Defaults',
+          headers: ['Document Type', 'Smartphone Default', 'Typical Portal Limit', 'Recommended Tool'],
+          rows: [
+            ['Passport Photo (JPG)', '3MB – 6MB (3000x4000px)', '20KB – 50KB', 'Compress Image to 20KB'],
+            ['Signature Scan (JPG)', '1.5MB – 3MB', '10KB – 20KB', 'Compress Signature to 10KB'],
+            ['10th / 12th Marksheet (PDF)', '2MB – 8MB', '100KB – 300KB', 'PDF Compressor'],
+            ['Multi-page Certificate Set', '5MB – 15MB', '200KB – 500KB', 'Remove PDF Pages + Compress']
+          ]
+        }
       },
       {
         id: 'sec-2',
         title: '2. Why Scanner Apps Create Giant PDFs',
         paragraphs: [
-          'Mobile scanner apps save each page as an uncompressed or high-DPI color image inside a PDF wrapper. A simple 3-page marksheet scanned on a phone easily reaches 4MB to 10MB, which immediately triggers a portal timeout or rejection.'
+          'Mobile scanner apps save each page as an uncompressed or high-DPI color image inside a PDF wrapper. A simple 3-page marksheet scanned on a phone easily reaches 4MB to 10MB, which immediately triggers a portal timeout or "File size exceeded" error.',
+          'Another hidden culprit is scanning in full 24-bit color when the portal only needs legible black-and-white or grayscale text. Color noise from warm room lighting adds megabytes of unnecessary data to every page.'
+        ],
+        subsections: [
+          {
+            title: 'Real-World Example: Shrinking a 4.2MB Marksheet PDF to 180KB',
+            paragraphs: [
+              'Suppose you scanned your 2-page degree certificate on your phone and got a 4.2MB PDF, while the university portal caps uploads at 200KB.',
+              'First, open Remove PDF Pages if your scan accidentally included a blank back page. Next, open QuickVero PDF Compressor, drag the Custom Target Size Slider to 180KB (leaving a 20KB safety margin), and download the compressed file. The text remains crisp because the target size is matched to the portal ceiling.'
+            ]
+          }
         ]
       },
       {
         id: 'sec-3',
-        title: '3. Quick Fix Checklist',
+        title: '3. Common Mistakes & How to Fix Them',
         paragraphs: [
-          'Resize pixel dimensions first before lowering quality—a 200x230px photo compresses cleanly to 20KB without looking blocky.',
-          'For PDFs, use QuickVero PDF Compressor with the Custom Target Size Slider to dial in your exact portal limit (e.g., 100KB or 200KB).'
-        ]
+          'Many applicants lose hours because of small technical mismatches that look like size errors on screen.'
+        ],
+        subsections: [
+          {
+            title: 'Mistakes That Trigger Upload Rejections',
+            paragraphs: [
+              'Avoid these four frequent traps when preparing your files:'
+            ],
+            list: [
+              'Uploading a 19.9KB file for a 20KB limit: Some portals calculate 1KB as 1000 bytes instead of 1024 bytes. Always aim for 10-15% below the maximum (e.g., 17KB for a 20KB limit).',
+              'Renaming .png to .jpg manually: Changing the file extension in Windows or Android does not change the internal file header. Portals inspect the actual MIME/header bytes and reject fake JPEGs. Use Image Converter to convert properly.',
+              'Ignoring pixel dimension rules: A 20KB image that is 1200x1200 pixels will still be rejected if the portal requires 200x230 pixels. Resize dimensions first using Image Resizer.',
+              'Uploading password-protected PDFs: Bank statements or e-Aadhar PDFs with a password lock cannot be parsed by portal validators, often throwing a generic upload error. Unlock them first.'
+            ]
+          }
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Pro Tip: Always Verify Official Notifications',
+          text: 'Exam boards and universities update their KB and pixel rules every cycle. Always check the latest official PDF notification before final submission.'
+        }
       }
     ],
     faqs: [
@@ -972,6 +1011,10 @@ export const GUIDES: GuideArticle[] = [
       {
         question: 'Does renaming a PNG file to .jpg fix format errors?',
         answer: 'No. Portals read the internal file header. Always convert properly using a real JPG converter.'
+      },
+      {
+        question: 'Why does my compressed PDF still look blurry on the portal preview?',
+        answer: 'If you compressed a 5MB scan down to 50KB when the portal allows 200KB, you threw away too much resolution. Re-compress from your original file with a target closer to 180KB.'
       }
     ],
     relatedToolRoutes: [
@@ -989,22 +1032,67 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'A clear decision guide on when to combine certificates into a single PDF versus splitting or removing pages for job and college portals.',
     tableOfContents: [],
     lead: 'Different portals ask for documents in different ways. Some want your 10th, 12th, and degree certificates in a single file, while others have separate upload boxes for each page.',
     sections: [
       {
         id: 'sec-4',
-        title: 'When to Use Merge PDF',
+        title: '1. When to Use Merge PDF',
         paragraphs: [
-          'Use Merge PDF when an application has a single "Upload Supporting Documents" or "Resume + Cover Letter" field. Combining 4-5 scanned JPGs or PDFs into one clean document keeps your submission organized and prevents reviewers from missing pages.'
+          'Use Merge PDF when an application portal provides a single "Upload Supporting Documents", "Academic Certificates", or "Resume + Cover Letter" field. Combining 4 or 5 separate certificates into one ordered PDF keeps your submission clean and ensures reviewers never miss a page.',
+          'Merging is also ideal when you scanned the front and back of an ID card (such as an Aadhar card or voter ID) as two separate PDFs. Most verification officers expect both sides in a single 2-page file.'
+        ],
+        subsections: [
+          {
+            title: 'Common Merge Scenarios',
+            paragraphs: [
+              'Here are the most frequent situations where combining files is the right move:'
+            ],
+            list: [
+              'Job Applications: Combining your 1-page resume, cover letter, and portfolio summary into one PDF.',
+              'Scholarship Portals: Merging 10th marksheet, 12th marksheet, and income certificate into a single "Document Bundle".',
+              'Bank & KYC Uploads: Putting front and back scans of PAN/Aadhar into one 2-page PDF.'
+            ]
+          }
         ]
       },
       {
         id: 'sec-5',
-        title: 'When to Use Split or Remove PDF Pages',
+        title: '2. When to Use Split PDF or Remove PDF Pages',
         paragraphs: [
-          'Use Split PDF or Remove PDF Pages when you have a 10-page bank statement or combined booklet, and the portal only asks for Page 1 (Front) or Page 3. Removing unnecessary pages also cuts the PDF file size dramatically.'
+          'Use Split PDF or Remove PDF Pages when you have a multi-page booklet, bank statement, or combined marksheet PDF, and the portal only asks for one specific page—for example, "Upload Page 1 (Front)" or "Upload Latest Semester Marksheet Only".',
+          'Removing unnecessary pages is also the fastest way to cut PDF file size without hurting text sharpness. If a 10-page bank statement is 3MB and you only need the last 2 pages, deleting the first 8 pages immediately drops the size by ~80% with zero quality loss.'
+        ],
+        table: {
+          title: 'Quick Decision Matrix: Merge vs Split vs Remove Pages',
+          headers: ['Your Situation', 'Best Tool', 'Why'],
+          rows: [
+            ['3 separate certificate PDFs, 1 upload box', 'Merge PDF', 'Combines them in your chosen order'],
+            ['10-page PDF, need only pages 2 and 5', 'Remove PDF Pages', 'Deletes unwanted pages, keeps file small'],
+            ['15-page booklet, need 3 separate files', 'Split PDF', 'Extracts ranges into individual PDFs'],
+            ['Sideways scanned page inside a PDF', 'Rotate PDF', 'Fixes orientation before final upload']
+          ]
+        }
+      },
+      {
+        id: 'sec-5b',
+        title: '3. Common Mistakes & Fixes',
+        paragraphs: [
+          'Before clicking Merge or Split, check these three details to avoid re-doing your work:'
+        ],
+        subsections: [
+          {
+            title: 'Avoid These Document Ordering & Size Errors',
+            paragraphs: [
+              'A little preparation saves a lot of time:'
+            ],
+            list: [
+              'Wrong page order: Always arrange files in chronological or portal-requested order (e.g., 10th -> 12th -> Degree) before merging.',
+              'Merged file exceeds KB limit: Combining 5 scanned PDFs can push the total over 1MB. Run the merged file through PDF Compressor afterward.',
+              'Password-locked source PDFs: Unlock any password-protected bank statement before merging or splitting.'
+            ]
+          }
         ]
       }
     ],
@@ -1012,6 +1100,10 @@ export const GUIDES: GuideArticle[] = [
       {
         question: 'Can I reorder pages before merging?',
         answer: 'Yes, QuickVero Merge PDF lets you arrange your files in the exact order before combining.'
+      },
+      {
+        question: 'Does removing pages from a PDF reduce its file size?',
+        answer: 'Yes. Deleting unused pages removes their embedded images and fonts, which directly reduces the final KB/MB size.'
       }
     ],
     relatedToolRoutes: [
@@ -1030,29 +1122,68 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'Extract speech, lectures, or background music from MP4 and WebM videos into lightweight MP3 files without installing desktop software.',
     tableOfContents: [],
     lead: 'Whether you recorded a classroom lecture on video or saved a clip whose voiceover you want to listen to offline, extracting the audio track saves up to 90% of storage space.',
     sections: [
       {
         id: 'sec-6',
-        title: 'How Browser Audio Extraction Works',
+        title: '1. Why Extract Audio from Video?',
         paragraphs: [
-          'QuickVero decodes the video audio stream directly inside your browser using Web Audio APIs and encodes it into a standard MP3 file—no server upload required.'
-        ]
+          'Video files carry both high-resolution visual frames and an audio track. If you recorded a 45-minute classroom lecture, an interview, or a voiceover clip, the video frames account for 85% to 95% of the file size.',
+          'Extracting the audio track into an MP3 file lets you listen offline, share notes easily on WhatsApp or Telegram, or import clean speech into a podcast or editing timeline—all while shrinking a 200MB video down to a 15MB–30MB audio file.'
+        ],
+        table: {
+          title: 'Typical Size Savings: Video vs Extracted MP3',
+          headers: ['Original Video', 'Duration', 'Extracted MP3 (128kbps)', 'Space Saved'],
+          rows: [
+            ['1080p Lecture Recording (MP4)', '30 mins', '~28 MB', '~92%'],
+            ['720p Screen Tutorial (WebM)', '10 mins', '~9.5 MB', '~88%'],
+            ['4K Phone Clip (MOV/MP4)', '2 mins', '~1.9 MB', '~97%']
+          ]
+        }
       },
       {
         id: 'sec-7',
-        title: 'Steps to Extract Audio',
+        title: '2. Step-by-Step: Extract MP3 in Your Browser',
         paragraphs: [
-          'Open Sound & Audio Extractor, select your MP4 or WebM video, choose MP3 format, and click Extract. If the resulting MP3 is still too large for WhatsApp (16MB limit), run it through Audio Compressor.'
-        ]
+          'QuickVero decodes the video audio stream directly inside your browser using Web Audio APIs and encodes it into a standard MP3 file—no server upload required.'
+        ],
+        subsections: [
+          {
+            title: 'How to Do It in 4 Steps',
+            paragraphs: [
+              'Follow this workflow for clean results:'
+            ],
+            list: [
+              'Open Sound & Audio Extractor on QuickVero.',
+              'Select or drag-and-drop your MP4, WebM, or MOV video file.',
+              'Choose MP3 as your output format (or WAV if you need uncompressed studio editing).',
+              'Click Extract and download your audio file.'
+            ]
+          },
+          {
+            title: 'Shrinking Large MP3s for WhatsApp or Email',
+            paragraphs: [
+              'If your extracted MP3 is longer than 20 minutes, it may exceed WhatsApp or email attachment limits (16MB–25MB). Run the MP3 through QuickVero Audio Compressor and pick a lower bitrate (such as 96kbps or 64kbps for speech) to fit comfortably under the limit.'
+            ]
+          }
+        ],
+        callout: {
+          type: 'info',
+          title: 'Privacy Note',
+          text: 'Audio extraction happens locally in your browser memory. Your personal videos and recordings are never uploaded to any external server.'
+        }
       }
     ],
     faqs: [
       {
         question: 'Does extracting audio modify my original video file?',
         answer: 'No, your original video stays untouched on your device.'
+      },
+      {
+        question: 'What if my video has no audio track?',
+        answer: 'If the source video is muted or has no audio stream, the extractor will not be able to produce sound. Check that the video plays with sound first.'
       }
     ],
     relatedToolRoutes: [
@@ -1070,7 +1201,7 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'Turn smartphone photos of marksheets, IDs, and certificates into a single clean A4 PDF that passes portal size checks.',
     tableOfContents: [],
     lead: 'Most portals accept JPG only for your passport photo and signature, while requiring PDF for Aadhar, caste certificates, and marksheets.',
     sections: [
@@ -1078,21 +1209,49 @@ export const GUIDES: GuideArticle[] = [
         id: 'sec-8',
         title: '1. Clean & Crop Before Converting',
         paragraphs: [
-          'Before converting a photo to PDF, make sure the edges are straight and there is no dark table background around the paper. Good lighting makes text readable even after compression.'
+          'Most college, bank, and government portals accept JPG only for your passport photo and signature, while requiring PDF for Aadhar cards, caste certificates, domicile proofs, and marksheets.',
+          'Before converting a phone photo to PDF, make sure the paper edges are straight and there is no dark table, bedsheet, or shadow around the document. Good natural lighting makes small marksheet numbers stay readable even after you compress the PDF.'
+        ],
+        subsections: [
+          {
+            title: 'Quick Photo Preparation Checklist',
+            paragraphs: [
+              'Take 30 seconds to prep your images before converting:'
+            ],
+            list: [
+              'Crop out the background table using Image Cropper so only the document fills the page.',
+              'Rotate sideways photos upright so the reviewer does not have to tilt their screen.',
+              'Check that all four corners of the certificate and the official stamp are clearly visible.'
+            ]
+          }
         ]
       },
       {
         id: 'sec-9',
         title: '2. Convert & Check Final Size',
         paragraphs: [
-          'Use QuickVero JPG to PDF to combine one or multiple document photos into a single PDF. If the output exceeds your portal limit, use PDF Compressor with the Target Size Slider.'
-        ]
+          'Use QuickVero JPG to PDF to combine one or multiple document photos into a single A4 PDF. Each selected image becomes its own clean page in the order you arrange them.',
+          'Because smartphone photos are 3MB–5MB each, a 3-page PDF built from raw camera photos can easily reach 10MB. If your portal has a 200KB or 500KB limit, run the generated PDF through PDF Compressor and use the Custom Target Size Slider to hit your exact KB budget.'
+        ],
+        table: {
+          title: 'Recommended Workflow by Document Type',
+          headers: ['Document', 'Step 1', 'Step 2', 'Target Size'],
+          rows: [
+            ['1-Page Marksheet Photo', 'Crop edges (Image Cropper)', 'JPG to PDF -> PDF Compressor', '100KB – 200KB'],
+            ['Front + Back ID Card', 'Select both JPGs in JPG to PDF', 'Compress if > 200KB', '100KB – 200KB'],
+            ['Multi-Page Project / Assignment', 'Order pages in JPG to PDF', 'Compress to portal limit', 'Under 2MB']
+          ]
+        }
       }
     ],
     faqs: [
       {
         question: 'Can I put 2 photos (front and back of ID) into one PDF?',
         answer: 'Yes, select both images in JPG to PDF and they will become Page 1 and Page 2 of a single PDF.'
+      },
+      {
+        question: 'Why did my converted PDF become 8MB?',
+        answer: 'High-megapixel phone photos carry huge pixel dimensions. Use PDF Compressor after converting to shrink the PDF to your portal limit.'
       }
     ],
     relatedToolRoutes: [
@@ -1110,22 +1269,49 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'An honest breakdown of which QuickVero tools run 100% locally in your browser RAM and which complex Office/encryption tools use an external API.',
     tableOfContents: [],
     lead: 'When you upload an Aadhar card, bank statement, or personal photo to an online tool, privacy matters. Here is an honest look at how QuickVero works under the hood.',
     sections: [
       {
         id: 'sec-10',
-        title: 'What Runs 100% Locally in Your Browser',
+        title: '1. What Runs 100% Locally in Your Browser',
         paragraphs: [
-          'Image compression, resizing, cropping, EXIF stripping, object removal, PDF merging, splitting, page removal, rotation, PDF compression, and audio/video trimming all run inside your browser RAM using JavaScript, HTML5 Canvas, and WebAssembly. Your file bytes never leave your device.'
-        ]
+          'When you upload an Aadhar card, bank statement, or personal photo to an online utility, you should know where that file actually goes. Many websites upload your file to a remote cloud server, process it there, and send back a download link.',
+          'On QuickVero, 42 out of 48 tools run 100% inside your own browser RAM using JavaScript, HTML5 Canvas, and WebAssembly. That includes Image Compressor, Image Resizer, Cropper, EXIF & Metadata Stripper, Object Remover, Merge PDF, Split PDF, Remove PDF Pages, Rotate PDF, PDF Compressor, and all audio/video trimmers and extractors.',
+          'Because the code runs locally on your CPU/RAM, your file bytes never travel over the internet for these tools. Even if you turn off your Wi-Fi after the page loads, those tools continue working.'
+        ],
+        table: {
+          title: 'QuickVero Processing Architecture by Tool Type',
+          headers: ['Tool Category', 'Where Processing Happens', 'Files Sent to External Server?'],
+          rows: [
+            ['Image Tools (Compress, Resize, EXIF, Crop)', 'Your Browser (HTML5 Canvas)', 'No — 100% Local'],
+            ['Core PDF Tools (Merge, Split, Compress, Rotate)', 'Your Browser (pdf-lib / pdfjs)', 'No — 100% Local'],
+            ['Audio & Video Tools (Trim, Extract, Compress)', 'Your Browser (Web Audio / FFmpeg WASM)', 'No — 100% Local'],
+            ['Office & Encryption (Word/Excel <-> PDF, Protect/Unlock)', 'External Conversion API (ConvertAPI)', 'Yes — Encrypted HTTPS transfer for conversion']
+          ]
+        }
       },
       {
         id: 'sec-11',
-        title: 'When External APIs Are Used',
+        title: '2. When External APIs Are Used (Honest Disclosure)',
         paragraphs: [
-          'Complex office-format conversions (like Word to PDF, PDF to Word, and password encryption) may use an external conversion API when local browser engines cannot preserve complex layouts. Always check tool notices if you are handling highly confidential legal files.'
+          'Complex office-format conversions (Word to PDF, Excel to PDF, PDF to Word, PDF to Excel) and PDF password encryption/decryption (Protect PDF, Unlock PDF) require server-side document engines to preserve fonts, tables, and encryption standards reliably.',
+          'For those 6 specific tools, QuickVero sends the file over HTTPS to ConvertAPI for conversion and returns the result. We never claim those 6 tools are "100% offline", and we display clear notices so you can make an informed choice for highly sensitive legal or banking documents.'
+        ],
+        subsections: [
+          {
+            title: 'How to Verify Local Processing Yourself',
+            paragraphs: [
+              'You do not have to take any website\'s word for it. You can test any tool in 10 seconds:'
+            ],
+            list: [
+              'Open Chrome or Edge and press F12 to open Developer Tools.',
+              'Click the Network tab and clear the log.',
+              'Drop a file into QuickVero Merge PDF or Image Compressor and run it.',
+              'You will see zero file upload requests leaving your browser.'
+            ]
+          }
         ]
       }
     ],
@@ -1133,6 +1319,10 @@ export const GUIDES: GuideArticle[] = [
       {
         question: 'Can I verify that a tool is not uploading my file?',
         answer: 'Yes. Open your browser Developer Tools (F12) -> Network tab while compressing an image or merging a PDF; you will see zero file upload requests.'
+      },
+      {
+        question: 'Does QuickVero store my files after I close the tab?',
+        answer: 'No. For all 42 client-side tools, files exist only in temporary browser memory and are cleared as soon as you close or refresh the tab.'
       }
     ],
     relatedToolRoutes: [
@@ -1150,30 +1340,61 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'Why over-compressing a scanned PDF blurs small text, and how to use target-KB sliders and page removal to keep documents readable.',
     tableOfContents: [],
     lead: 'Nothing is worse than shrinking a certificate to 100KB only to realize the marksheet numbers are too blurry to read. Understanding why blurriness happens helps you avoid it.',
     sections: [
       {
         id: 'sec-12',
-        title: 'Why Text Turns Blurry',
+        title: '1. Why Text Turns Blurry After Compression',
         paragraphs: [
-          'Extreme compression lowers both image resolution (DPI) and JPEG quality. When resolution drops below 72 DPI, small 8pt-10pt fonts lose their sharp edges.'
-        ]
+          'Nothing is more frustrating than shrinking a marksheet or certificate to 100KB only to realize the roll number and grades are too blurry to read. Understanding why blurriness happens helps you avoid it.',
+          'Extreme PDF compression lowers two things: image resolution (DPI) and JPEG quality. When a scanned page\'s resolution drops below 72 DPI, small 8pt to 10pt fonts lose their sharp edges and turn into smudged blocks.'
+        ],
+        table: {
+          title: 'How Compression Level Affects Text Readability',
+          headers: ['Compression Setting', 'Typical DPI', 'Text Readability', 'Best Use Case'],
+          rows: [
+            ['Low Compression', '150 DPI', 'Very Sharp', 'Printing & large 500KB+ portals'],
+            ['Recommended (Balanced)', '100–120 DPI', 'Crisp & Legible', 'Most 150KB–300KB exam portals'],
+            ['Extreme Compression', '72 DPI', 'Soft / Risk of Blur', 'Strict 50KB–100KB limits only']
+          ]
+        }
       },
       {
         id: 'sec-13',
-        title: 'How to Keep Text Readable',
+        title: '2. How to Keep Text Readable Under Strict KB Limits',
         paragraphs: [
-          '1. Remove unnecessary blank or extra pages first using Remove PDF Pages before compressing.',
-          '2. Use QuickVero PDF Compressor Custom Target Size Slider and set the highest KB your portal allows (for example, if the limit is 300KB, set 270KB instead of 100KB).'
-        ]
+          'Instead of blindly clicking "Extreme Compression", follow this 3-step method to keep letters sharp:'
+        ],
+        subsections: [
+          {
+            title: '3-Step Sharp Compression Method',
+            paragraphs: [
+              'Always start from your original, uncompressed PDF:'
+            ],
+            list: [
+              'Remove unnecessary pages first: If your PDF has blank back pages or extra instructions, delete them with Remove PDF Pages before compressing. Fewer pages means each remaining page gets more KB budget.',
+              'Use the Custom Target Size Slider: In QuickVero PDF Compressor, set the slider to the highest KB your portal allows (for example, if the limit is 300KB, set 270KB instead of 100KB).',
+              'Crop dark borders before converting: If you scanned from a phone, crop out dark table edges first so compression quality is spent on the document text, not the background.'
+            ]
+          }
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Never Re-Compress an Already Blurry PDF',
+          text: 'Compression throws away pixel detail permanently. Always keep your original scan and re-compress from the original at a higher target KB if the first attempt looks soft.'
+        }
       }
     ],
     faqs: [
       {
         question: 'Can a blurry already-compressed PDF be made sharp again?',
         answer: 'No. Always keep your original un-compressed PDF and re-compress from the original at a slightly higher target KB.'
+      },
+      {
+        question: 'Why does a 2-page PDF look sharper than a 5-page PDF at 200KB?',
+        answer: 'Because 200KB divided across 2 pages gives 100KB per page, whereas 5 pages only get 40KB per page.'
       }
     ],
     relatedToolRoutes: [
@@ -1191,27 +1412,63 @@ export const GUIDES: GuideArticle[] = [
     publishDate: '2026-12-13',
     lastUpdated: '2026-12-13',
     author: { name: 'QuickVero Editorial Team', role: 'Document & Web Utilities' },
-    description: 'Practical step-by-step guide from QuickVero.',
+    description: 'A practical 6-point pre-upload checklist for Indian exam, scholarship, and job portals to prevent last-minute file rejections.',
     tableOfContents: [],
     lead: 'A single rejected photo or unreadable PDF can delay your application near the deadline. Always verify the latest official notification for your specific exam, and run through this quick checklist before uploading.',
     sections: [
       {
         id: 'sec-14',
-        title: '6-Point Pre-Upload Checklist',
+        title: '1. The 6-Point Pre-Upload Checklist',
         paragraphs: [
-          '1. File Format: Check whether the box asks for JPG/JPEG only or PDF.',
-          '2. File Size (KB): Stay 10-15% below the maximum KB limit so 1000-byte vs 1024-byte rounding never triggers an error.',
-          '3. Background & Clarity: Ensure passport photos have a plain light background and signatures are on clean white paper with black/blue ink.',
-          '4. Orientation: Make sure scanned PDFs are upright (use Rotate PDF if sideways).',
-          '5. No Password Lock: Portals cannot read password-protected PDFs—unlock them first.',
-          '6. Preview After Upload: Always click the portal preview thumbnail to confirm nothing is cropped or blurry.'
-        ]
+          'A single rejected photo or unreadable PDF can delay your application right before the deadline. Always verify the latest official notification for your specific exam, and run through these six checks before clicking Final Submit.'
+        ],
+        table: {
+          title: '6-Point Document Verification Checklist',
+          headers: ['Check', 'What to Verify', 'QuickVero Tool if Needed'],
+          rows: [
+            ['1. File Format', 'JPG/JPEG for photo & sign; PDF for certificates', 'Image Converter / JPG to PDF'],
+            ['2. File Size (KB)', 'Stay 10-15% below max KB limit', 'Compress Image to 20KB / PDF Compressor'],
+            ['3. Dimensions', 'Match exact pixel or cm width x height', 'Image Resizer'],
+            ['4. Orientation', 'Text and faces must be upright, not sideways', 'Rotate PDF'],
+            ['5. No Password Lock', 'Remove passwords from e-Aadhar / bank PDFs', 'Unlock PDF'],
+            ['6. Preview Check', 'Zoom in on portal preview to confirm legibility', 'Re-compress at higher KB if blurry']
+          ]
+        }
+      },
+      {
+        id: 'sec-15',
+        title: '2. Common Last-Minute Mistakes to Avoid',
+        paragraphs: [
+          'Even when file sizes are correct, applications get rejected during manual document verification for visual issues:'
+        ],
+        subsections: [
+          {
+            title: 'Visual & Formatting Rules That Matter',
+            paragraphs: [
+              'Double-check these three details before uploading:'
+            ],
+            list: [
+              'Photo background & lighting: Passport photos should have a plain light/white background with no heavy shadows across your face.',
+              'Signature clarity: Sign on clean unruled white paper with black or dark blue ink. Avoid uploading signatures photographed on lined notebook paper.',
+              '1000-byte vs 1024-byte rounding: If the portal says "Max 20KB", upload a 16KB–18KB file so server-side byte rounding never rejects it.'
+            ]
+          }
+        ],
+        callout: {
+          type: 'tip',
+          title: 'Always Check the Official Notification',
+          text: 'Exam boards (SSC, UPSC, RRB, NTA/NEET) update photo, date-on-photo, and signature rules every cycle. Always verify exact dimensions in the latest official PDF notification.'
+        }
       }
     ],
     faqs: [
       {
         question: 'Should I always check the official exam notification?',
         answer: 'Yes. Exam boards update photo/signature rules every cycle, so always verify exact dimensions in the latest official PDF notification.'
+      },
+      {
+        question: 'Why did the portal accept my upload, but the preview looks blank?',
+        answer: 'This usually happens with password-protected PDFs or corrupted JPEG headers. Unlock the PDF or re-save the image as a standard JPG before uploading again.'
       }
     ],
     relatedToolRoutes: [

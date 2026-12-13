@@ -1116,7 +1116,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: 'Merge PDF Online - Combine Multiple PDFs into One | QuickVero',
     seoDescription: 'Combine multiple PDF files into one document online for free with QuickVero. Easy drag-and-drop reordering.',
     keywords: ['merge pdf', 'combine pdf', 'join pdf files', 'pdf merger'],
-    features: ['Drag-and-drop file reordering', 'Preserves bookmarks and internal links', 'Fast document stitching'],
+    features: ['Drag-and-drop file reordering', 'Combines multiple PDFs in your chosen order', 'Fast document stitching'],
     howToSteps: [
       { step: 1, title: 'Upload PDFs', description: 'Select two or more PDF files.' },
       { step: 2, title: 'Reorder pages', description: 'Arrange files in the exact order you want them merged.' },

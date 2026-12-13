@@ -101,7 +101,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Does QuickVero support batch compression of multiple images at once?',
-        answer: 'Yes, you can drop files into our multi-file workflows or process images sequentially without limits. All operations remain entirely free, watermark-free, and unrestricted.'
+        answer: 'Yes, you can process multiple images sequentially in your browser without creating an account or adding watermarks.'
       },
       {
         question: 'How does client-side image compression affect my mobile data usage?',
@@ -718,7 +718,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Is there any duration or file size limit?',
-        answer: 'QuickVero is completely free and unrestricted. There are no daily usage limits, file caps, or subscription requirements.'
+        answer: 'QuickVero is free to use in your browser without account sign-ups; performance depends on your device memory.'
       },
       {
         question: 'Can I extract audio in stereo channels?',

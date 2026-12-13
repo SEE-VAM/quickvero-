@@ -644,7 +644,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
   // 9. MERGE PDF
   'merge-pdf': {
     editorial: {
-      title: 'Merge PDF Online: Combining Documents, Page Tree Re-Indexing & Cross-Reference Architecture',
+      title: 'How to Merge PDF Files Online: Practical Guide for Resumes, Marksheets & Invoices',
       leadParagraph: 'Merging multiple PDF files into a single cohesive document is a daily requirement for job seekers combining resumes and certificates, legal professionals preparing court bundles, and accountants organizing tax vouchers. True PDF merging requires reconciling internal catalog dictionaries and rebuilding page trees without corrupting embedded fonts.',
       sections: [
         {
@@ -700,7 +700,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Is there a limit on how many PDF files I can merge together?',
-        answer: 'QuickVero is completely free and unrestricted. You can merge as many documents as your device memory can handle.'
+        answer: 'QuickVero is free to use in your browser; the only practical limit is your device memory (RAM) for very large PDFs.'
       },
       {
         question: 'Can I merge password-protected PDF files?',
@@ -2704,7 +2704,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Is there a limit on how many files I can add to a ZIP?',
-        answer: 'QuickVero is completely free and unrestricted. You can package as many files as your device memory can accommodate.'
+        answer: 'QuickVero is free to use in your browser, bounded only by your device memory (RAM).'
       },
       {
         question: 'Is QuickVero ZIP Creator free to use?',
