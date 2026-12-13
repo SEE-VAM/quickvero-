@@ -1147,7 +1147,7 @@ const homepageContent = `
           The Technology Behind QuickVero
         </h2>
         <p style="font-size: 15px; color: #475569; margin: 0; line-height: 1.6;">
-          Explore how client-side computing, next-generation image encoding, and secure memory pipelines deliver professional-grade file optimization directly in your browser locally in your browser.
+          Most QuickVero tools run directly in your web browser using HTML5 Canvas, Web Audio, and WebAssembly, while a few Office and PDF-security tools use an external API over HTTPS.
         </p>
       </div>
 

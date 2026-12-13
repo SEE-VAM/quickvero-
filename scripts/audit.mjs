@@ -222,6 +222,17 @@ for (const file of htmlFiles) {
     }
   }
 
+
+  // Check: section heading containing "External" on a locally-processed (non-API) tool
+  if (isTool && !API_TOOLS.has(toolId)) {
+    for (const hm of mainHtml.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)) {
+      const ht = stripTags(hm[1]);
+      if (/\bexternal\b/i.test(ht) && !ht.trim().endsWith('?')) {
+        addViolation('HEADING_MISMATCH', route, `Local tool has heading with "External": "${ht}"`);
+      }
+    }
+  }
+
   // API tool notice check
   if (isTool && API_TOOLS.has(toolId)) {
     if (!fullTextLower.includes('this tool uses an external conversion service')) {

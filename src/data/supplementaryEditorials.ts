@@ -639,8 +639,8 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           heading: '1. How PDF Merging Works: Rebuilding the Document structure',
           subheading: 'Reconciling duplicate object numbers, font dictionaries, and metadata',
           paragraphs: [
-            'A PDF file is not a simple linear stream of pages; it is an object-oriented database consisting of indirect objects, internal PDF tables (internal index), page order nodes, and shared resource dictionaries.',
-            'When merging documents, simply concatenating binary data corrupts the file. QuickVero parses each document, re-indexes object identifiers to prevent numbering collisions, constructs a unified page order hierarchy, and generates a clean trailer dictionary.'
+            'A PDF file is not a simple linear stream of pages; it is an structured document format consisting of page elements, internal PDF tables (internal index), page order nodes, and shared resource dictionaries.',
+            'When merging documents, simply concatenating binary data corrupts the file. QuickVero parses each document, re-indexes object identifiers to prevent numbering collisions, constructs a unified page order hierarchy, and generates a clean document metadata.'
           ]
         },
         {
@@ -658,7 +658,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ]
         },
         {
-          heading: '4. External Conversion Service for Confidential Contracts and Bundles',
+          heading: '4. How This Tool Works & Privacy Notice',
           subheading: 'Keep sensitive legal agreements and personal dossiers in local browser memory',
           paragraphs: [
             'Uploading sensitive legal dossiers, financial records, and medical reports to cloud servers poses undeniable confidentiality hazards. QuickVero merges your documents locally inside your browser memory using WebAssembly and Web Workers.'
@@ -673,7 +673,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
           ['Legal Court Petition', 'Vakalatnama & Index', 'Main Petition & Affidavits', 'Annexures & Evidence', 'Consecutive pagination'],
           ['Tender / Vendor Proposal', 'Executive Summary', 'Technical Specifications', 'Financial Bid & Tax Clearance', 'Preserve high-resolution graphics'],
           ['Visa Application Package', 'Visa Application Form', 'Passport Copy & Photographs', 'Bank Statements & Itinerary', 'Ensure overall size under portal limits'],
-          ['Academic Thesis Submission', 'Title & Approval Page', 'Abstract & Chapters', 'Bibliography & Appendix', 'Preserve bookmarks and links']
+          ['Academic Thesis Submission', 'Title & Approval Page', 'Abstract & Chapters', 'Bibliography & Appendix', 'Keep page order and layout']
         ]
       }
     },
@@ -684,7 +684,7 @@ export const SUPPLEMENTARY_EDITORIALS: Record<string, { editorial: EditorialGuid
       },
       {
         question: 'Will merging my PDFs reduce the quality of text or images?',
-        answer: 'No. QuickVero performs lossless object stitching. All vector text, high-resolution scans, and form elements retain 100% of their original fidelity.'
+        answer: 'No. QuickVero performs clean page combining. All vector text, high-resolution scans, and form elements retain their original page layout.'
       },
       {
         question: 'Is there a limit on how many PDF files I can merge together?',
