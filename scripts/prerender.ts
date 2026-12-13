@@ -316,30 +316,10 @@ for (const tool of TOOLS) {
       </article>
       ` : ''}
 
-      <!-- Privacy, Performance & Security Highlights -->
-      <section style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-bottom: 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0;">
-          Why Use QuickVero's ${escapeHtml(tool.name)}?
-        </h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; font-size: 14px; color: #334155; line-height: 1.6;">
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-            <strong style="color: #0f172a; display: block; margin-bottom: 4px; font-size: 15px;">🔒 100% Client-Side Privacy</strong>
-            <span>All processing executes strictly in your device local volatile memory using HTML5 Canvas and modern WebAssembly. Your photos, certificates, videos, and confidential documents are never uploaded to remote servers, completely eliminating data leaks.</span>
-          </div>
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-            <strong style="color: #0f172a; display: block; margin-bottom: 4px; font-size: 15px;">⚡ Instant Hardware Acceleration</strong>
-            <span>By leveraging your computer or smartphone local GPU and multi-core CPU, QuickVero bypasses cloud queue waiting times, delivering instantaneous conversions and exports with zero network transfer lag.</span>
-          </div>
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-            <strong style="color: #0f172a; display: block; margin-bottom: 4px; font-size: 15px;">📱 Universal Device Compatibility</strong>
-            <span>QuickVero works seamlessly across all platforms—Windows, macOS, iOS (iPhone &amp; iPad), Android, and Linux. No software installations, browser extensions, or account signups are ever required.</span>
-          </div>
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-            <strong style="color: #0f172a; display: block; margin-bottom: 4px; font-size: 15px;">🛡️ Zero Watermarks &amp; Restrictions</strong>
-            <span>QuickVero utilities produce completely clean, unwatermarked files with no daily quotas, hidden paywalls, or feature locks. Enjoy fast, professional utility conversions without restrictive usage barriers.</span>
-          </div>
-        </div>
-      </section>
+      <!-- Concise Privacy Note -->
+      <p style="font-size: 13px; color: #64748b; text-align: center; margin: 24px 0 36px 0;">
+        Files are processed locally in your browser wherever supported. Read our <a href="/privacy-policy" style="color: #2563eb; text-decoration: none;">Privacy Policy</a> for details.
+      </p>
 
       <!-- FAQs Section -->
       ${tool.faqs && tool.faqs.length > 0 ? `
@@ -370,7 +350,7 @@ for (const tool of TOOLS) {
     </div>
   `;
 
-  const pageHtml = replaceMeta(baseTemplate, {
+  let pageHtml = replaceMeta(baseTemplate, {
     title: tool.seoTitle || `${tool.name} Online — Free & Fast | QuickVero`,
     description: tool.seoDescription || tool.description,
     keywords: (tool.keywords || []).join(', '),
@@ -378,6 +358,20 @@ for (const tool of TOOLS) {
     jsonLd,
     rootContent,
   });
+
+  const OVERLAPPING_TOOL_IDS = new Set([
+    'compress-image-to-50kb',
+    'compress-image-to-100kb',
+    'compress-pdf-to-100kb',
+    'compress-pdf-to-200kb',
+    'compress-pdf-to-500kb',
+    'mp4-to-mp3',
+    'wav-to-mp3',
+    'mp3-to-wav',
+  ]);
+  if (OVERLAPPING_TOOL_IDS.has(tool.id)) {
+    pageHtml = pageHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
+  }
 
   const subPath = tool.route.replace(/^\//, '');
   writePage(subPath, pageHtml);

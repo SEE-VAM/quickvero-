@@ -304,7 +304,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ guide, onNavig
                   </h2>
                 </div>
                 <button
-                  onClick={() => onNavigate(guide.toolWalkthrough.toolRoute)}
+                  onClick={() => onNavigate(guide.toolWalkthrough!.toolRoute)}
                   className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-md transition-all inline-flex items-center gap-2"
                 >
                   <span>Open {guide.toolWalkthrough.toolName}</span>
