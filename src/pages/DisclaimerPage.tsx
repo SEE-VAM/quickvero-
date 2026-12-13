@@ -26,7 +26,7 @@ export const DisclaimerPage: React.FC = () => {
           <section className="space-y-2">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">1. General Information</h2>
             <p>
-              The tools and information provided on QuickVero are intended solely for general productivity, personal, academic, and business utility purposes. While we strive for maximum accuracy, fidelity, and reliability, we make no guarantees that processed outputs will meet all specific compliance standards or device constraints.
+              The tools and information provided on QuickVero are intended solely for general productivity, personal, academic, and business utility purposes. While we strive for maximum accuracy, fidelity, and reliability, we make no helps ensure that processed outputs will meet all specific compliance standards or device constraints.
             </p>
           </section>
 

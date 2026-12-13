@@ -112,7 +112,7 @@ console.log('Starting QuickVero Static Pre-rendering (SSG)...');
 // 1. Generate Individual Tool Pages
 const OVERLAPPING_TOOL_IDS = new Set([
   'compress-image-to-50kb',
-  'compress-image-to-100kb',
+  'compress-image-to-100kb', 'compress-signature-to-10kb',
   'compress-pdf-to-100kb',
   'compress-pdf-to-200kb',
   'compress-pdf-to-500kb',
@@ -228,7 +228,7 @@ for (const tool of TOOLS) {
       <!-- Interactive Tool Container (Protected from Auto-Ads via google-anno-skip) -->
       <section class="google-anno-skip" style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 20px; padding: 40px 20px; text-align: center; margin-bottom: 40px;">
         <h2 style="font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 8px;">Upload Your File to Begin</h2>
-        <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">${['word-to-pdf', 'excel-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'protect-pdf', 'unlock-pdf'].includes(tool.id) ? 'Uses an external conversion API when needed for complex formatting or encryption.' : 'Processed locally in your browser — your files stay on your device.'}</p>
+        <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">${['word-to-pdf', 'excel-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'protect-pdf', 'unlock-pdf'].includes(tool.id) ? 'This tool uses an external conversion service. Avoid uploading highly confidential files.' : 'Processed locally in your browser.'}</p>
         <div style="display: inline-block; background: #2563eb; color: white; font-weight: 700; padding: 12px 28px; border-radius: 12px; font-size: 15px;">
           Select File to Start
         </div>
@@ -750,14 +750,14 @@ const corePages = [
             Most online converters and utility websites today are bogged down by intrusive pop-up ads, slow server queues, forced email registrations, and sketchy privacy practices that harvest personal files.
           </p>
           <p style="margin: 0; color: #334155;">
-            <strong>QuickVero</strong> was founded to provide a clean, dignified alternative. By leveraging modern browser APIs (such as HTML5 Canvas, Web Audio, and WebAssembly), we process images, audio, documents, and media directly on your device. Your confidential files never touch our servers, guaranteeing 100% privacy, zero data leaks, and instantaneous conversion speed.
+            <strong>QuickVero</strong> was founded to provide a clean, dignified alternative. By leveraging modern browser APIs (such as HTML5 Canvas, Web Audio, and WebAssembly), we process images, audio, documents, and media directly on your device. Your confidential files never touch our servers, ensureing 100% privacy, zero data leaks, and instantaneous conversion speed.
           </p>
         </section>
 
         <section style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
           <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0;">Who Runs QuickVero?</h2>
           <p style="margin: 0 0 14px 0; color: #334155;">
-            QuickVero is developed and maintained by a dedicated independent engineering team specializing in web performance, browser cryptography, and digital utility architecture based in India.
+            QuickVero is developed and maintained by a dedicated independent engineering team specializing in web performance, browser cryptography, and digital utility structure based in India.
           </p>
           <p style="margin: 0 0 14px 0; color: #334155;">
             Our team creates specialized tool suites for students preparing for national recruitment exams (such as SSC, UPSC, and IBPS), digital creators compressing media for social platforms, and restaurant owners transitioning to modern contactless digital QR menus.
@@ -771,7 +771,7 @@ const corePages = [
         <section style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
           <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0;">Why In-Browser Processing Matters</h2>
           <p style="margin: 0 0 14px 0; color: #334155;">
-            When you compress an image or convert a PDF on QuickVero, the work is performed entirely inside your device&apos;s volatile RAM. Your documents, photos, resumes, and signatures never leave your device and are never transmitted across our network.
+            When you compress an image or convert a PDF on QuickVero, the work is performed entirely inside your device&apos;s volatile RAM. Your documents, photos, resumes, and signatures are processed locally in your browser for most tools and are never transmitted across our network.
           </p>
           <ul style="margin: 0; padding-left: 20px; color: #334155;">
             <li style="margin-bottom: 6px;"><strong>Instant Speed:</strong> Zero network transfer bottlenecks or server queues.</li>
@@ -793,7 +793,7 @@ const corePages = [
         <p style="font-size: 14px; color: #64748b; margin-bottom: 24px;">Last Updated: October 2026 &bull; Effective Immediately</p>
 
         <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 20px; margin-bottom: 32px; color: #065f46;">
-          <strong style="font-size: 16px; display: block; margin-bottom: 6px;">100% In-Browser Zero-Retention Architecture</strong>
+          <strong style="font-size: 16px; display: block; margin-bottom: 6px;">100% In-Browser Zero-Retention structure</strong>
           <p style="margin: 0; font-size: 14px; line-height: 1.6;">
             QuickVero processes your images, documents, and media directly inside your web browser using HTML5 Canvas, Web Audio, and WebAssembly. Your files are never uploaded to, stored on, or harvested by any remote server.
           </p>
@@ -802,10 +802,10 @@ const corePages = [
         <section style="margin-bottom: 28px;">
           <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">1. How Files Are Handled (Client-Side In-Browser Execution)</h2>
           <p style="margin: 0 0 12px 0; color: #334155;">
-            Unlike legacy conversion websites that require uploading your private files to cloud servers, QuickVero is engineered with a strict <strong>client-side architecture</strong>.
+            Unlike legacy conversion websites that require uploading your private files to cloud servers, QuickVero is engineered with a strict <strong>client-side structure</strong>.
           </p>
           <p style="margin: 0; color: #334155;">
-            When you use tools such as the Image Compressor, Compress Image to 20KB/50KB, PDF Compressor, JPG to PDF, Video Trimmer, MP4 to MP3, or Digital QR Menu Maker, the computations are executed directly inside your computer or mobile device&apos;s volatile RAM. Your documents, photos, resumes, and signatures never leave your device and are never transmitted across our network.
+            When you use tools such as the Image Compressor, Compress Image to 20KB/50KB, PDF Compressor, JPG to PDF, Video Trimmer, MP4 to MP3, or Digital QR Menu Maker, the computations are executed directly inside your computer or mobile device&apos;s volatile RAM. Your documents, photos, resumes, and signatures are processed locally in your browser for most tools and are never transmitted across our network.
           </p>
         </section>
 
@@ -839,7 +839,7 @@ const corePages = [
         <section style="margin-bottom: 28px;">
           <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">5. Contacting QuickVero About Privacy</h2>
           <p style="margin: 0; color: #334155;">
-            If you have questions about this privacy statement, data safety, or technical architecture, you can contact our privacy officer directly at: 
+            If you have questions about this privacy statement, data safety, or technical structure, you can contact our privacy officer directly at: 
             <a href="mailto:contact@quickvero.in" style="color: #2563eb; font-weight: 600; text-decoration: underline;">contact@quickvero.in</a>
           </p>
         </section>
@@ -930,7 +930,7 @@ const corePages = [
         <section style="margin-bottom: 24px;">
           <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">1. General Information</h2>
           <p style="margin: 0; color: #334155;">
-            The tools and information provided on QuickVero are intended solely for general productivity, personal, academic, and business utility purposes. While we strive for maximum accuracy, fidelity, and reliability, we make no guarantees that processed outputs will meet all specific compliance standards or device constraints.
+            The tools and information provided on QuickVero are intended solely for general productivity, personal, academic, and business utility purposes. While we strive for maximum accuracy, fidelity, and reliability, we make no helps ensure that processed outputs will meet all specific compliance standards or device constraints.
           </p>
         </section>
 
@@ -966,7 +966,7 @@ const corePages = [
           ${TOOLS.map(t => `
             <a href="${t.route}" style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; text-decoration: none; color: inherit; display: block; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
               <h2 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">${escapeHtml(t.name)}</h2>
-              <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0 0 10px 0;">${escapeHtml(t.shortDescription)}</p>
+              <span style="display: block; font-size: 13px; color: #64748b; margin: 0 0 10px 0;">Category: ${escapeHtml(t.category.toUpperCase())}</span>
               <span style="font-size: 13px; font-weight: 700; color: #2563eb;">Open Tool &rarr;</span>
             </a>
           `).join('')}
@@ -1042,7 +1042,7 @@ const homepageContent = `
     <!-- Hero Section -->
     <header style="text-align: center; margin-bottom: 40px; padding: 32px 16px;">
       <div style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 9999px; margin-bottom: 16px;">
-        100% Free &bull; Browser-First Utilities &bull; Zero Server Uploads
+        100% Free &bull; Browser-First Utilities &bull; local browser processing
       </div>
       <h1 style="font-size: 38px; font-weight: 900; color: #0f172a; margin: 0 0 16px 0; line-height: 1.2; letter-spacing: -0.02em;">
         Free Sound Extractor, PDF Tools &amp; Image Compressor
@@ -1129,7 +1129,7 @@ const homepageContent = `
                 ${t.category}
               </div>
               <h3 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">${escapeHtml(t.name)}</h3>
-              <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0 0 16px 0;">${escapeHtml(t.shortDescription)}</p>
+              <span style="display: block; font-size: 13px; color: #64748b; line-height: 1.5; margin: 0 0 16px 0;">${escapeHtml(t.shortDescription)}</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 12px; font-size: 13px; font-weight: 700; color: #2563eb;">
               <span>Open Tool</span>
@@ -1147,7 +1147,7 @@ const homepageContent = `
           The Technology Behind QuickVero
         </h2>
         <p style="font-size: 15px; color: #475569; margin: 0; line-height: 1.6;">
-          Explore how client-side computing, next-generation image encoding, and secure memory pipelines deliver professional-grade file optimization directly in your browser without third-party servers.
+          Explore how client-side computing, next-generation image encoding, and secure memory pipelines deliver professional-grade file optimization directly in your browser locally in your browser.
         </p>
       </div>
 
@@ -1163,10 +1163,10 @@ const homepageContent = `
 
         <article style="background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px;">
           <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 10px 0;">
-            2. Understanding Lossy vs. Lossless Image Compression
+            2. Understanding Lossy vs. high-clarity Image Compression
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.65; margin: 0;">
-            Lossless compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP &amp; CLS).
+            high-clarity compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP &amp; CLS).
           </p>
         </article>
 
@@ -1175,7 +1175,7 @@ const homepageContent = `
             3. Modern Image Formats: Why WebP Outperforms JPG &amp; PNG
           </h3>
           <p style="font-size: 14px; color: #334155; line-height: 1.65; margin: 0;">
-            WebP is a modern image format developed by Google that provides superior lossless and lossy compression for images on the web. WebP images are typically 26% to 34% smaller than comparable PNGs and JPEGs while retaining identical visual fidelity. QuickVero allows you to seamlessly convert legacy JPG and PNG images to WebP with a single click.
+            WebP is a modern image format developed by Google that provides superior high-clarity and lossy compression for images on the web. WebP images are typically 26% to 34% smaller than comparable PNGs and JPEGs while retaining identical visual fidelity. QuickVero allows you to seamlessly convert legacy JPG and PNG images to WebP with a single click.
           </p>
         </article>
 
@@ -1253,7 +1253,7 @@ const homepageContent = `
         <div>
           <strong style="color: #0f172a; font-size: 15px; display: block; margin-bottom: 12px;">QuickVero</strong>
           <p style="line-height: 1.6; margin: 0;">
-            Free, fast, and private client-side utilities. Compress, convert, and edit files without cloud servers.
+            Free, fast, and private client-side utilities. Compress, convert, and edit files locally in your browser.
           </p>
         </div>
         <div>
@@ -1288,7 +1288,7 @@ const homepageContent = `
         </div>
       </div>
       <div style="text-align: center; border-top: 1px solid #f1f5f9; padding-top: 20px;">
-        &copy; ${new Date().getFullYear()} QuickVero. All rights reserved. 100% In-Browser Execution.
+        &copy; ${new Date().getFullYear()} QuickVero. All rights reserved. local browser processing.
       </div>
     </footer>
   </div>
@@ -1297,7 +1297,7 @@ const homepageContent = `
 // Overwrite root dist/index.html with pre-rendered homepage!
 const homepageHtml = replaceMeta(baseTemplate, {
   title: 'QuickVero — Free Sound Extractor, PDF Tools & Image Compressor',
-  description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. 100% private in-browser utilities with zero file uploads.',
+  description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. privacy-focused in-browser utilities with.',
   canonicalUrl: 'https://www.quickvero.in/',
   rootContent: homepageContent,
 });

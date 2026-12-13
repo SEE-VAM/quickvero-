@@ -32,7 +32,7 @@ export const AboutPage: React.FC = () => {
             Most online converters and utility websites today are bogged down by intrusive pop-up ads, slow server queues, forced email registrations, and sketchy privacy practices that harvest personal files.
           </p>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
-            <strong>QuickVero</strong> was founded to provide a clean, dignified alternative. By leveraging modern browser APIs (such as HTML5 Canvas, Web Audio, and WebAssembly), we process images, audio, documents, and media directly on your device. Your confidential files never touch our servers, guaranteeing 100% privacy, zero data leaks, and instantaneous conversion speed.
+            <strong>QuickVero</strong> was founded to provide a clean, dignified alternative. By leveraging modern browser APIs (such as HTML5 Canvas, Web Audio, and WebAssembly), we process images, audio, documents, and media directly on your device. Your confidential files never touch our servers, ensureing 100% privacy, zero data leaks, and instantaneous conversion speed.
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export const AboutPage: React.FC = () => {
             </h2>
           </div>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
-            QuickVero is developed and maintained by a dedicated independent engineering team specializing in web performance, browser cryptography, and digital utility architecture based in India.
+            QuickVero is developed and maintained by a dedicated independent engineering team specializing in web performance, browser cryptography, and digital utility structure based in India.
           </p>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
             Our team creates specialized tool suites for students preparing for national recruitment exams (such as SSC, UPSC, and IBPS), digital creators compressing media for social platforms, and restaurant owners transitioning to modern contactless digital QR menus.
@@ -68,14 +68,14 @@ export const AboutPage: React.FC = () => {
               <ServerOff className="w-5 h-5" />
             </div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              How Files Are Handled (100% In-Browser Execution)
+              How Files Are Handled (local browser processing)
             </h2>
           </div>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
             Unlike traditional cloud converters that upload your sensitive documents to remote servers, QuickVero executes file operations <strong>locally inside your web browser</strong>:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            <li><strong>Images:</strong> Decoded and compressed using native HTML5 Canvas 2D contexts and discrete cosine quantization directly on your GPU/CPU.</li>
+            <li><strong>Images:</strong> Decoded and compressed using native HTML5 Canvas 2D contexts and discrete cosine compression directly on your device/CPU.</li>
             <li><strong>PDF Documents:</strong> Parsed, compressed, and manipulated using client-side WebAssembly and <code className="text-xs bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded">pdf-lib</code> in volatile device RAM.</li>
             <li><strong>Audio &amp; Video:</strong> Processed using HTML5 Web Audio API buffers and browser timeline slicing without sending video data over the internet.</li>
             <li><strong>Restaurant QR Menus:</strong> Compressed into URL hash payloads rendered dynamically on the client with zero cloud database dependency.</li>

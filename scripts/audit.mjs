@@ -1,0 +1,340 @@
+import fs from 'fs';
+import path from 'path';
+
+const DIST_DIR = path.resolve('dist');
+const SITEMAP_PATH = path.resolve('public/sitemap.xml');
+
+const API_TOOLS = new Set([
+  'word-to-pdf',
+  'excel-to-pdf',
+  'pdf-to-word',
+  'pdf-to-excel',
+  'protect-pdf',
+  'unlock-pdf',
+]);
+
+const FORBIDDEN_PHRASES = [
+  'never leave your device',
+  'never touch any external server',
+  'zero file uploads',
+  'zero server uploads',
+  '100% client-side',
+  '100% in-browser execution',
+  '100% private',
+  'without cloud servers',
+  'without third-party servers',
+  'no servers',
+  'hardware acceleration',
+  'gpu',
+  'zero quality loss',
+  'without losing quality',
+  'lossless',
+  'no blur',
+  'flawless',
+  'guarantee',
+  'guarantees',
+  'zero identity theft',
+  'preserves bookmarks',
+  'bookmarks remain',
+  '100% intact',
+  '100% fidelity',
+  'unrestricted',
+  'unlimited',
+  'no limits',
+  'cuts file size by',
+  '75%',
+  'cross-reference',
+  'object model',
+  'object dictionaries',
+  'page tree',
+  'xref',
+  'all state',
+  'identical standards',
+  'fully calibrated',
+  'why use quickvero',
+  'instant hardware',
+  'universal device compatibility',
+  'zero watermarks & restrictions',
+];
+
+const JARGON_WORDS = [
+  'architecture',
+  'decomposing',
+  're-indexing',
+  'quantization',
+];
+
+function walkHtml(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkHtml(full));
+    } else if (entry.name.endsWith('.html')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function routeFromHtmlPath(filePath) {
+  const rel = path.relative(DIST_DIR, filePath).replace(/\\/g, '/');
+  if (rel === 'index.html') return '/';
+  if (rel === '404.html') return '/404.html';
+  return '/' + rel.replace(/\/index\.html$/, '');
+}
+
+function stripTags(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractMainBody(html) {
+  // Exclude shared header, nav, and footer for body word count & duplication checks
+  let body = html;
+  const mainMatch = html.match(/<main[\s\S]*?<\/main>/i);
+  if (mainMatch) {
+    body = mainMatch[0];
+  } else {
+    body = body
+      .replace(/<header[\s\S]*?<\/header>/gi, ' ')
+      .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+      .replace(/<footer[\s\S]*?<\/footer>/gi, ' ');
+  }
+  return body;
+}
+
+function countWords(text) {
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+function getShingles(text, size = 5) {
+  const words = text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+  const shingles = new Set();
+  for (let i = 0; i <= words.length - size; i++) {
+    shingles.add(words.slice(i, i + size).join(' '));
+  }
+  return shingles;
+}
+
+const htmlFiles = walkHtml(DIST_DIR).filter(
+  (f) => !f.endsWith('404.html') && !path.basename(f).startsWith('google')
+);
+const sitemapXml = fs.existsSync(SITEMAP_PATH) ? fs.readFileSync(SITEMAP_PATH, 'utf8') : '';
+const sitemapUrls = new Set(
+  Array.from(sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) =>
+    m[1].replace('https://www.quickvero.in', '') || '/'
+  )
+);
+
+const allRoutes = new Set(htmlFiles.map(routeFromHtmlPath));
+const violations = [];
+const pageStats = [];
+const titles = new Map();
+const descriptions = new Map();
+const paragraphMap = new Map(); // normalized paragraph -> Set of routes
+const pageShingles = []; // { route, shingles, isIndexable }
+
+function addViolation(category, route, detail) {
+  violations.push({ category, route, detail });
+}
+
+for (const file of htmlFiles) {
+  const route = routeFromHtmlPath(file);
+  const html = fs.readFileSync(file, 'utf8');
+  const fullText = stripTags(html);
+  const fullTextLower = fullText.toLowerCase();
+  const mainHtml = extractMainBody(html);
+  const bodyText = stripTags(mainHtml);
+  const wordCount = countWords(bodyText);
+
+  const isNoindex = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
+  const isTool = route.startsWith('/tools/') && route !== '/tools';
+  const isGuide = route.startsWith('/guides/') && route !== '/guides';
+  const toolId = isTool ? route.replace('/tools/', '') : null;
+
+  // A) Forbidden phrases (check full HTML including meta/og/JSON-LD/footer)
+  const rawHtmlTextLower = (
+    fullText +
+    ' ' +
+    Array.from(html.matchAll(/content=["']([^"']+)["']/gi))
+      .map((m) => m[1])
+      .join(' ')
+  ).toLowerCase();
+
+  for (const phrase of FORBIDDEN_PHRASES) {
+    if (rawHtmlTextLower.includes(phrase)) {
+      addViolation('FORBIDDEN_PHRASE', route, `Contains "${phrase}"`);
+    }
+  }
+
+  // API tool notice check
+  if (isTool && API_TOOLS.has(toolId)) {
+    if (!fullTextLower.includes('this tool uses an external conversion service')) {
+      addViolation('API_NOTICE', route, 'Missing required external conversion service notice');
+    }
+  }
+
+  // E) Jargon check on tool pages
+  if (isTool && !isNoindex) {
+    const bodyLower = bodyText.toLowerCase();
+    for (const word of JARGON_WORDS) {
+      if (bodyLower.includes(word)) {
+        addViolation('JARGON', route, `Contains jargon word "${word}"`);
+      }
+    }
+  }
+
+  // C) Thin content
+  if (isTool && !isNoindex && wordCount < 450) {
+    addViolation('THIN_CONTENT', route, `Tool page has ${wordCount} words (< 450)`);
+  }
+  if (isGuide && !isNoindex && wordCount < 900) {
+    addViolation('THIN_CONTENT', route, `Guide page has ${wordCount} words (< 900)`);
+  }
+
+  // D) Structure
+  if (!isNoindex) {
+    const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+    if (h1Count !== 1) {
+      addViolation('STRUCTURE', route, `Expected 1 H1, found ${h1Count}`);
+    }
+
+    const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+    const title = titleMatch ? titleMatch[1].trim() : '';
+    if (!title) {
+      addViolation('STRUCTURE', route, 'Missing <title>');
+    } else if (titles.has(title)) {
+      addViolation('STRUCTURE', route, `Duplicate <title> with ${titles.get(title)}`);
+    } else {
+      titles.set(title, route);
+    }
+
+    const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i);
+    const desc = descMatch ? descMatch[1].trim() : '';
+    if (!desc) {
+      addViolation('STRUCTURE', route, 'Missing meta description');
+    } else {
+      if (desc.length < 50 || desc.length > 160) {
+        addViolation('STRUCTURE', route, `Meta description length ${desc.length} (must be 50-160)`);
+      }
+      if (descriptions.has(desc)) {
+        addViolation('STRUCTURE', route, `Duplicate meta description with ${descriptions.get(desc)}`);
+      } else {
+        descriptions.set(desc, route);
+      }
+    }
+
+    if (!/<link[^>]+rel=["']canonical["']/i.test(html)) {
+      addViolation('STRUCTURE', route, 'Missing canonical URL');
+    }
+  } else {
+    if (sitemapUrls.has(route)) {
+      addViolation('SITEMAP', route, 'Noindexed page is present in sitemap.xml');
+    }
+  }
+
+  // Generic guide description check
+  if (fullText.includes('Practical step-by-step guide from QuickVero')) {
+    addViolation('STRUCTURE', route, 'Contains generic guide description');
+  }
+
+  // Check broken internal links
+  for (const m of html.matchAll(/href=["'](\/[^"'#?]+)/gi)) {
+    const target = m[1].replace(/\/$/, '') || '/';
+    if (
+      target.startsWith('/assets/') ||
+      target.startsWith('/favicon') ||
+      target === '/sitemap.xml' ||
+      target === '/robots.txt'
+    ) {
+      continue;
+    }
+    if (!allRoutes.has(target) && !fs.existsSync(path.join(DIST_DIR, target))) {
+      addViolation('BROKEN_LINK', route, `Broken internal link: ${target}`);
+    }
+  }
+
+  // B) Paragraphs for duplication
+  if (!isNoindex) {
+    const pMatches = Array.from(mainHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi));
+    for (const pm of pMatches) {
+      const pText = stripTags(pm[1]).toLowerCase();
+      if (pText.length >= 30) {
+        if (!paragraphMap.has(pText)) paragraphMap.set(pText, new Set());
+        paragraphMap.get(pText).add(route);
+      }
+    }
+    pageShingles.push({ route, shingles: getShingles(bodyText, 5), wordCount });
+  }
+
+  pageStats.push({ route, wordCount, isNoindex });
+}
+
+// Check duplicate paragraphs across 2+ pages
+for (const [pText, routes] of paragraphMap.entries()) {
+  if (routes.size > 1) {
+    const rList = Array.from(routes);
+    // Ignore single-line privacy notice on local tools
+    if (pText.includes('processed locally in your browser') || pText.includes('this tool uses an external conversion service')) continue;
+    addViolation('DUPLICATE_PARAGRAPH', rList.join(', '), `Repeated paragraph: "${pText.slice(0, 70)}..."`);
+  }
+}
+
+// Check >35% 5-word shingle overlap between any two indexable pages
+const maxOverlapByRoute = new Map();
+for (let i = 0; i < pageShingles.length; i++) {
+  for (let j = i + 1; j < pageShingles.length; j++) {
+    const a = pageShingles[i];
+    const b = pageShingles[j];
+    if (a.shingles.size === 0 || b.shingles.size === 0) continue;
+    let intersection = 0;
+    for (const s of a.shingles) {
+      if (b.shingles.has(s)) intersection++;
+    }
+    const minSize = Math.min(a.shingles.size, b.shingles.size);
+    const overlap = intersection / minSize;
+    maxOverlapByRoute.set(a.route, Math.max(maxOverlapByRoute.get(a.route) || 0, overlap));
+    maxOverlapByRoute.set(b.route, Math.max(maxOverlapByRoute.get(b.route) || 0, overlap));
+    if (overlap > 0.35) {
+      addViolation('HIGH_OVERLAP', `${a.route} <-> ${b.route}`, `${Math.round(overlap * 100)}% 5-word shingle overlap (> 35%)`);
+    }
+  }
+}
+
+console.log('=== QUICKVERO AUDIT REPORT ===');
+console.log(`Scanned HTML files: ${htmlFiles.length}`);
+console.log(`Total violations: ${violations.length}\n`);
+
+if (violations.length > 0) {
+  const byCat = {};
+  for (const v of violations) {
+    byCat[v.category] = (byCat[v.category] || 0) + 1;
+  }
+  console.log('Violations by category:', byCat, '\n');
+  for (const v of violations) {
+    console.log(`[${v.category}] ${v.route} -> ${v.detail}`);
+  }
+} else {
+  console.log('0 violations! All checks passed.');
+}
+
+if (process.argv.includes('--stats')) {
+  console.log('\n=== PAGE STATS (Word Count & Unique %) ===');
+  for (const p of pageStats) {
+    const overlap = maxOverlapByRoute.get(p.route) || 0;
+    const uniquePct = Math.round((1 - overlap) * 100);
+    console.log(`${p.route} | ${p.wordCount} words | ${p.isNoindex ? 'NOINDEX' : `${uniquePct}% unique`}`);
+  }
+}

@@ -8,19 +8,19 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
   'image-compressor': {
     editorial: {
       title: 'The Engineering Guide to Modern Image Compression: Algorithms, Formats, and DPI Mechanics',
-      leadParagraph: 'Digital image compression is the foundation of high-speed web browsing, efficient cloud storage, and rapid mobile communication. Understanding how lossy quantization and lossless entropy encoding interact with pixel data enables creators, developers, and everyday users to slash file sizes by up to 85% while preserving visual clarity.',
+      leadParagraph: 'Digital image compression is the foundation of high-speed web browsing, efficient cloud storage, and rapid mobile communication. Understanding how lossy compression and high-clarity entropy encoding interact with pixel data enables creators, developers, and everyday users to slash file sizes by up to 85% while preserving visual clarity.',
       sections: [
         {
-          heading: '1. Lossy vs. Lossless Compression: How JPEG DCT and Chroma Subsampling Work',
+          heading: '1. Lossy vs. high-clarity Compression: How JPEG DCT and Chroma Subsampling Work',
           subheading: 'Understanding how mathematical approximations discard invisible data',
           paragraphs: [
-            'Image compression falls into two fundamental categories: lossless and lossy. Lossless compression (used in PNG and WebP lossless) operates similarly to ZIP archives: it reorganizes and indexes redundant pixel data using DEFLATE or LZ77 algorithms without altering a single color value. The reconstructed image matches the original bit-for-bit.',
+            'Image compression falls into two fundamental categories: high-clarity and lossy. high-clarity compression (used in PNG and WebP high-clarity) operates similarly to ZIP archives: it reorganizes and indexes redundant pixel data using DEFLATE or LZ77 algorithms without altering a single color value. The reconstructed image matches the original bit-for-bit.',
             'Lossy compression (standard in JPEG and WebP lossy) takes advantage of human visual biology. The human eye has millions of rods that detect brightness (luminance), but significantly fewer cones that perceive color (chrominance). JPEG algorithms exploit this using chroma subsampling (typically 4:2:0 or 4:2:2), reducing color resolution by half while preserving sharp luminance boundaries.',
-            'Next, the image is split into 8x8 pixel blocks and transformed using Discrete Cosine Transform (DCT). High-frequency mathematical details—imperceptible micro-variations in gradient backgrounds—are rounded off during quantization. By calibrating this quantization step between 75% and 85%, QuickVero strips out up to 80% of unnecessary data without visible degradation.'
+            'Next, the image is split into 8x8 pixel blocks and transformed using Discrete Cosine Transform (DCT). High-frequency mathematical details—imperceptible micro-variations in gradient backgrounds—are rounded off during compression. By calibrating this compression step between a significant amount and 85%, QuickVero strips out up to 80% of unnecessary data without visible degradation.'
           ],
           callout: {
             type: 'tip',
-            text: 'Setting compression between 78% and 84% represents the optimal sweet spot: file size drops by 60-75% with zero perceptible artifacting to the naked human eye.'
+            text: 'Setting compression between 78% and 84% represents the optimal sweet spot: file size drops by 60-a significant amount with zero perceptible artifacting to the naked human eye.'
           }
         },
         {
@@ -29,7 +29,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           paragraphs: [
             'A common misconception in digital imaging is that setting an image to "72 DPI" or "300 DPI" changes how fast it loads on a website or smartphone. DPI (Dots Per Inch) is strictly a physical print instruction; it tells an ink printer how closely to pack dots onto paper.',
             'On digital displays—from iPhone Retina screens to 4K computer monitors—only pixel dimensions (width x height) and byte weight dictate rendering speed and memory usage. A 1920x1080 image contains exactly 2,073,600 pixels regardless of whether its EXIF header says 72 DPI or 1200 DPI.',
-            'To truly optimize an image for web or mobile use, you must resize its pixel dimensions to the maximum expected display boundary (e.g., 1200px width for blog hero banners) and then run it through our adaptive quantization engine.'
+            'To truly optimize an image for web or mobile use, you must resize its pixel dimensions to the maximum expected display boundary (e.g., 1200px width for blog hero banners) and then run it through our adaptive compression engine.'
           ]
         },
         {
@@ -44,7 +44,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           heading: '4. Format Selection Strategy: JPG vs PNG vs WebP vs AVIF',
           subheading: 'Choosing the right container for photography, logos, and UI graphics',
           paragraphs: [
-            'Selecting the proper file extension is just as crucial as the compression slider. For continuous-tone photographic imagery, modern WebP or optimized JPEG offers the highest compression efficiency. For graphics with transparent backgrounds, crisp geometric lines, or typographic screenshots, PNG or WebP lossless prevents mosquito noise around high-contrast edges.'
+            'Selecting the proper file extension is just as crucial as the compression slider. For continuous-tone photographic imagery, modern WebP or optimized JPEG offers the highest compression efficiency. For graphics with transparent backgrounds, crisp geometric lines, or typographic screenshots, PNG or WebP high-clarity prevents mosquito noise around high-contrast edges.'
           ],
           bulletPoints: [
             'JPEG: Universal compatibility across 100% of browsers, legacy software, and government upload forms.',
@@ -58,7 +58,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           subheading: 'Protecting confidential business assets, personal photographs, and client files',
           paragraphs: [
             'Traditional online converters upload your sensitive images to a cloud backend, store them on temporary disk volumes, process them via server-side ImageMagick or Sharp workers, and stream them back. This exposes your photos to data interception, server logging, and third-party data leaks.',
-            'QuickVero pioneers a 100% client-side privacy architecture. All compression, canvas drawing, and format transcoding execute directly inside your device browser memory via HTML5 Canvas and WebAssembly. Your files never touch a remote server, ensuring absolute compliance with GDPR, HIPAA, and enterprise confidentiality standards.'
+            'QuickVero pioneers a browser-based privacy structure. All compression, canvas drawing, and format transcoding execute directly inside your device browser memory via HTML5 Canvas and WebAssembly. Your files never touch a remote server, ensuring absolute compliance with GDPR, HIPAA, and enterprise confidentiality standards.'
           ]
         }
       ],
@@ -67,8 +67,8 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         headers: ['Format', 'Compression Type', 'Transparency', 'Typical Size (Photo)', 'Browser Support', 'Best Practical Use Case'],
         rows: [
           ['JPEG / JPG', 'Lossy (DCT)', 'No', '250 KB - 400 KB', '100% (Universal)', 'Photographs, digital camera shots, e-commerce products'],
-          ['PNG', 'Lossless (Deflate)', 'Yes (8/24-bit Alpha)', '1.2 MB - 2.8 MB', '100% (Universal)', 'Logos, UI icons, screenshots, transparent graphics'],
-          ['WebP', 'Lossy & Lossless', 'Yes (Full Alpha)', '150 KB - 220 KB', '98.5% (Modern)', 'Modern websites, responsive web apps, mobile applications'],
+          ['PNG', 'high-clarity (Deflate)', 'Yes (8/24-bit Alpha)', '1.2 MB - 2.8 MB', '100% (Universal)', 'Logos, UI icons, screenshots, transparent graphics'],
+          ['WebP', 'Lossy & high-clarity', 'Yes (Full Alpha)', '150 KB - 220 KB', '98.5% (Modern)', 'Modern websites, responsive web apps, mobile applications'],
           ['AVIF', 'Lossy (AV1 Intra)', 'Yes (Full Alpha)', '110 KB - 180 KB', '93.8% (Chrome, Safari, Firefox)', 'Ultra-high compression hero images, mobile-first feeds']
         ],
         caption: 'Benchmark data measured on a 1920x1080 real-world DSLR landscape photograph compressed across standardized quality levels.'
@@ -77,11 +77,11 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
     faqs: [
       {
         question: 'Will compressing my image reduce its visible quality on Retina displays?',
-        answer: 'When compressed using QuickVero at 75%-85% quality, human visual perception cannot differentiate between the original and compressed file, even on high-DPI Apple Retina and 4K displays. Our algorithm preserves edge contrast while selectively discarding imperceptible high-frequency chroma data.'
+        answer: 'When compressed using QuickVero at a significant amount-85% quality, human visual perception cannot differentiate between the original and compressed file, even on high-DPI Apple Retina and 4K displays. Our algorithm preserves edge contrast while selectively discarding imperceptible high-frequency chroma data.'
       },
       {
         question: 'Does QuickVero upload my personal or sensitive photos to any remote server?',
-        answer: 'No. QuickVero operates 100% client-side inside your local browser runtime using modern HTML5 Canvas and JavaScript APIs. Your images are never transmitted over the internet or saved to an external database, guaranteeing total privacy.'
+        answer: 'No. QuickVero operates browser-based inside your local browser runtime using modern HTML5 Canvas and JavaScript APIs. Your images are never transmitted over the internet or saved to an external database, ensureing total privacy.'
       },
       {
         question: 'What is the maximum file size supported by this image compressor?',
@@ -93,11 +93,11 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'How do I compress an image to meet strict government form upload requirements (like 20KB or 50KB)?',
-        answer: 'For recruitment and exam portals (such as SSC, UPSC, and State PSC), use our dedicated tools: "Compress Image to 20KB" or "Compress Image to 50KB". Those tools utilize iterative target-seeking quantization to guarantee your file lands precisely below the threshold.'
+        answer: 'For recruitment and exam portals (such as SSC, UPSC, and State PSC), use our dedicated tools: "Compress Image to 20KB" or "Compress Image to 50KB". Those tools utilize iterative target-seeking compression to ensure your file lands precisely below the threshold.'
       },
       {
         question: 'Why did my PNG file get larger when converted to JPG?',
-        answer: 'If your PNG contains solid flat colors or simple vector geometry (like a black and white line logo), PNG lossless compression is naturally more efficient. Converting flat graphics to JPEG introduces DCT block artifacts that can actually increase byte weight. Always use PNG for flat icons and JPG for real-world photos.'
+        answer: 'If your PNG contains solid flat colors or simple vector geometry (like a black and white line logo), PNG high-clarity compression is naturally more efficient. Converting flat graphics to JPEG introduces DCT block artifacts that can actually increase byte weight. Always use PNG for flat icons and JPG for real-world photos.'
       },
       {
         question: 'Does QuickVero support batch compression of multiple images at once?',
@@ -120,11 +120,11 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       sections: [
         {
           heading: '1. Why Government Portals Enforce the Strict 20KB Upload Ceiling',
-          subheading: 'Understanding database architecture and high-concurrency exam servers',
+          subheading: 'Understanding database structure and high-concurrency exam servers',
           paragraphs: [
             'National recruitment bodies such as the Staff Selection Commission (SSC), Union Public Service Commission (UPSC), Railway Recruitment Boards (RRB), and Institute of Banking Personnel Selection (IBPS) process millions of applications during narrow 3-week application windows.',
             'To store tens of millions of admit card photographs and serve them instantly across thousands of remote examination testing centers without crashing server infrastructure, their backend databases enforce rigorous automated validation scripts. Any image weighing 20,481 bytes (just 1 byte over 20KB) is rejected with an error.',
-            'QuickVero uses an adaptive binary search quantization algorithm that iteratively analyzes your photo and signature, tuning compression until the exported file lands reliably between 15KB and 19.8KB.'
+            'QuickVero uses an adaptive binary search compression algorithm that iteratively analyzes your photo and signature, tuning compression until the exported file lands reliably between 15KB and 19.8KB.'
           ],
           callout: {
             type: 'warning',
@@ -155,7 +155,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           heading: '4. Troubleshooting Upload Failures on SSC, UPSC, and State Portals',
           subheading: 'Common error messages and their instant technical remedies',
           paragraphs: [
-            'Error: "File size must be between 10KB and 20KB": If your file is 8KB, the portal will reject it for being too small. QuickVero guarantees your file stays securely within the 15KB-19.8KB target range.',
+            'Error: "File size must be between 10KB and 20KB": If your file is 8KB, the portal will reject it for being too small. QuickVero helps ensure your file stays securely within the 15KB-19.8KB target range.',
             'Error: "Invalid File Format or Corrupted Header": This occurs when users take a WebP or HEIC image from an iPhone and simply rename it to .jpg. QuickVero re-encodes the raw canvas buffer into a pristine JFIF/JPEG baseline stream that passes all legacy portal validators.',
             'Error: "Image Dimensions Do Not Match Required Ratio": Make sure you select the proper portal preset or crop your photo into portrait orientation before exporting.'
           ]
@@ -176,7 +176,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
     faqs: [
       {
         question: 'Why does the government portal say "File size must be between 10KB and 20KB"?',
-        answer: 'Recruitment portals set both minimum (10KB) and maximum (20KB) boundaries to prevent both server overload (too large) and unreadable pixelated blur (too small). QuickVero automatically balances quantization so your file lands right around 16KB-19KB.'
+        answer: 'Recruitment portals set both minimum (10KB) and maximum (20KB) boundaries to prevent both server overload (too large) and unreadable pixelated blur (too small). QuickVero automatically balances compression so your file lands right around 16KB-19KB.'
       },
       {
         question: 'Can I compress my signature taken from a smartphone photo down to 20KB?',
@@ -192,15 +192,15 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Will my facial features remain clear enough for admit card identification?',
-        answer: 'Yes. Our adaptive algorithm focuses compression on background uniformity (such as light walls or white sheets) and preserves micro-contrast across eyes, nose, and facial contours to ensure flawless biometric recognition.'
+        answer: 'Yes. Our adaptive algorithm focuses compression on background uniformity (such as light walls or white sheets) and preserves micro-contrast across eyes, nose, and facial contours to ensure reliable biometric recognition.'
       },
       {
         question: 'Can I use this tool for State PSC (UPPSC, BPSC, MPSC, RPSC) applications?',
-        answer: 'Absolutely. All state public service commissions follow identical 10KB-20KB or 20KB-50KB standards. This tool is fully calibrated for all Indian state and central government recruitment systems.'
+        answer: 'Absolutely. most state public service commissions follow identical 10KB-20KB or 20KB-50KB standards. This tool is adjusted for all Indian state and central government recruitment systems.'
       },
       {
         question: 'Are my exam documents and signatures kept private?',
-        answer: '100% private. Unlike other conversion portals, QuickVero does not transmit your personal documents to any remote server. Everything is calculated directly inside your browser cache, guaranteeing zero identity theft risk.'
+        answer: 'privacy-focused. Unlike other conversion portals, QuickVero does not transmit your personal documents to any remote server. Everything is calculated directly inside your browser cache, ensureing reduced privacy risk risk.'
       },
       {
         question: 'What should I do if the portal says "Dimensions must be 140x60 pixels"?',
@@ -272,11 +272,11 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Can I upload a 10MB raw phone photo and reduce it to 50KB directly?',
-        answer: 'Yes. QuickVero handles heavy 10MB to 30MB smartphone photos easily, scaling the pixel density and optimizing color quantization within a fraction of a second.'
+        answer: 'Yes. QuickVero handles heavy 10MB to 30MB smartphone photos easily, scaling the pixel density and optimizing color compression within a fraction of a second.'
       },
       {
         question: 'Why did another compressor make my photo look pixelated at 50KB?',
-        answer: 'Primitive compressors simply reduce pixel resolution blindly (e.g. down to 100x100px), causing severe blur. QuickVero maintains high pixel dimensions (e.g., 600x800px) and instead optimizes the discrete cosine quantization matrix, keeping outlines razor-sharp.'
+        answer: 'Primitive compressors simply reduce pixel resolution blindly (e.g. down to 100x100px), causing severe blur. QuickVero maintains high pixel dimensions (e.g., 600x800px) and instead optimizes the discrete cosine compression matrix, keeping outlines razor-sharp.'
       },
       {
         question: 'Are there any hidden watermarks on the compressed image?',
@@ -305,13 +305,13 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           heading: '1. The Anatomy of a PDF: Streams, Content Dictionaries, and XObjects',
           subheading: 'Understanding what actually occupies space inside a bulky PDF file',
           paragraphs: [
-            'A PDF is not a flat image; it is an object-oriented file container composed of a header, body objects, a cross-reference (xref) table, and a trailer. Body objects contain page definitions, font descriptors, metadata dictionaries, vector paths, and content streams.',
+            'A PDF is not a flat image; it is an object-oriented file container composed of a header, body objects, a internal PDF (internal index) table, and a trailer. Body objects contain page definitions, font descriptors, metadata dictionaries, vector paths, and content streams.',
             'Over 85% of bloated PDF file size typically stems from high-resolution raster images stored inside indirect XObject streams. When users insert 12MP smartphone photos into Microsoft Word or Google Docs and export to PDF, the document embeds the full uncompressed photographic data on every single page.',
             'QuickVero inspects the internal PDF object tree, locates heavy image XObjects, and recompresses them using targeted DCT/Flate filters while preserving vector text and line art with 100% mathematical precision.'
           ]
         },
         {
-          heading: '2. Lossless Stream Compression: Flate/Deflate and Font Subsetting',
+          heading: '2. high-clarity Stream Compression: Flate/Deflate and Font Subsetting',
           subheading: 'Stripping duplicate font glyphs and unreferenced dictionary objects',
           paragraphs: [
             'When you write a document with custom typography, standard export engines frequently embed the complete font library—thousands of unused characters, foreign ligatures, and mathematical symbols. Font subsetting discards all glyphs not actively rendered on the page, shrinking font overhead from several megabytes down to just 30-50KB.',
@@ -339,9 +339,9 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         title: 'PDF Compression Modes & Resolution Guidelines',
         headers: ['Profile Target', 'Image Resolution (DPI)', 'Typical Size Reduction', 'Visual Impact', 'Recommended Use Case'],
         rows: [
-          ['Maximum Compression', '72 - 96 DPI', '75% - 90%', 'Slight softening on high-zoom', 'Email attachments, web sharing, portal file limits'],
-          ['Recommended Balanced', '150 DPI', '50% - 75%', 'Indistinguishable on all screens', 'Standard office documents, academic papers, resumes'],
-          ['High Quality Print', '300 DPI', '25% - 40%', 'Flawless laser/inkjet print fidelity', 'Official contracts, legal portfolios, printed brochures']
+          ['Maximum Compression', '72 - 96 DPI', 'a significant amount - 90%', 'Slight softening on high-zoom', 'Email attachments, web sharing, portal file limits'],
+          ['Recommended Balanced', '150 DPI', '50% - a significant amount', 'Indistinguishable on all screens', 'Standard office documents, academic papers, resumes'],
+          ['High Quality Print', '300 DPI', '25% - 40%', 'reliable laser/inkjet print fidelity', 'Official contracts, legal portfolios, printed brochures']
         ],
         caption: 'Performance varies based on the proportion of raster images versus native vector text inside the source PDF.'
       }
@@ -353,7 +353,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Are my confidential PDF documents uploaded to your servers?',
-        answer: 'No! QuickVero performs 100% of PDF processing locally inside your web browser using client-side JavaScript and WebAssembly. Your files never leave your device, ensuring total privacy.'
+        answer: 'No! QuickVero performs 100% of PDF processing locally inside your web browser using client-side JavaScript and WebAssembly. Your files are processed locally in your browser for most tools, ensuring total privacy.'
       },
       {
         question: 'Can QuickVero compress password-protected PDF files?',
@@ -419,7 +419,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         title: 'JPG to PDF Conversion Methods Compared',
         headers: ['Conversion Method', 'Processing Location', 'Visual Quality Loss', 'Page Margin Control', 'File Size Efficiency'],
         rows: [
-          ['QuickVero In-Browser Converter', 'Local Client-Side (100% Private)', 'None (Native DCT Pass-through)', 'Custom (None, Small, Large)', 'High (Zero bloat)'],
+          ['QuickVero In-Browser Converter', 'Local Client-Side (privacy-focused)', 'None (Native DCT Pass-through)', 'Custom (None, Small, Large)', 'High (Zero bloat)'],
           ['Print to PDF (Virtual Printer)', 'Local Operating System', 'Variable (Prone to re-sampling)', 'Rigid system margins', 'Moderate'],
           ['Cloud Conversion Websites', 'Remote Cloud Server', 'Frequent Re-compression', 'Limited options', 'Often bloated with tracking metadata']
         ]
@@ -552,8 +552,8 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
   // ==========================================
   'video-trimmer': {
     editorial: {
-      title: 'The Technical Guide to Video Trimming: Keyframes, Codecs, and Lossless Clipping',
-      leadParagraph: 'Trimming unwanted seconds from video recordings is the most frequent editing task for content creators, social media managers, and casual smartphone users. Understanding keyframe structures, bitrate allocation, and in-browser WebAssembly processing guarantees pixel-perfect clips without generational re-encoding blur.',
+      title: 'The Technical Guide to Video Trimming: Keyframes, Codecs, and high-clarity Clipping',
+      leadParagraph: 'Trimming unwanted seconds from video recordings is the most frequent editing task for content creators, social media managers, and casual smartphone users. Understanding keyframe structures, bitrate allocation, and in-browser WebAssembly processing helps ensure pixel-perfect clips without generational re-encoding blur.',
       sections: [
         {
           heading: '1. How Video Containers (MP4, WebM) and Codecs (H.264, VP9) Store Visual Frames',
@@ -600,7 +600,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Are my private personal or family videos uploaded to your server?',
-        answer: 'Never. QuickVero processes your video locally within your browser using HTML5 Video and WebAssembly. Your video files never leave your device.'
+        answer: 'Never. QuickVero processes your video locally within your browser using HTML5 Video and WebAssembly. Your video files are processed locally in your browser for most tools.'
       },
       {
         question: 'What video file formats can I trim with QuickVero?',
@@ -714,7 +714,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Is the extracted MP3 file compatible with all music players?',
-        answer: 'Yes. MP3 is the most universally compatible audio format on Earth and plays flawlessly across all smartphones, car audio systems, computers, and smart speakers.'
+        answer: 'Yes. MP3 is the most universally compatible audio format on Earth and plays reliablely across all smartphones, car audio systems, computers, and smart speakers.'
       },
       {
         question: 'Is there any duration or file size limit?',
@@ -782,7 +782,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Are there watermarks or daily limits on how many clips I can download?',
-        answer: 'No. QuickVero is 100% free with zero watermarks, zero brand overlays, and unlimited daily video clip exports.'
+        answer: 'No. QuickVero is 100% free with zero watermarks, zero brand overlays, and generous daily video clip exports.'
       }
     ]
   },
@@ -836,7 +836,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
           subheading: 'How QuickVero cleanly eliminates metadata without altering visual fidelity',
           paragraphs: [
             'There are two technical methods to strip image metadata: binary surgery and canvas rasterization. Binary surgery involves searching for the JPEG SOI (0xFFD8) marker, locating APP1 (0xFFE1) blocks, and deleting the TIFF IFD structure. However, this method can sometimes corrupt ICC color profiles or cause file corruption if third-party software wrote proprietary markers.',
-            'QuickVero uses an advanced, fail-safe browser rasterization technique. We load the decoded pixel data into an isolated HTML5 Canvas buffer and re-encode the pure visual image into a fresh JPEG, PNG, or WebP stream. This guarantees that 100% of EXIF, IPTC, XMP, and thumbnail markers are permanently eliminated, while pristine pixel clarity is maintained.'
+            'QuickVero uses an advanced, fail-safe browser rasterization technique. We load the decoded pixel data into an isolated HTML5 Canvas buffer and re-encode the pure visual image into a fresh JPEG, PNG, or WebP stream. This helps ensure that 100% of EXIF, IPTC, XMP, and thumbnail markers are permanently eliminated, while pristine pixel clarity is maintained.'
           ]
         },
         {
@@ -876,11 +876,11 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
       },
       {
         question: 'Can I choose to export to PNG or WebP when cleaning a JPEG photo?',
-        answer: 'Yes! QuickVero includes a format selector allowing you to export the sanitized image as high-quality JPEG, lossless PNG, or modern compact WebP.'
+        answer: 'Yes! QuickVero includes a format selector allowing you to export the sanitized image as high-quality JPEG, high-clarity PNG, or modern compact WebP.'
       },
       {
         question: 'Do my photos get uploaded to QuickVero servers?',
-        answer: 'No. All metadata detection and cleaning occurs locally inside your web browser using HTML5 Canvas. Your photos never leave your device.'
+        answer: 'No. All metadata detection and cleaning occurs locally inside your web browser using HTML5 Canvas. Your photos are processed locally in your browser for most tools.'
       }
     ]
   },
@@ -951,7 +951,7 @@ export const TOOL_EDITORIALS: Record<string, { editorial: EditorialGuide; faqs: 
         title: 'Comparison of Photo Retouching & Object Removal Techniques',
         headers: ['Method', 'Processing Speed', 'Artifact Risk', 'Privacy Level', 'Best Used For'],
         rows: [
-          ['QuickVero Fast Inpainting', 'Instant (<1 sec in browser)', 'Minimal on natural textures', '100% Private (No upload)', 'Date stamps, watermarks, tourists, spots'],
+          ['QuickVero Fast Inpainting', 'Instant (<1 sec in browser)', 'Minimal on natural textures', 'privacy-focused (No upload)', 'Date stamps, watermarks, tourists, spots'],
           ['Manual Clone Stamp', 'Slow (Requires manual painting)', 'High (Repetitive patterns)', 'Private if offline', 'Precise geometric restoration by experts'],
           ['Heavy Generative AI', 'Slow (15-45 sec cloud queue)', 'Uncanny valley hallucinations', 'Low (Images uploaded to cloud)', 'Inventing brand new scenery or objects'],
           ['Gaussian Blurring', 'Instant', 'Severe (Ugly blurry smudge)', 'Private', 'Primitive censorship only']

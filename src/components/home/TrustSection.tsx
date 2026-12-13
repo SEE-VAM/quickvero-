@@ -63,15 +63,15 @@ export const TrustSection: React.FC = () => {
     },
     {
       icon: Cpu,
-      title: 'Understanding Lossy vs. Lossless Image Compression',
+      title: 'Understanding Lossy vs. high-clarity Image Compression',
       content:
-        'Lossless compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP & CLS).',
+        'high-clarity compression reduces file sizes by identifying and removing redundant metadata (like EXIF camera data) without modifying a single pixel of the image. In contrast, intelligent lossy compression slightly modifies color patterns that the human eye cannot discern, reducing image weight by up to 80%. This drastic reduction dramatically improves website loading speeds and Core Web Vitals (LCP & CLS).',
     },
     {
       icon: FileCheck,
       title: 'Modern Image Formats: Why WebP Outperforms JPG & PNG',
       content:
-        'WebP is a modern image format developed by Google that provides superior lossless and lossy compression for images on the web. WebP images are typically 26% to 34% smaller than comparable PNGs and JPEGs while retaining identical visual fidelity. QuickVero allows you to seamlessly convert legacy JPG and PNG images to WebP with a single click.',
+        'WebP is a modern image format developed by Google that provides superior high-clarity and lossy compression for images on the web. WebP images are typically 26% to 34% smaller than comparable PNGs and JPEGs while retaining identical visual fidelity. QuickVero allows you to seamlessly convert legacy JPG and PNG images to WebP with a single click.',
     },
     {
       icon: Layers,
@@ -84,7 +84,7 @@ export const TrustSection: React.FC = () => {
   const faqs = [
     {
       q: 'Are my files or images uploaded to any server?',
-      a: 'No. QuickVero is designed as a browser-first utility suite. All image compression, PDF manipulation, audio extraction, and format conversions happen locally inside your browser using HTML5 Canvas, WebAssembly, and local JavaScript workers. Your files never leave your device.',
+      a: 'No. QuickVero is designed as a browser-first utility suite. All image compression, PDF manipulation, audio extraction, and format conversions happen locally inside your browser using HTML5 Canvas, WebAssembly, and local JavaScript workers. Your files are processed locally in your browser for most tools.',
     },
     {
       q: 'Is QuickVero free for personal and commercial projects?',

@@ -48,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Subheadline */}
         <p className="mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Extract audio from video, compress PDF and images to exact KB limits, and format exam photos directly in your browser with zero file uploads.
+          Extract audio from video, compress PDF and images to exact KB limits, and format exam photos directly in your browser with local browser processing.
         </p>
 
         {/* Search Bar Input Container */}
@@ -172,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="mt-12 pt-8 border-t border-slate-200/60 dark:border-slate-800/60 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center justify-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>100% Private &amp; Secure</span>
+            <span>privacy-focused &amp; Secure</span>
           </div>
           <div className="flex items-center justify-center gap-2">
             <Zap className="w-4 h-4 text-amber-500" />

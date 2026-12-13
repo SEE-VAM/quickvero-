@@ -341,7 +341,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({ guide, onNavig
               Related Free QuickVero Tools:
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Apply the techniques described in this guide with our 100% private, browser-based online tools:
+              Apply the techniques described in this guide with our privacy-focused, browser-based online tools:
             </p>
             <div className="flex flex-wrap gap-3">
               {guide.relatedToolRoutes.map((tool, idx) => (

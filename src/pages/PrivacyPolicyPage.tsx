@@ -27,7 +27,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100 flex items-start gap-4">
           <ShieldCheck className="w-7 h-7 text-emerald-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h2 className="text-base font-bold">100% In-Browser Zero-Retention Architecture</h2>
+            <h2 className="text-base font-bold">100% In-Browser Zero-Retention structure</h2>
             <p className="text-sm text-emerald-800 dark:text-emerald-200 leading-relaxed">
               QuickVero processes your images, documents, and media directly inside your web browser using HTML5 Canvas, Web Audio, and WebAssembly. Your files are never uploaded to, stored on, or harvested by any remote server.
             </p>
@@ -38,10 +38,10 @@ export const PrivacyPolicyPage: React.FC = () => {
           <section className="space-y-2">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">1. How Files Are Handled (Client-Side In-Browser Execution)</h2>
             <p>
-              Unlike legacy conversion websites that require uploading your private files to cloud servers, QuickVero is engineered with a strict <strong>client-side architecture</strong>.
+              Unlike legacy conversion websites that require uploading your private files to cloud servers, QuickVero is engineered with a strict <strong>client-side structure</strong>.
             </p>
             <p>
-              When you use tools such as the Image Compressor, Compress Image to 20KB/50KB, PDF Compressor, JPG to PDF, Video Trimmer, MP4 to MP3, or Digital QR Menu Maker, the computations are executed directly inside your computer or mobile device&apos;s volatile RAM. Your documents, photos, resumes, and signatures never leave your device and are never transmitted across our network.
+              When you use tools such as the Image Compressor, Compress Image to 20KB/50KB, PDF Compressor, JPG to PDF, Video Trimmer, MP4 to MP3, or Digital QR Menu Maker, the computations are executed directly inside your computer or mobile device&apos;s volatile RAM. Your documents, photos, resumes, and signatures are processed locally in your browser for most tools and are never transmitted across our network.
             </p>
           </section>
 

@@ -21,7 +21,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     const base = getBaseUrl();
     updatePageMeta({
       title: 'QuickVero — Free Sound Extractor, PDF Tools & Image Compressor',
-      description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. 100% private in-browser utilities with zero file uploads.',
+      description: 'Extract audio from video, compress PDF to 100KB/500KB, and reduce image size online for free with QuickVero. privacy-focused in-browser utilities with local browser processing.',
       canonicalUrl: `${base}/`,
       keywords: [
         'sound extractor',

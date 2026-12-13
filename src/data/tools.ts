@@ -21,9 +21,9 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['image compressor', 'compress jpg', 'compress png', 'compress webp', 'reduce image size', 'photo optimizer'],
     features: [
       'Adjustable quality slider from 10% to 100%',
-      'Lossy and lossless optimization algorithms',
+      'Lossy and high-clarity optimization algorithms',
       'Format cross-conversion (Keep original or export to JPG, PNG, WebP)',
-      '100% client-side privacy — images never touch a server',
+      'browser-based privacy — images never touch a server',
       'Real-time before and after size calculation'
     ],
     howToSteps: [
@@ -35,11 +35,11 @@ export const TOOLS: ToolDefinition[] = [
     faqs: [
       {
         question: 'Will compressing my image reduce its visible quality?',
-        answer: 'QuickVero utilizes smart canvas compression algorithms that strip out invisible metadata and optimize color quantization. At 75%-85% quality, human eyes typically cannot distinguish any difference from the original photo.'
+        answer: 'QuickVero utilizes smart canvas compression algorithms that strip out invisible metadata and optimize color compression. At a significant amount-85% quality, human eyes typically cannot distinguish any difference from the original photo.'
       },
       {
         question: 'Are my private photos uploaded to your servers?',
-        answer: 'No! QuickVero processes your images 100% locally inside your browser using HTML5 Canvas. Your photos never leave your device, ensuring complete privacy and security.'
+        answer: 'No! QuickVero processes your images 100% locally inside your browser using HTML5 Canvas. Your photos are processed locally in your browser for most tools, ensuring complete privacy and security.'
       },
       {
         question: 'What is the maximum file size supported?',
@@ -65,13 +65,13 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Compress Image to 20KB Online Free - Exact Photo & Signature Reducer | QuickVero',
-    seoDescription: 'Compress image to 20KB online free for SSC, UPSC, Govt exams, and job application forms. Reduce photo and signature file size to exact 20KB without quality loss.',
+    seoDescription: 'Compress image to 20KB online free for SSC, UPSC, Govt exams, and job application forms. Reduce photo and signature file size to exact 20KB without.',
     keywords: ['compress image to 20kb', 'compress photo to 20kb', 'image compressor 20kb', 'reduce image size to 20kb', 'signature resizer 20kb', 'photo size reducer to 20kb for ssc'],
     features: [
       'Targeted 20KB compression algorithm',
       'Perfect for SSC, UPSC, Railway & Banking forms',
-      'Lossless details retention with no blur',
-      '100% Client-side privacy — photos never uploaded to a server',
+      'high-clarity details retention with clear readability',
+      'browser-based privacy — photos never uploaded to a server',
       'Instant free download with zero watermarks'
     ],
     howToSteps: [
@@ -98,13 +98,13 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Compress Signature to 10KB Online Free - Exact Size for Govt Forms | QuickVero',
-    seoDescription: 'Compress signature to 10KB online free for SSC, UPSC, Railway, Police, and Govt exam application portals. Reduce signature image size under 10KB without blur.',
+    seoDescription: 'Compress signature to 10KB online free for SSC, UPSC, Railway, Police, and Govt exam application portals. Reduce signature image size under 10KB.',
     keywords: ['compress signature to 10kb', 'signature compressor 10kb', 'reduce signature size to 10kb', 'resize signature to 10kb online free', 'signature 10 to 20 kb for ssc', 'online signature resizer 10kb', 'signature size reducer to 10kb free', 'how to compress signature to 10kb'],
     features: [
       'Tailored 10KB signature compression algorithm',
       'High-contrast ink clarity retention for official validation',
       'Exact size compliance for SSC, UPSC & Railway recruitment',
-      '100% Client-side privacy — signature never uploaded to any server',
+      'browser-based privacy — signature never uploaded to any server',
       'Fast 1-click free download with zero watermarks'
     ],
     howToSteps: [
@@ -195,11 +195,11 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Photo & Signature Resizer Online (Exact Pixels & KB) - RRB JE, SSC & Forms | QuickVero',
-    seoDescription: 'Resize photo and signature for RRB JE, SSC, UPSC, and online job forms to exact pixels (140x60, 200x230) and KB (20KB - 50KB). 100% free, sharp quality on QuickVero.',
+    seoDescription: 'Resize photo and signature for RRB JE, SSC, UPSC, and online job forms to exact pixels (140x60, 200x230) and KB (20KB - 50KB). 100% free, sharp quality.',
     keywords: ['rrb je signature size', 'photo resizer', 'signature resizer', 'rrb je photo size', 'ssc signature resizer', 'resize photo to 20kb', 'resize signature to 50kb', 'job form photo resizer', 'photo resizer by pixels', 'photo resize online', 'rrb je signature resize', 'passport photo resizer'],
     features: [
       'Scale by exact width and height pixels',
-      'Percentage scaling (25%, 50%, 75%, 200%)',
+      'Percentage scaling (25%, 50%, a significant amount, 200%)',
       'One-click aspect ratio lock to prevent image distortion',
       'Smooth bicubic image resampling filter',
       'Export to JPG, PNG, or WebP'
@@ -235,8 +235,8 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'jpg-to-png',
     category: 'image',
     route: '/tools/jpg-to-png',
-    shortDescription: 'Convert JPG images to lossless PNG format in seconds.',
-    description: 'Convert standard JPG/JPEG images into high-definition PNG format with lossless compression and clean raster rendering.',
+    shortDescription: 'Convert JPG images to high-clarity PNG format in seconds.',
+    description: 'Convert standard JPG/JPEG images into high-definition PNG format with high-clarity compression and clean raster rendering.',
     icon: 'Repeat',
     supportedFormats: ['image/jpeg'],
     maxFileSizeMB: 30,
@@ -246,8 +246,8 @@ export const TOOLS: ToolDefinition[] = [
     seoDescription: 'Convert JPG to PNG online with QuickVero. Fast, 100% free, browser-based conversion with zero data uploads and no file limits.',
     keywords: ['jpg to png', 'jpeg to png', 'convert jpg to png', 'image format converter'],
     features: [
-      'Lossless 24-bit PNG conversion',
-      'Batch-capable client-side architecture',
+      'high-clarity 24-bit PNG conversion',
+      'Batch-capable client-side structure',
       'No quality degradation',
       'Safe local processing in your browser'
     ],
@@ -260,7 +260,7 @@ export const TOOLS: ToolDefinition[] = [
     faqs: [
       {
         question: 'Why convert JPG to PNG?',
-        answer: 'PNG is a lossless format, making it ideal for images that need repeated editing, graphics with crisp text, screenshots, and logos.'
+        answer: 'PNG is a high-clarity format, making it ideal for images that need repeated editing, graphics with crisp text, screenshots, and logos.'
       },
       {
         question: 'Does converting JPG to PNG automatically make transparent backgrounds?',
@@ -383,14 +383,14 @@ export const TOOLS: ToolDefinition[] = [
     category: 'image',
     route: '/tools/exif-metadata-remover',
     shortDescription: 'Strip GPS location, camera model, date timestamps, and hidden metadata from photos in 1 click.',
-    description: 'Sanitize your photos before sharing on social media or forums. Remove GPS coordinates, camera hardware details, shutter parameters, and personal timestamps directly in your browser with zero server uploads.',
+    description: 'Sanitize your photos before sharing on social media or forums. Remove GPS coordinates, camera hardware details, shutter parameters, and personal timestamps directly in your browser with local browser processing.',
     icon: 'ShieldCheck',
     supportedFormats: ['image/jpeg', 'image/png', 'image/webp'],
     maxFileSizeMB: 30,
     engine: 'browser',
     isPopular: true,
     seoTitle: 'EXIF Remover Online - Strip GPS & Photo Metadata Free | QuickVero',
-    seoDescription: 'Remove EXIF data, GPS location tags, camera models, and hidden timestamps from JPEG, PNG, and WebP photos online for free. Protect personal privacy with 100% browser-based sanitization.',
+    seoDescription: 'Remove EXIF data, GPS location tags, camera models, and hidden timestamps from JPEG, PNG, and WebP photos online for free. Protect personal privacy.',
     keywords: [
       'exif remover',
       'remove exif data online',
@@ -408,7 +408,7 @@ export const TOOLS: ToolDefinition[] = [
       'Strips precise GPS latitude, longitude, and altitude coordinates',
       'Removes device model, camera manufacturer, and serial numbers',
       'Cleans creation date, timestamps, and editing software tags',
-      '100% client-side privacy — images are never uploaded to any remote server',
+      'browser-based privacy — images are never uploaded to any remote server',
       'Export to clean JPEG, PNG, or WebP with pristine visual fidelity'
     ],
     howToSteps: [
@@ -450,7 +450,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Object & Date Stamp Remover Online - Erase Watermarks & Stamps | QuickVero',
-    seoDescription: 'Remove date stamps, unwanted objects, tourists, and text from photos online for free. Interactive brush with seamless pixel inpainting directly in your browser with zero uploads.',
+    seoDescription: 'Remove date stamps, unwanted objects, tourists, and text from photos online for free. Interactive brush with seamless pixel inpainting directly in your.',
     keywords: [
       'object remover from photo',
       'remove date stamp from photo',
@@ -469,7 +469,7 @@ export const TOOLS: ToolDefinition[] = [
       'Erases orange camera date stamps ("YYYY/MM/DD") without leaving blurry halos',
       'Removes unwanted photobombers, tourists, power lines, and spots',
       'Hold-to-compare original vs cleaned image preview',
-      '100% browser-based processing with zero server uploads and zero watermarks'
+      '100% browser-based processing with local browser processing and zero watermarks'
     ],
     howToSteps: [
       { step: 1, title: 'Upload image', description: 'Choose any photo with a date stamp, watermark, or unwanted object.' },
@@ -532,14 +532,14 @@ export const TOOLS: ToolDefinition[] = [
     category: 'video',
     route: '/tools/video-to-shorts-splitter',
     shortDescription: 'Split long videos into 30s, 60s, or custom duration parts for Instagram Reels, YouTube Shorts, and WhatsApp Status.',
-    description: 'Convert long podcasts, gameplay, webinars, and vlogs into 30s, 60s, 90s, or custom duration clips formatted in 9:16 vertical ratio with aesthetic blurred backgrounds or native ratio. 100% private in-browser video processing.',
+    description: 'Convert long podcasts, gameplay, webinars, and vlogs into 30s, 60s, 90s, or custom duration clips formatted in 9:16 vertical ratio with aesthetic blurred backgrounds or native ratio. privacy-focused in-browser video processing.',
     icon: 'Smartphone',
     supportedFormats: ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-matroska'],
     maxFileSizeMB: 500,
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Long Video to Shorts & Reels Splitter Online Free - 9:16 Auto Cutter | QuickVero',
-    seoDescription: 'Split long videos into 30s, 60s, or custom duration clips for YouTube Shorts, Instagram Reels, and WhatsApp Status online for free. Auto 9:16 vertical blur format with zero server uploads.',
+    seoDescription: 'Split long videos into 30s, 60s, or custom duration clips for YouTube Shorts, Instagram Reels, and WhatsApp Status online for free. Auto 9:16 vertical.',
     keywords: [
       'video to shorts splitter',
       'long video to reels converter',
@@ -555,7 +555,7 @@ export const TOOLS: ToolDefinition[] = [
       'Automatic clip breakdown (Part 1, Part 2, Part 3...)',
       'Presets for 30s (WhatsApp), 60s (Shorts/Reels), 90s, and Custom Seconds',
       'Aesthetic 9:16 Vertical background blur mode',
-      '100% Client-side execution in local browser RAM'
+      'browser-based execution in local browser RAM'
     ],
     howToSteps: [
       { step: 1, title: 'Upload video', description: 'Select any long video (MP4, WebM, or MOV) from your phone or PC.' },
@@ -565,7 +565,7 @@ export const TOOLS: ToolDefinition[] = [
     faqs: [
       { question: 'Can I choose a custom duration for each clip?', answer: 'Yes! In addition to 30s, 60s, and 90s presets, you can select Custom and enter any duration in seconds (e.g. 15s, 45s, 120s).' },
       { question: 'Does it format videos into 9:16 vertical for Instagram Reels?', answer: 'Yes! Selecting 9:16 Vertical mode automatically places your video in a 1080x1920 frame with a stylish blurred background and Part number tag.' },
-      { question: 'Are my videos uploaded to any external server?', answer: 'Never. QuickVero splits and encodes clips entirely in your browser memory using HTML5 Canvas and MediaRecorder APIs. Your files stay 100% private.' }
+      { question: 'Are my videos uploaded to any external server?', answer: 'Never. QuickVero splits and encodes clips entirely in your browser memory using HTML5 Canvas and MediaRecorder APIs. Your files stay privacy-focused.' }
     ]
   },
   {
@@ -575,7 +575,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'video',
     route: '/tools/video-compressor',
     shortDescription: 'Compress MP4 and WebM videos without ruining quality.',
-    description: 'Reduce video file sizes to make them easy to email, message on Discord or WhatsApp, and upload to social channels. Cloud-processing architecture ready for high-efficiency H.264/H.265 transcode.',
+    description: 'Reduce video file sizes to make them easy to email, message on Discord or WhatsApp, and upload to social channels. Cloud-processing structure ready for high-efficiency H.264/H.265 transcode.',
     icon: 'Film',
     supportedFormats: ['video/mp4', 'video/webm', 'video/quicktime'],
     maxFileSizeMB: 250,
@@ -654,7 +654,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Resize Video Online Free — 9:16 Reels, 16:9 YouTube & Custom Size | QuickVero',
-    seoDescription: 'Resize video online for free without quality loss. Convert MP4 and WebM to 9:16 Reels/Shorts, 16:9 YouTube, or 1:1 Square in seconds directly in your browser — zero uploads.',
+    seoDescription: 'Resize video online for free without quality loss. Convert MP4 and WebM to 9:16 Reels/Shorts, 16:9 YouTube, or 1:1 Square in seconds directly in your.',
     keywords: ['resize video online', 'video resizer', 'resize mp4 online free', '9:16 video converter', 'resize video for instagram reels', 'change video aspect ratio online', 'scale video resolution'],
     features: ['Preset aspect ratios', 'Smart cropping or letterboxing', 'Clean resolution downscaling'],
     howToSteps: [
@@ -682,7 +682,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: 'Video Converter Online - Convert MOV, WebM to MP4 | QuickVero',
     seoDescription: 'Universal video converter. Convert MOV, MKV, and WebM to MP4 online with QuickVero.',
     keywords: ['video converter', 'mov to mp4', 'mkv to mp4', 'webm to mp4'],
-    features: ['Universal device compatibility', 'Subtitles and audio track pass-through', 'Hardware-accelerated encoding'],
+    features: ['works on mobile and desktop', 'Subtitles and audio track pass-through', 'Hardware-accelerated encoding'],
     howToSteps: [
       { step: 1, title: 'Upload file', description: 'Select any video file.' },
       { step: 2, title: 'Select target format', description: 'Choose MP4, WebM, or MOV.' },
@@ -706,9 +706,9 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: false,
     seoTitle: 'Sound Extractor Online (100% Free) - Extract Audio from Video in 2s (MP3) | QuickVero',
-    seoDescription: 'Best free online sound extractor. Extract audio, speech, and background music from MP4, WebM, and MOV videos into 320kbps MP3 in 2 seconds. 100% free, private in-browser.',
+    seoDescription: 'Best free online sound extractor. Extract audio, speech, and background music from MP4, WebM, and MOV videos into 320kbps MP3 in 2 seconds. 100% free.',
     keywords: ['sound extractor', 'extract audio from video', 'audio extractor', 'audio extractor from video', 'extract audio from video online free', 'extract sound from video', 'extract audio from video link', 'sound extractor online', 'video to mp3 extractor', 'audio video extractor', 'extract mp3 from video', 'video sound ripper'],
-    features: ['Direct audio stream copy with zero quality loss', 'Export to MP3, WAV, or AAC', 'Fast extraction'],
+    features: ['Direct audio stream copy with minimal quality loss', 'Export to MP3, WAV, or AAC', 'Fast extraction'],
     howToSteps: [
       { step: 1, title: 'Upload video', description: 'Provide the video with the audio track you want.' },
       { step: 2, title: 'Select audio format', description: 'Pick MP3 (320kbps) or uncompressed WAV.' },
@@ -725,11 +725,11 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: 'What is the audio quality of the extracted sound file?',
-        answer: 'QuickVero performs direct stream demuxing with high-bitrate 320kbps MP3 and uncompressed lossless WAV output, preserving 100% of the original audio fidelity with zero distortion.'
+        answer: 'QuickVero performs direct stream demuxing with high-bitrate 320kbps MP3 and uncompressed high-clarity WAV output, preserving 100% of the original audio fidelity with zero distortion.'
       },
       {
         question: 'Is this sound extractor free and private?',
-        answer: 'Yes, 100% free with unlimited extractions. Your video never gets uploaded to any remote server; all extraction happens locally in your device browser for maximum privacy.'
+        answer: 'Yes, 100% free with generous extractions. Your video never gets uploaded to any remote server; all extraction happens locally in your device browser for maximum privacy.'
       }
     ]
   },
@@ -769,7 +769,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'audio',
     route: '/tools/audio-converter',
     shortDescription: 'Convert audio files between MP3, WAV, AAC, and FLAC.',
-    description: 'Versatile audio converter supporting all popular audio codecs. Convert lossless FLAC to MP3, or switch between M4A, OGG, and WAV.',
+    description: 'Versatile audio converter supporting all popular audio codecs. Convert high-clarity FLAC to MP3, or switch between M4A, OGG, and WAV.',
     icon: 'Radio',
     supportedFormats: ['audio/mpeg', 'audio/wav', 'audio/aac', 'audio/flac', 'audio/ogg'],
     maxFileSizeMB: 100,
@@ -785,7 +785,7 @@ export const TOOLS: ToolDefinition[] = [
       { step: 3, title: 'Download', description: 'Download your converted sound track.' }
     ],
     faqs: [
-      { question: 'Can I convert lossless FLAC to MP3?', answer: 'Yes! You can choose 320kbps MP3 to retain almost all audible frequency detail while shrinking the file size by 75%.' }
+      { question: 'Can I convert high-clarity FLAC to MP3?', answer: 'Yes! You can choose 320kbps MP3 to retain almost all audible frequency detail while shrinking the file size by a significant amount.' }
     ]
   },
   {
@@ -802,7 +802,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Audio Compressor Online Free — Compress MP3, WAV & M4A Under 16MB | QuickVero',
-    seoDescription: 'Compress MP3, WAV, M4A, and voice recordings online for free. Shrink audio files under 16MB for WhatsApp, Discord, and Email without losing voice clarity — 100% private in-browser.',
+    seoDescription: 'Compress MP3, WAV, M4A, and voice recordings online for free. Shrink audio files under 16MB for WhatsApp, Discord, and Email without losing voice.',
     keywords: ['audio compressor', 'audio compressor online free', 'compress mp3 online', 'compress wav file', 'compress audio for whatsapp under 16mb', 'reduce audio file size online', 'shrink m4a voice recording'],
     features: ['Smart variable bitrate (VBR) compression', 'High-pass voice filter option', 'Size reduction estimator'],
     howToSteps: [
@@ -882,7 +882,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'PDF Editor Online - Edit PDF Text, Words & Font Free | QuickVero',
-    seoDescription: 'Free online PDF Editor by QuickVero. Click any line or word to edit text in its matching font, add new text, erase mistakes, and download your edited PDF privately in your browser.',
+    seoDescription: 'Free online PDF Editor by QuickVero. Click any line or word to edit text in its matching font, add new text, erase mistakes, and download your edited.',
     keywords: ['pdf editor', 'edit pdf text', 'change words in pdf', 'edit pdf online free', 'modify pdf text', 'pdf font editor', 'online pdf editor'],
     features: [
       'Click-to-edit any line or word in matching original font',
@@ -890,7 +890,7 @@ export const TOOLS: ToolDefinition[] = [
       'Add new custom text boxes anywhere on the document',
       'Whiteout and redaction eraser tool',
       'Multi-page PDF document editing and pagination',
-      '100% private in-browser editing — files never leave your device'
+      'privacy-focused in-browser editing — files are processed locally in your browser for most tools'
     ],
     howToSteps: [
       { step: 1, title: 'Upload your PDF', description: 'Select or drag-and-drop the PDF document you want to edit.' },
@@ -909,7 +909,7 @@ export const TOOLS: ToolDefinition[] = [
       },
       {
         question: 'Is my confidential document secure?',
-        answer: 'Absolutely. All PDF rendering, editing, and saving happens 100% client-side inside your browser. No files are ever sent to any remote server.'
+        answer: 'Absolutely. All PDF rendering, editing, and saving happens browser-based inside your browser. No files are ever sent to any remote server.'
       }
     ]
   },
@@ -996,8 +996,8 @@ export const TOOLS: ToolDefinition[] = [
     features: [
       'Balanced 200KB document compression',
       'Crisp text rendering and multi-page support',
-      '100% Private local processing on your device',
-      'Free unlimited usage'
+      'privacy-focused local processing on your device',
+      'Free generous usage'
     ],
     howToSteps: [
       { step: 1, title: 'Select PDF', description: 'Upload multi-page or single-page PDF.' },
@@ -1022,11 +1022,11 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Compress PDF to 500KB Online Free - For EPFO, Passport & Legal Portals | QuickVero',
-    seoDescription: 'Compress PDF to 500KB online free with QuickVero. Reduce document PDF size under 500KB for EPFO, Passport Seva, Income Tax, and official government portals.',
-    keywords: ['compress pdf to 500kb', 'reduce pdf size to 500kb', 'pdf compressor 500kb online free', 'compress pdf under 500kb for epfo', 'compress pdf to 500kb for passport', 'resize pdf to 500kb without losing quality', 'compress pdf to 500kb free online'],
+    seoDescription: 'Compress PDF to 500KB online free with QuickVero. Reduce document PDF size under 500KB for EPFO, Passport Seva, Income Tax, and official government.',
+    keywords: ['compress pdf to 500kb', 'reduce pdf size to 500kb', 'pdf compressor 500kb online free', 'compress pdf under 500kb for epfo', 'compress pdf to 500kb for passport', 'resize pdf to 500kb while keeping text and details clear', 'compress pdf to 500kb free online'],
     features: [
       'Engineered for EPFO, Passport & High Court 500KB upload caps',
-      'Lossless font embedding and multi-page integrity',
+      'high-clarity font embedding and multi-page integrity',
       '100% In-browser security — confidential documents never leave your PC',
       'No email, registration, watermarks, or daily quotas'
     ],
@@ -1054,7 +1054,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'JPG to PDF Converter Online - Fast & In - Browser | QuickVero',
-    seoDescription: 'Convert single or multiple JPG/PNG images to a multi-page PDF document online with QuickVero. 100% private in-browser conversion with zero server uploads.',
+    seoDescription: 'Convert single or multiple JPG/PNG images to a multi-page PDF document online with QuickVero. privacy-focused in-browser conversion with local browser.',
     keywords: ['jpg to pdf', 'convert jpg to pdf', 'images to pdf', 'multiple images to pdf', 'photo to pdf', 'picture to pdf'],
     features: [
       'Generates standard ISO-compliant PDF',
@@ -1172,7 +1172,7 @@ export const TOOLS: ToolDefinition[] = [
     features: [
       'Supports .docx (Microsoft Word 2007+)',
       'Preserves headings, paragraphs, tables, and bold/italic formatting',
-      '100% Client-Side — documents never leave your browser',
+      'browser-based — documents never leave your browser',
       'No watermark, no sign-up, instant download',
       'Works on mobile, tablet, and desktop'
     ],
@@ -1206,13 +1206,13 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Excel to PDF Converter Online Free - Convert XLSX to PDF | QuickVero',
-    seoDescription: 'Convert Excel spreadsheets (.xlsx, .xls) to PDF online for free with QuickVero. All sheets preserved as clean tables — 100% private, in-browser conversion.',
+    seoDescription: 'Convert Excel spreadsheets (.xlsx, .xls) to PDF online for free with QuickVero. All sheets preserved as clean tables — privacy-focused, in-browser.',
     keywords: ['excel to pdf', 'xlsx to pdf', 'xls to pdf', 'convert excel to pdf online free', 'spreadsheet to pdf'],
     features: [
       'Supports .xlsx and .xls (all Excel versions)',
       'All worksheets converted — each sheet on its own section',
       'Clean striped table design for easy reading',
-      '100% Client-Side — your data never leaves your browser',
+      'browser-based — your data never leaves your browser',
       'No watermark, no sign-up, instant download'
     ],
     howToSteps: [
@@ -1308,12 +1308,12 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Rotate PDF Online Free - Turn PDF Pages 90, 180, 270 Degrees | QuickVero',
-    seoDescription: 'Rotate PDF pages online for free with QuickVero. Permanently rotate PDF 90 degrees clockwise, counterclockwise, or 180 degrees flip. 100% private, no sign-up.',
+    seoDescription: 'Rotate PDF pages online for free with QuickVero. Permanently rotate PDF 90 degrees clockwise, counterclockwise, or 180 degrees flip. privacy-focused.',
     keywords: ['rotate pdf', 'turn pdf pages', 'rotate pdf 90 degrees', 'fix upside down pdf', 'rotate pdf permanently online'],
     features: [
       'Rotate 90° clockwise, 180° flip, or 270° counterclockwise',
       'Rotates all pages permanently in high resolution',
-      '100% Client-side processing — documents never leave your browser',
+      'browser-based processing — documents never leave your browser',
       'Instant download with zero watermarks',
       'Preserves original PDF quality, fonts, and hyperlinks'
     ],
@@ -1342,7 +1342,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Protect PDF Online Free - Password Protect PDF | QuickVero',
-    seoDescription: 'Encrypt and password protect your PDF files online for free with QuickVero. Lock confidential documents, contracts, and financial records with secure encryption.',
+    seoDescription: 'Encrypt and password protect your PDF files online for free with QuickVero. Lock confidential documents, contracts, and financial records with secure.',
     keywords: ['protect pdf', 'password protect pdf', 'encrypt pdf', 'lock pdf with password', 'secure pdf online'],
     features: [
       'Standard 128-bit / 256-bit AES PDF encryption',
@@ -1409,14 +1409,14 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Add Watermark to PDF Online Free - Stamp Text on PDF | QuickVero',
-    seoDescription: 'Add text watermark to PDF documents online for free with QuickVero. Stamp CONFIDENTIAL, DRAFT, or custom text with adjustable angle, opacity, and color in your browser.',
+    seoDescription: 'Add text watermark to PDF documents online for free with QuickVero. Stamp CONFIDENTIAL, DRAFT, or custom text with adjustable angle, opacity, and color.',
     keywords: ['add watermark to pdf', 'watermark pdf online', 'stamp pdf', 'confidential watermark pdf', 'draft watermark pdf'],
     features: [
       'Custom text stamping with one-click presets (CONFIDENTIAL, DRAFT, SAMPLE)',
       'Adjustable rotation angle (45° diagonal, horizontal, vertical)',
       'Opacity control from subtle 10% to prominent 90%',
       'Custom color picker for bold or delicate branding',
-      '100% in-browser processing with zero server uploads'
+      '100% in-browser processing with local browser processing'
     ],
     howToSteps: [
       { step: 1, title: 'Upload PDF', description: 'Select or drag & drop your PDF file.' },
@@ -1443,13 +1443,13 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Add Page Numbers to PDF Online Free - Number PDF Pages | QuickVero',
-    seoDescription: 'Add page numbers to PDF documents online for free with QuickVero. Number pages easily with custom positions (bottom-center, bottom-right) and formats in your browser.',
+    seoDescription: 'Add page numbers to PDF documents online for free with QuickVero. Number pages easily with custom positions (bottom-center, bottom-right) and formats.',
     keywords: ['add page numbers to pdf', 'number pdf pages', 'pdf pagination', 'insert page numbers pdf online', 'pdf page numbering'],
     features: [
       'Flexible numbering styles: "Page X of Y", "X of Y", "Page X", "X"',
       '5 position presets (Bottom Center, Bottom Right, Bottom Left, Top Right, Top Center)',
       'Adjustable font size and professional margins',
-      '100% Client-side processing — works completely offline in your browser',
+      'browser-based processing — works completely offline in your browser',
       'Instant download with zero watermarks'
     ],
     howToSteps: [
@@ -1477,7 +1477,7 @@ export const TOOLS: ToolDefinition[] = [
     engine: 'browser',
     isPopular: true,
     seoTitle: 'Remove PDF Pages Online Free - Delete Pages from PDF | QuickVero',
-    seoDescription: 'Delete pages from PDF documents online for free with QuickVero. Remove unwanted single pages or page ranges in your browser with zero server uploads.',
+    seoDescription: 'Delete pages from PDF documents online for free with QuickVero. Remove unwanted single pages or page ranges in your browser with local browser processing.',
     keywords: ['remove pdf pages', 'delete pages from pdf', 'cut pages out of pdf', 'remove blank pages pdf', 'delete pdf page online'],
     features: [
       'Delete individual pages or ranges (e.g. 1, 3, 5-8)',
@@ -1517,7 +1517,7 @@ export const TOOLS: ToolDefinition[] = [
     features: [
       'Supports SHA-256, SHA-512, SHA-384, and SHA-1',
       'Calculates directly from file stream or raw text',
-      '100% client-side privacy using window.crypto.subtle',
+      'browser-based privacy using window.crypto.subtle',
       'One-click checksum copy to clipboard'
     ],
     howToSteps: [
