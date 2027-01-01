@@ -53,44 +53,33 @@ export const NewYearCelebration: React.FC = () => {
         className="h-1 w-full bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500 shadow-sm"
       />
 
-      {/* Sleek Glassmorphic 2027 Floating Pill */}
-      {showCard ? (
-        <div
-          onClick={launchStarryFireworks}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && launchStarryFireworks()}
-          title="Click for 2027 Starry Fireworks!"
-          className="fixed bottom-5 right-5 z-40 group cursor-pointer select-none flex items-center gap-2.5 pl-3.5 pr-2.5 py-2 rounded-2xl bg-slate-900/90 dark:bg-slate-800/95 backdrop-blur-md text-white border border-amber-400/40 shadow-xl hover:border-amber-300 hover:scale-105 active:scale-95 transition-all"
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black text-xs shadow-inner">
-            27
-          </span>
-          <div className="flex flex-col leading-tight pr-1">
-            <span className="text-xs font-bold text-amber-300 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> Happy New Year 2027
-            </span>
-            <span className="text-[10px] text-slate-300">Tap for celebration ✨</span>
-          </div>
-          <button
-            type="button"
-            onClick={closeCard}
-            aria-label="Close 2027 badge"
-            className="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+      {/* Sleek Glassmorphic 2027 Pill at Top-Center */}
+      {showCard && (
+        <div className="w-full flex justify-center py-2 px-4 bg-gradient-to-r from-amber-50/80 via-yellow-50/90 to-amber-50/80 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 border-b border-amber-200/70 dark:border-amber-500/20">
+          <div
+            onClick={launchStarryFireworks}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && launchStarryFireworks()}
+            title="Click for 2027 Starry Fireworks!"
+            className="group cursor-pointer select-none flex items-center gap-2.5 pl-2.5 pr-2 py-1 rounded-full bg-slate-900 text-white border border-amber-400/50 shadow-md hover:border-amber-300 hover:scale-[1.02] active:scale-95 transition-all"
           >
-            <X className="w-3.5 h-3.5" />
-          </button>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black text-[11px]">
+              27
+            </span>
+            <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5 pr-1">
+              <Sparkles className="w-3.5 h-3.5" /> Happy New Year 2027 — Tap for Fireworks ✨
+            </span>
+            <button
+              type="button"
+              onClick={closeCard}
+              aria-label="Close 2027 badge"
+              className="p-0.5 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
-      ) : (
-        <button
-          type="button"
-          onClick={launchStarryFireworks}
-          title="Happy New Year 2027!"
-          aria-label="Launch 2027 Fireworks"
-          className="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-slate-900/90 text-amber-300 border border-amber-400/50 shadow-lg hover:scale-110 transition-transform flex items-center justify-center cursor-pointer"
-        >
-          <Sparkles className="w-4 h-4" />
-        </button>
       )}
     </>
   );
