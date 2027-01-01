@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MainLayout } from './layouts/MainLayout';
+import { NewYearCelebration } from './components/common/NewYearCelebration';
 import { HomePage } from './pages/HomePage';
 import { ToolsCatalogPage } from './pages/ToolsCatalogPage';
 import { CategoryPage } from './pages/CategoryPage';
@@ -229,14 +230,17 @@ export function App() {
   }
 
   return (
-    <MainLayout
-      currentPath={currentPath}
-      onNavigate={navigate}
-      toasts={toasts}
-      onDismissToast={dismissToast}
-    >
-      {renderRoute()}
-    </MainLayout>
+    <>
+      <NewYearCelebration />
+      <MainLayout
+        currentPath={currentPath}
+        onNavigate={navigate}
+        toasts={toasts}
+        onDismissToast={dismissToast}
+      >
+        {renderRoute()}
+      </MainLayout>
+    </>
   );
 }
 
